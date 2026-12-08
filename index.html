@@ -878,6 +878,55 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 .about-seo h2{font-size:18px;color:var(--text);margin-bottom:8px;line-height:1.5}
 .about-seo ul{margin:10px 0 0;padding-inline-start:20px;display:grid;gap:6px}
 .about-seo b{color:var(--text)}
+
+/* =====================================================================
+   📱 طبقة توافق الهاتف: لا شيء يخرج من حدود الشاشة (320px فما فوق)
+   السبب الشائع: عمود grid تلقائي يتمدد بعرض أطول عنصر داخله.
+   ===================================================================== */
+.settings-grid,.grid,.fgrid,.stats,.wallet-actions,.cit-wrap{grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.settings-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:420px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.settings-grid>*,.grid>*,.fgrid>*,.stats>*,.wallet-actions>*,.cit-wrap>*,.card,.field,.section{min-width:0}
+.input,select.input,textarea.input{max-width:100%;min-width:0}
+.btn{max-width:100%}
+/* صفوف الإعدادات: إذا ضاق المكان ينزل مفتاح الاختيار تحت العنوان */
+.row{flex-wrap:wrap}
+.row .seg{margin-inline-start:auto}
+.seg{flex-wrap:wrap;max-width:100%}
+.sec-head{flex-wrap:wrap}
+.sec-head h2{min-width:0}
+.stat .val{flex-wrap:wrap;row-gap:0}
+.page-head>div{min-width:0}
+.page-head h1,.page-head p{overflow-wrap:break-word;hyphens:auto}
+.empty-state .acts .btn{white-space:normal;text-align:center}
+.pl-row{grid-template-columns:minmax(0,1fr) 160px auto 40px}
+@media (max-width:700px){.pl-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}}
+.pl-row .diff{flex-wrap:wrap;min-width:0}
+@media (max-width:480px){
+  .wallet-actions{grid-template-columns:minmax(0,1fr)}
+  .row .seg{margin-inline-start:0;width:100%}
+  .row .seg button{flex:1;justify-content:center}
+}
+@media (max-width:480px){
+  .hero-top{flex-direction:column-reverse;gap:8px}
+  .hero-date{align-self:flex-start}
+  .hero h1{font-size:24px}
+  .daily{flex-direction:column;align-items:stretch;padding:12px}
+  .daily .btn{width:100%;justify-content:center}
+  .stat .lbl{white-space:normal;line-height:1.3}
+  .spot-trigger kbd{display:none}
+  .spot-trigger span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+}
+@media (max-width:380px){
+  .page-head h1{font-size:20px}
+  .stats{gap:6px}
+  .stat{padding:10px 8px}
+  .stat .val{font-size:18px}
+  .pomo-btns{gap:4px}
+  .seg button{padding:0 9px}
+}
 @media print{
   .tool-tabs,.toolbar,.pomo-pill,.ne-tools,.ne-foot,.notes-side,.task-add,.grade-btns{display:none!important}
   .two-col{display:block!important}
@@ -1521,7 +1570,7 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 
 /* ===== 1. الإعدادات العامة ===== */
 const CONFIG = {
-  VERSION: '2.2.0',
+  VERSION: '2.2.1',
   LS_KEY: 'polycopdz:v1',
   DAILY_REWARD: 20,          // مكافأة يومية
   STREAK_BONUS: 30,          // مكافأة إضافية كل 7 أيام متتالية
@@ -5322,7 +5371,7 @@ function renderCitations(root) {
           <div class="imp-row" style="margin-top:8px"><input class="input" id="impId" dir="ltr" placeholder="10.1016/… ${tr('أو', 'ou')} 978-…"><button type="button" class="btn btn-ghost" data-do="import">${ic('download', 16)} ${tr('جلب', 'Importer')}</button></div></details>
         <div class="fgrid">${fields()}</div>
         <div class="ref-prev" data-out="prev">${prevHtml()}</div>
-        <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn btn-primary" style="flex:1" data-do="add">${ic(D.editing ? 'check' : 'plus', 18)} ${D.editing ? t('save') : tr('أضف إلى القائمة', 'Ajouter à la liste')}</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button type="button" class="btn btn-primary" style="flex:1 1 180px" data-do="add">${ic(D.editing ? 'check' : 'plus', 18)} ${D.editing ? t('save') : tr('أضف إلى القائمة', 'Ajouter à la liste')}</button>
           <button type="button" class="btn btn-ghost" data-do="clearDraft">${D.editing ? t('cancel') : tr('مسح', 'Effacer')}</button></div></div>
       <div><div class="card rise" style="--i:1">
         <div class="sec-mini" style="padding:14px 14px 0"><b>📚 ${tr('قائمة المراجع', 'Bibliographie')} <span class="hint num">(${D.items.length})</span></b></div>

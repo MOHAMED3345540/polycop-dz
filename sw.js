@@ -10,7 +10,7 @@
    مهم: غيّر VERSION عند كل نشر جديد حتى يحصل المستخدمون على التحديث.
    ===================================================================== */
 
-const VERSION = 'pdz-v2.2.0';
+const VERSION = 'pdz-v2.2.1';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const CDN_CACHE = 'pdz-cdn-v1'; // يبقى بين الإصدارات لأن محتوى CDN ثابت
