@@ -9,6 +9,11 @@
 <meta name="color-scheme" content="light dark">
 <!-- تطبيق الوضع الليلي واللغة قبل رسم الصفحة (يمنع الوميض الأبيض) -->
 <script>try{var _s=(JSON.parse(localStorage.getItem('polycopdz:v1')||'{}').settings)||{},_d=_s.theme==='dark'||(_s.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches),_h=document.documentElement;_h.dataset.theme=_d?'dark':'light';if(_s.lang==='fr'){_h.lang='fr';_h.dir='ltr';}}catch(e){}</script>
+<!-- 💰 Google AdSense: بعد الحصول على معرّف الناشر (ca-pub-…) أزل علامات التعليق من السطرين وضع معرّفك
+     (ويُضبط أيضاً CONFIG.ADS.ADSENSE_CLIENT). السطران هنا يساعدان Google على التحقق من ملكية الموقع.
+<meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -356,6 +361,7 @@ kbd{font-family:"Inter",monospace;font-size:11.5px;font-weight:600;padding:2px 7
 .ad-slot{margin:26px 0;min-height:64px;border-radius:16px;display:grid;place-items:center;
   border:1.5px dashed var(--line-2);color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.02em;background:var(--surface-2)}
 .ad-slot:empty{display:none}
+.ad-slot.ad-live{display:block;border:0;background:none;min-height:0;place-items:initial}
 
 /* =====================================================================
    7) صفحات داخلية: رأس الصفحة، الإعدادات، المحفظة
@@ -1470,7 +1476,7 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 
 /* ===== 1. الإعدادات العامة ===== */
 const CONFIG = {
-  VERSION: '2.0.0',
+  VERSION: '2.1.0',
   LS_KEY: 'polycopdz:v1',
   DAILY_REWARD: 20,          // مكافأة يومية
   STREAK_BONUS: 30,          // مكافأة إضافية كل 7 أيام متتالية
@@ -1481,7 +1487,19 @@ const CONFIG = {
   AD_DAILY_CAP: 10,          // حد يومي للإعلانات (تطلبه أغلب شبكات الإعلانات)
   COST_PDF: 10,              // تصدير قالب PDF
   COST_AI: 5,                // طلب للمساعد الذكي
-  SHOW_AD_PLACEHOLDERS: true // اجعلها false لإخفاء أماكن الإعلانات الفارغة قبل تفعيل الإعلانات
+  SHOW_AD_PLACEHOLDERS: true, // اجعلها false لإخفاء أماكن الإعلانات الفارغة (تُخفى تلقائياً عند تفعيل AdSense)
+
+  /* 💰 الإعلانات — املأ هذه القيم بعد قبول موقعك في AdSense (كل شيء آخر جاهز)
+     ADSENSE_CLIENT: معرّف الناشر، يبدأ بـ ca-pub- (AdSense ← الحساب ← معلومات الحساب)
+     SLOTS: معرّفات الوحدات الإعلانية (AdSense ← الإعلانات ← حسب الوحدة الإعلانية). إن تُركت فارغة
+            تعمل "الإعلانات التلقائية" (Auto ads) التي يضعها Google بنفسه.
+     GPT_REWARDED_UNIT: (اختياري) وحدة إعلان مكافئ من Google Ad Manager، مثل '/1234567/polycop_rewarded'.
+            ⚠️ لا تضع أبداً بانر AdSense عادياً مقابل مكافأة: سياسات Google تمنع ذلك. */
+  ADS: {
+    ADSENSE_CLIENT: '',
+    SLOTS: { 'home-top': '', 'tools-bottom': '', 'tool-bottom': '', 'wallet-bottom': '' },
+    GPT_REWARDED_UNIT: ''
+  }
 };
 
 /* ===== 2. أدوات مساعدة ===== */
@@ -2020,12 +2038,68 @@ const Douro = {
 */
 const Ads = {
   /* بانر خفيف لا يعطّل الاستعمال */
+  live() { return /^ca-pub-\d{10,}$/.test(CONFIG.ADS.ADSENSE_CLIENT || ''); },
   banner(slotName) {
-    /* 👇 مكان كود البانر لاحقاً. مثال AdSense:
-       <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX" data-ad-slot="YYYY" data-ad-format="auto" data-full-width-responsive="true"></ins>
-       ثم بعد إدراج الصفحة: (adsbygoogle = window.adsbygoogle || []).push({});
-       وأضف سكربت AdSense مرة واحدة في <head>. */
+    const unit = CONFIG.ADS.SLOTS[slotName];
+    if (this.live()) {
+      // AdSense مفعّل: وحدة إعلانية حقيقية، أو لا شيء (Google يضع الإعلانات التلقائية بنفسه)
+      return /^\d{6,}$/.test(unit || '') ? `<div class="ad-slot ad-live no-print" data-ad-slot="${slotName}"><ins class="adsbygoogle" style="display:block" data-ad-client="${CONFIG.ADS.ADSENSE_CLIENT}" data-ad-slot="${unit}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>` : '';
+    }
     return `<div class="ad-slot no-print" data-ad-slot="${slotName}" aria-label="${t('ad_space')}">${CONFIG.SHOW_AD_PLACEHOLDERS ? t('ad_space') : ''}</div>`;
+  },
+  /* يحمّل سكربت AdSense مرة واحدة (إلا إذا كان موجوداً في <head>) */
+  init() {
+    if (!this.live() || document.querySelector('script[src*="adsbygoogle.js"]')) return;
+    const s = document.createElement('script');
+    s.async = true; s.crossOrigin = 'anonymous';
+    s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CONFIG.ADS.ADSENSE_CLIENT}`;
+    document.head.appendChild(s);
+  },
+  /* تُستدعى بعد كل تغيير صفحة: تفعّل وحدات <ins> الجديدة */
+  fill() {
+    if (!this.live()) return;
+    document.querySelectorAll('ins.adsbygoogle:not([data-pdz])').forEach((ins) => {
+      ins.setAttribute('data-pdz', '1');
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    });
+  },
+  /* مكافأة مشتركة بعد إعلان مكتمل */
+  grant() {
+    S.ads.count++;
+    Douro.earn(CONFIG.AD_REWARD, 'ad');
+    UI.confetti(); UI.toast(t('earned', { n: CONFIG.AD_REWARD }), 'gold');
+    if (Router.current().name === 'wallet') setTimeout(() => Router.render(true), 300);
+  },
+  /* إعلان مكافئ حقيقي عبر Google Ad Manager (GPT) — صيغة مصممة رسمياً للمكافآت */
+  gptRewarded() {
+    const unit = CONFIG.ADS.GPT_REWARDED_UNIT;
+    if (!this._gpt) {
+      this._gpt = true;
+      const s = document.createElement('script');
+      s.async = true; s.crossOrigin = 'anonymous'; s.src = 'https://securepubads.g.doubleclick.net/tag/js/gpt.js';
+      document.head.appendChild(s);
+    }
+    UI.toast(tr('جاري تحميل الإعلان…', 'Chargement de la publicité…'));
+    window.googletag = window.googletag || { cmd: [] };
+    window.googletag.cmd.push(() => {
+      const gt = window.googletag; // نقرأ الكائن بعد تحميل gpt.js
+      const slot = gt.defineOutOfPageSlot(unit, gt.enums.OutOfPageFormat.REWARDED);
+      if (!slot) { UI.toast(tr('الإعلانات المكافئة غير متاحة على هذا الجهاز حالياً', 'Pub récompensée indisponible sur cet appareil'), 'error'); return; }
+      slot.addService(gt.pubads());
+      let granted = false;
+      const pubads = gt.pubads();
+      const off = () => { try { ['rewardedSlotReady', 'rewardedSlotGranted', 'rewardedSlotClosed', 'slotRenderEnded'].forEach((n, i) => pubads.removeEventListener(n, [onReady, onGranted, onClosed, onEnd][i])); } catch (e) {} };
+      const onReady = (e) => { if (e.slot === slot) e.makeRewardedVisible(); };
+      const onGranted = (e) => { if (e.slot === slot) granted = true; };
+      const onClosed = (e) => { if (e.slot !== slot) return; off(); gt.destroySlots([slot]); if (granted) this.grant(); else UI.toast(tr('أُغلق الإعلان قبل نهايته — لا مكافأة هذه المرة', 'Pub fermée avant la fin — pas de récompense'), 'error'); };
+      const onEnd = (e) => { if (e.slot === slot && e.isEmpty) { off(); gt.destroySlots([slot]); UI.toast(tr('لا يوجد إعلان متاح الآن، أعد المحاولة لاحقاً', 'Aucune pub disponible, réessayez plus tard'), 'error'); } };
+      pubads.addEventListener('rewardedSlotReady', onReady);
+      pubads.addEventListener('rewardedSlotGranted', onGranted);
+      pubads.addEventListener('rewardedSlotClosed', onClosed);
+      pubads.addEventListener('slotRenderEnded', onEnd);
+      gt.enableServices();
+      gt.display(slot);
+    });
   },
 
   adsLeftToday() {
@@ -2036,6 +2110,8 @@ const Ads = {
   /* نافذة الإعلان المكافئ: عداد 15 ثانية ثم +10 دورو و confetti */
   showRewarded() {
     if (this.adsLeftToday() <= 0) { UI.toast(t('ad_cap'), 'error'); return; }
+    if (CONFIG.ADS.GPT_REWARDED_UNIT) return this.gptRewarded(); // إعلان مكافئ حقيقي
+    // بدون شبكة إعلانات مكافئة: عداد تجريبي (لا يُعرض فيه أي بانر AdSense — ممنوع بالسياسات)
     const total = CONFIG.AD_SECONDS;
     const C = 2 * Math.PI * 42;
     let left = total, timer = null, done = false;
@@ -2316,13 +2392,13 @@ const Views = {
       <p>Polycop DZ موقع ثابت بدون سيرفر وبدون قاعدة بيانات. كل ما تدخله (ملفك، نقاطك، ملاحظاتك، رصيد الدورو) يُحفظ في ذاكرة متصفحك (localStorage) فقط، ولا يُرسل إلينا أبداً.</p>
       <h2>الملفات</h2><p>أدوات PDF والصور تعمل داخل متصفحك. ملفاتك لا تغادر جهازك.</p>
       <h2>المساعد الذكي</h2><p>عند استعمال أدوات الذكاء الاصطناعي، يُرسل النص الذي تكتبه مباشرة من متصفحك إلى Google Gemini باستعمال مفتاحك الخاص، ويخضع لسياسة خصوصية Google. مفتاحك يبقى في جهازك. لا تُدخل معلومات شخصية حساسة.</p>
-      <h2>الإعلانات</h2><p>قد تعرض أماكن الإعلانات محتوى من شبكات إعلانية قد تستعمل ملفات تعريف الارتباط وفق سياساتها الخاصة.</p>
+      <h2>الإعلانات</h2><p>يستعمل الموقع Google AdSense لعرض الإعلانات. تستعمل Google وشركاؤها ملفات تعريف الارتباط (cookies) لعرض إعلانات بناءً على زياراتك السابقة لهذا الموقع أو لمواقع أخرى. يمكنك إيقاف الإعلانات المخصّصة من <a href="https://adssettings.google.com" target="_blank" rel="noopener">إعدادات الإعلانات في Google</a>. لمعرفة المزيد: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">كيف تستعمل Google ملفات تعريف الارتباط في الإعلانات</a>. مشاهدة الإعلانات المكافئة اختيارية دائماً.</p>
       <h2>التحكم الكامل</h2><p>يمكنك تصدير بياناتك أو مسحها نهائياً في أي وقت من الإعدادات. مسح بيانات المتصفح يحذفها أيضاً، لذا احتفظ بنسخة احتياطية.</p>` : `
       <h2 style="margin-top:0">🔒 Vos données restent sur votre appareil</h2>
       <p>Polycop DZ est un site statique, sans serveur ni base de données. Tout ce que vous saisissez (profil, notes, Douros) est stocké uniquement dans votre navigateur (localStorage) et ne nous est jamais envoyé.</p>
       <h2>Fichiers</h2><p>Les outils PDF et images fonctionnent dans votre navigateur. Vos fichiers ne quittent pas votre appareil.</p>
       <h2>Assistant IA</h2><p>Avec les outils IA, votre texte est envoyé directement de votre navigateur à Google Gemini avec votre propre clé, selon la politique de confidentialité de Google. Votre clé reste sur votre appareil. N'y saisissez pas d'informations sensibles.</p>
-      <h2>Publicités</h2><p>Les espaces publicitaires peuvent afficher du contenu de réseaux qui utilisent des cookies selon leurs propres politiques.</p>
+      <h2>Publicités</h2><p>Ce site utilise Google AdSense. Google et ses partenaires utilisent des cookies pour diffuser des annonces basées sur vos visites précédentes sur ce site ou d'autres sites. Vous pouvez désactiver la publicité personnalisée dans les <a href="https://adssettings.google.com" target="_blank" rel="noopener">paramètres des annonces Google</a>. En savoir plus : <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">comment Google utilise les cookies publicitaires</a>. Les publicités récompensées restent toujours optionnelles.</p>
       <h2>Contrôle total</h2><p>Exportez ou effacez vos données à tout moment depuis les Réglages. Vider les données du navigateur les supprime aussi : gardez une sauvegarde.</p>`}</article>`;
   },
 
@@ -6616,6 +6692,7 @@ const Router = {
     App.baseTitle = document.title;
     if (typeof Pomo !== 'undefined') Pomo.emit();
     if (name === 'tools') App.bindToolFilter();
+    Ads.fill();
     if (name === 'ai') { AI.bindSettings($('#view'), () => Router.render(true)); $('[data-ai-cta]')?.addEventListener('click', () => AI.showGuide()); }
     if (name === 'settings') App.bindSettings();
   }
@@ -6813,6 +6890,7 @@ const PWA = {
   App.renderChrome();
   PWA.init();
   Pomo.init();
+  Ads.init();
   Router.render();
   if (!S.onboarded) Onboarding.open();
 })();
