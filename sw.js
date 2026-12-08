@@ -1,0 +1,129 @@
+/* =====================================================================
+   Polycop DZ — Service Worker (تطبيق PWA يعمل بدون إنترنت)
+   ---------------------------------------------------------------------
+   الاستراتيجيات:
+   - ملفات التطبيق الأساسية: تُخزَّن عند التثبيت (precache).
+   - صفحات التنقل: الشبكة أولاً (مع مهلة قصيرة) ثم النسخة المخزنة.
+   - ملفات الموقع نفسه: stale-while-revalidate (سريع + يتحدّث في الخلفية).
+   - الخطوط ومكتبات CDN: cache-first (تُحمَّل مرة واحدة ثم تعمل بدون إنترنت).
+   - طلبات Gemini API: الشبكة فقط — لا تُخزَّن أبداً.
+   مهم: غيّر VERSION عند كل نشر جديد حتى يحصل المستخدمون على التحديث.
+   ===================================================================== */
+
+const VERSION = 'pdz-v2.0.0';
+const SHELL_CACHE = `${VERSION}-shell`;
+const RUNTIME_CACHE = `${VERSION}-runtime`;
+const CDN_CACHE = 'pdz-cdn-v1'; // يبقى بين الإصدارات لأن محتوى CDN ثابت
+
+const SHELL = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png'
+];
+
+const CDN_HOSTS = [
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
+  'cdn.jsdelivr.net',
+  'unpkg.com',
+  'cdnjs.cloudflare.com'
+];
+
+const NEVER_CACHE_HOSTS = ['generativelanguage.googleapis.com'];
+
+/* ---------- التثبيت ---------- */
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL))
+  );
+});
+
+/* ---------- التفعيل: حذف الكاش القديم ---------- */
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter((k) => k !== SHELL_CACHE && k !== RUNTIME_CACHE && k !== CDN_CACHE)
+        .map((k) => caches.delete(k))
+    );
+    await self.clients.claim();
+  })());
+});
+
+/* ---------- رسالة من الصفحة: تفعيل النسخة الجديدة فوراً ---------- */
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING') self.skipWaiting();
+});
+
+/* ---------- اعتراض الطلبات ---------- */
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (NEVER_CACHE_HOSTS.includes(url.hostname)) return; // الذكاء الاصطناعي: شبكة فقط
+
+  // 1) التنقل بين الصفحات
+  if (req.mode === 'navigate') {
+    event.respondWith(networkFirst(req));
+    return;
+  }
+
+  // 2) الخطوط والمكتبات الخارجية
+  if (CDN_HOSTS.includes(url.hostname)) {
+    event.respondWith(cacheFirst(req, CDN_CACHE));
+    return;
+  }
+
+  // 3) ملفات الموقع نفسه
+  if (url.origin === self.location.origin) {
+    event.respondWith(staleWhileRevalidate(req));
+  }
+});
+
+async function networkFirst(req) {
+  const cache = await caches.open(SHELL_CACHE);
+  try {
+    const res = await promiseTimeout(fetch(req), 3500);
+    if (res && res.ok) cache.put('./index.html', res.clone());
+    return res;
+  } catch (e) {
+    return (await cache.match('./index.html')) ||
+           (await cache.match('./')) ||
+           new Response('<h1 dir="rtl">لا يوجد اتصال بالإنترنت</h1>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  }
+}
+
+async function cacheFirst(req, cacheName) {
+  const cache = await caches.open(cacheName);
+  const hit = await cache.match(req);
+  if (hit) return hit;
+  try {
+    const res = await fetch(req);
+    if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
+    return res;
+  } catch (e) {
+    return new Response('', { status: 504 });
+  }
+}
+
+async function staleWhileRevalidate(req) {
+  const cache = await caches.open(RUNTIME_CACHE);
+  const hit = (await cache.match(req)) || (await caches.match(req));
+  const network = fetch(req)
+    .then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; })
+    .catch(() => null);
+  return hit || (await network) || new Response('', { status: 504 });
+}
+
+function promiseTimeout(p, ms) {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('timeout')), ms);
+    p.then((v) => { clearTimeout(t); resolve(v); }, (e) => { clearTimeout(t); reject(e); });
+  });
+}
