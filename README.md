@@ -21,3 +21,26 @@
 - ملف واحد `index.html` (HTML + CSS + JavaScript خالص) + `sw.js` (PWA) + `manifest.json`
 - مكتبة خارجية واحدة تُحمَّل عند الحاجة: `pdf-lib` (أدوات PDF)
 - عربي (RTL) / فرنسي · وضع ليلي · يعمل بدون إنترنت بعد أول زيارة
+
+## 🇬🇧 English Academy (A0 → C2)
+
+- `english.json`: المستويات والدروس (188 درساً، فيديوهات YouTube من BBC Learning English و VOA Learning English و British Council).
+- `english-practice.json`: تمارين كل درس + بنك أسئلة اختبار تحديد المستوى واختبارات الانتقال.
+- الفيديو يُشغَّل من خوادم YouTube (youtube-nocookie) ولا يُخزَّن على الموقع.
+- تقدم الطالب محفوظ على جهازه (`localStorage`)، ويُنقل بالنسخة الاحتياطية من الإعدادات.
+- يكتمل الدرس = مشاهدة 85% من الفيديو فعلاً + 60% في التمرين.
+- إتقان المستوى = تقدم الدروس 70% + كل مهارة 50% + اختبار الانتقال 70%.
+
+### إدارة الدروس
+1. افتح `#/en/admin` (رابط «إدارة الدروس» أسفل صفحة الأكاديمية).
+2. أضف، عدّل، رتّب، أخفِ أو احذف الدروس. التعديلات تُحفظ مسودةً على جهازك.
+3. اضغط «تصدير english.json» وارفع الملف إلى GitHub مكان القديم ليصل التعديل إلى كل الطلاب.
+4. زر «فحص كل الفيديوهات» يكشف الفيديوهات المحذوفة أو التي أصبحت تمنع التضمين.
+
+## 🇫🇷 Académie de français (A0 → C2)
+
+- نفس محرك الأكاديمية الإنجليزية (`const FR = Object.create(EN)` بإعدادات مختلفة).
+- `french.json`: 181 درساً من Learn French With Alexa و Easy French و Français avec Pierre و innerFrench و French School TV و TEDx، وكتب صوتية من الملك العام (Maupassant، Perrault، Verne، Hugo).
+- `french-practice.json`: التمارين + بنك اختبارات المستوى (مع تحضير DELF/DALF).
+- الروابط: `#/fr` · `#/fr/A1` · `#/fr/l.A1L01` · `#/fr/place` · `#/fr/test.B2` · `#/fr/admin`.
+- لإضافة لغة ثالثة لاحقاً: نسخة جديدة بـ `Object.create(EN)` + ملفا `xxx.json` و `xxx-practice.json` + سطر في الموجّه.
