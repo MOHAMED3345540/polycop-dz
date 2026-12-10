@@ -763,6 +763,16 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 .cd b{display:block;font-size:clamp(24px,7vw,34px);font-weight:800;line-height:1.1}
 .cd span{font-size:11.5px;opacity:.75;font-weight:700}
 .ex-list{display:grid;gap:10px;margin-top:14px}
+.ab-sum{display:grid;gap:4px;padding:16px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--ok)}
+.ab-sum.warn{border-inline-start-color:#F59E0B}.ab-sum.out{border-inline-start-color:#DC2626}.ab-sum span{font-size:13px;color:var(--text-2)}
+.ab-list{display:grid;gap:12px}
+.ab-card{--c:var(--ok);padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);display:grid;gap:10px}
+.ab-card.warn{--c:#D97706}.ab-card.out{--c:#DC2626;border-color:rgba(220,38,38,.35)}
+.ab-top{display:flex;align-items:center;gap:8px}.ab-name{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ab-name b{font-size:16px;overflow-wrap:anywhere}
+.ab-nums{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text-2)}.ab-nums b{font-size:17px;color:var(--text)}
+.ab-bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}.ab-bar i{display:block;height:100%;border-radius:inherit;background:var(--c);transition:width .3s}
+.ab-st{font-size:13px;font-weight:800;color:var(--c)}
+.ab-acts{display:flex;flex-wrap:wrap;gap:8px}.ab-hist{margin-top:2px}
 .ex-card{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
 .ex-days{--u:var(--ok);flex:none;width:66px;height:66px;border-radius:16px;display:grid;place-content:center;text-align:center;
   background:color-mix(in srgb,var(--u) 12%,transparent);color:var(--u)}
@@ -883,9 +893,16 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 .support-wrap{display:grid;gap:14px;max-width:620px;margin-inline:auto}
 .support-hero{text-align:center}.support-hero h2{font-size:20px;margin:10px 0 8px;line-height:1.5}.support-hero p{line-height:1.85}
 .support-heart{width:68px;height:68px;margin:0 auto;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#FB7185,#E11D48);box-shadow:0 12px 26px -10px rgba(225,29,72,.7)}
-.btn-paypal{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;padding:14px;font-size:17px;background:#FFC439;color:#111;border-radius:14px;text-decoration:none;font-weight:800}
-.btn-paypal .ltr{direction:ltr;font-family:Inter,sans-serif;font-style:italic}
-.support-qr{display:flex;align-items:center;gap:16px}.support-qr img{width:120px;height:120px;border-radius:12px;background:#fff;padding:6px;flex:none}.support-qr p{margin:4px 0 0;font-size:13.5px}
+.support-rip{display:grid;gap:14px}
+.rip-head{display:flex;align-items:center;gap:12px}.rip-head div{display:grid;gap:2px}.rip-head span{font-size:13px}
+.rip-logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none;font:800 16px Inter,sans-serif;color:#fff;background:linear-gradient(140deg,#FACC15,#CA8A04)}
+.rip-box{border:1.5px dashed var(--line-2);border-radius:14px;padding:12px 14px;text-align:center;background:var(--surface-2)}
+.rip-box small{display:block;font-weight:800;color:var(--text-2);font-size:12px;letter-spacing:.08em}
+.rip-box code{display:block;font:800 clamp(17px,5.4vw,22px) Inter,ui-monospace,monospace;letter-spacing:.04em;color:var(--text);margin-top:4px;direction:ltr;word-break:break-all}
+.support-steps{margin:0;padding-inline-start:22px;display:grid;gap:6px;color:var(--text-2);line-height:1.75;font-size:14.5px}
+.support-story{display:flex;gap:14px;align-items:flex-start}.support-story p{margin:4px 0 12px;font-size:14px;line-height:1.75}.support-story>div:last-child{flex:1;min-width:0}
+.story-ico{font-size:34px;line-height:1;flex:none}
+.story-prev{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:18px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
 .support-list{margin:8px 0 0;padding-inline-start:20px;display:grid;gap:6px;color:var(--text-2);line-height:1.7}
 
 
@@ -1829,8 +1846,10 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 
 /* ===== 1. الإعدادات العامة ===== */
 const CONFIG = {
-  VERSION: '2.6.2',
-  SUPPORT_URL: 'https://www.paypal.com/donate/?business=ahmeeeedyasin%40gmail.com&no_recurring=0&item_name=Polycop+DZ', // رابط الدعم على PayPal
+  VERSION: '2.8.0',
+  // رقم RIP (بريد الجزائر / بريدي موب) لصفحة «ادعم المشروع»: 20 رقماً بالضبط، وإلا لن يظهر قسم التحويل
+  SUPPORT_RIP: '00799999004265664640',
+  SITE_URL: 'https://mohamed3345540.github.io/polycop-dz/',
   LS_KEY: 'polycopdz:v1',
   DAILY_REWARD: 20,          // مكافأة يومية
   STREAK_BONUS: 30,          // مكافأة إضافية كل 7 أيام متتالية
@@ -2051,6 +2070,7 @@ const ICONS = {
   lock: 'M6 11h12v9.5H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
   plus: 'M12 5v14M5 12h14',
   copy: 'M9 9h10.5v10.5H9zM15 9V4.5H4.5V15H9',
+  share: 'M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5',
   sparkles: 'M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7zM18 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z',
   calc: 'M6.5 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8.5 6.5h7v3h-7zM8.7 13.5h.1M12 13.5h.1M15.3 13.5h.1M8.7 17h.1M12 17h.1M15.3 17h.1',
   target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 11.5v1',
@@ -2150,6 +2170,7 @@ const TOOLS = [
   T('pomodoro', 'مؤقت Pomodoro', 'Minuteur Pomodoro', 'ركّز 25 دقيقة، استرح 5، وتابع إحصائياتك الأسبوعية.', 'Concentrez-vous 25 min, pause 5 min, stats hebdo.', 'timer', 'study', 2, { kw: 'timer تركيز focus' }),
   T('timetable', 'جدول التوقيت', 'Emploi du temps', 'أنشئ جدولك الأسبوعي بالألوان وصدّره كخلفية للهاتف.', "Créez votre emploi du temps coloré, exportable en fond d'écran.", 'table', 'study', 2, { kw: 'emploi du temps توقيت' }),
   T('exam-countdown', 'عداد الامتحانات', 'Compte à rebours examens', 'كم بقي على كل امتحان؟', 'Combien de jours avant chaque examen ?', 'hourglass', 'study', 2, { kw: 'examens امتحانات countdown' }),
+  T('absences', 'متابعة الغيابات', 'Suivi des absences', 'غيابات TD و TP، المبرّرة وغير المبرّرة، وتنبيه قبل الإقصاء.', 'Absences TD/TP, justifiées ou non, avec alerte avant l’exclusion.', 'calcheck', 'study', 2, { kw: 'absences غيابات exclusion إقصاء TD TP' }),
   T('tasks', 'المهام والواجبات', 'Tâches & devoirs', 'واجباتك وتواريخ التسليم في مكان واحد.', 'Vos devoirs et dates de remise au même endroit.', 'checklist', 'study', 2, { kw: 'todo devoirs واجبات' }),
   T('notes', 'دفتر الملاحظات', 'Bloc-notes', 'ملاحظات Markdown مرتبة حسب المقياس.', 'Notes Markdown classées par matière.', 'notebook', 'study', 2, { kw: 'notes ملاحظات markdown' }),
   T('flashcards', 'البطاقات التعليمية', 'Flashcards', 'بطاقات مع تكرار متباعد: الصعبة تعود أكثر.', 'Cartes avec répétition espacée.', 'cards', 'study', 2, { kw: 'flashcards بطاقات حفظ' }),
@@ -2658,6 +2679,7 @@ const Views = {
         <div class="big num" data-douro>${fmt(S.douro.balance)}</div>
         <div class="wallet-actions">
           <button class="btn btn-gold" type="button" data-act="daily" ${Douro.claimedToday() ? 'disabled' : ''}>${ic('gift', 18)} ${Douro.claimedToday() ? '✓' : t('claim', { n: CONFIG.DAILY_REWARD })}</button>
+          <button class="btn btn-ghost" type="button" data-act="story">📸 ${tr('شارك إنجازك', 'Partager mes progrès')}</button>
           <button class="btn btn-outline" type="button" data-act="ad" ${left <= 0 ? 'disabled' : ''}>${ic('play', 16)} ${t('watch_ad', { n: CONFIG.AD_REWARD })}</button>
         </div>
       </section>
@@ -2721,7 +2743,7 @@ const Views = {
         <div class="card list rise" style="--i:3">
           <button class="row" type="button" data-act="install" ${PWA.deferred ? '' : 'aria-disabled="true"'}><span class="ri">${ic('phone', 20)}</span><div class="rt"><b>${t('install')}</b><span>${installState}</span></div></button>
           <a class="row" href="#/wallet"><span class="ri">${coin(22)}</span><div class="rt"><b>${t('wallet_title')}</b><span class="num"><span data-douro>${fmt(S.douro.balance)}</span> Douro</span></div>${ic('chev', 18, 'class="flip muted"')}</a>
-          <a class="row" href="#/support"><span class="ri" style="color:#E11D48">${ic('heart', 20)}</span><div class="rt"><b>${tr('ادعم المشروع', 'Soutenir le projet')}</b><span>${tr('تبرّع عبر PayPal أو شارك التطبيق', 'Don via PayPal ou partage')}</span></div>${ic('chev', 18, 'class="flip muted"')}</a>
+          <a class="row" href="#/support"><span class="ri" style="color:#E11D48">${ic('heart', 20)}</span><div class="rt"><b>${tr('ادعم المشروع', 'Soutenir le projet')}</b><span>${tr('تبرّع عبر بريدي موب أو شارك التطبيق', 'Don BaridiMob ou partage')}</span></div>${ic('chev', 18, 'class="flip muted"')}</a>
           <a class="row" href="#/about"><span class="ri">${ic('info', 20)}</span><div class="rt"><b>${t('about')}</b><span>${t('about_d')}</span></div>${ic('chev', 18, 'class="flip muted"')}</a>
           <a class="row" href="#/privacy"><span class="ri">${ic('shield', 20)}</span><div class="rt"><b>${t('privacy')}</b><span>${t('privacy_d')}</span></div>${ic('chev', 18, 'class="flip muted"')}</a>
         </div>
@@ -2755,28 +2777,37 @@ const Views = {
   },
 
   support() {
-    const url = CONFIG.SUPPORT_URL;
+    const rip = Support.rip();
     return `${pageHead(tr('ادعم المشروع', 'Soutenir le projet'), '', '#/settings')}
     <div class="support-wrap">
       <article class="card pad rise support-hero">
         <div class="support-heart">${ic('heart', 34)}</div>
         <h2>${tr('Polycop DZ مجاني… وسيبقى مجانياً', 'Polycop DZ est gratuit… et le restera')}</h2>
         <p class="muted">${tr('بلا حسابات ولا اشتراكات. إذا ساعدك التطبيق في دراستك وأردت المساهمة في استضافته وتطوير أدوات جديدة، يمكنك دعمنا بالمبلغ الذي تريده. الدعم اختياري تماماً ولا يغيّر شيئاً في استعمالك للتطبيق.', 'Sans compte ni abonnement. Si l’app vous aide dans vos études et que vous souhaitez contribuer à son hébergement et à de nouveaux outils, vous pouvez nous soutenir du montant de votre choix. C’est entièrement facultatif et ne change rien à votre utilisation.')}</p>
-        <a class="btn btn-paypal" href="${url}" target="_blank" rel="noopener noreferrer"><span class="ltr"><b style="color:#003087">Pay</b><b style="color:#0079C1">Pal</b></span> ${tr('تبرّع الآن', 'Faire un don')}</a>
-        <p class="hint">${tr('تُفتح صفحة PayPal الرسمية الآمنة. لا نرى بيانات بطاقتك أبداً.', 'La page officielle et sécurisée de PayPal s’ouvre. Nous ne voyons jamais vos données bancaires.')}</p>
       </article>
-      <article class="card pad rise support-qr" style="--i:1">
-        <img src="support-qr.png" alt="PayPal QR" width="180" height="180" loading="lazy">
-        <div><b>${tr('من جهاز آخر؟', 'Depuis un autre appareil ?')}</b><p class="muted">${tr('امسح الرمز بكاميرا الهاتف لفتح صفحة الدعم.', 'Scannez le code avec l’appareil photo pour ouvrir la page de don.')}</p></div>
+      ${rip ? `<article class="card pad rise support-rip" style="--i:1">
+        <div class="rip-head"><span class="rip-logo">DZ</span><div><b>${tr('تحويل عبر بريدي موب / CCP', 'Virement BaridiMob / CCP')}</b><span class="muted">${tr('بالدينار الجزائري، من أي حساب بريدي أو بنكي', 'En dinars, depuis tout compte CCP ou bancaire')}</span></div></div>
+        <div class="rip-box"><small>RIP</small><code class="num ltr" id="ripNum">${Support.fmtRip(rip)}</code></div>
+        <button class="btn btn-primary" type="button" data-act="copy-rip" style="width:100%">${ic('copy', 18)} ${tr('نسخ رقم RIP', 'Copier le RIP')}</button>
+        <ol class="support-steps">
+          <li>${tr('افتح تطبيق <b>بريدي موب</b> واختر «تحويل» (Virement).', 'Ouvrez <b>BaridiMob</b> et choisissez « Virement ».')}</li>
+          <li>${tr('الصق رقم RIP المنسوخ.', 'Collez le RIP copié.')}</li>
+          <li>${tr('اكتب المبلغ الذي تريده وأكّد. شكراً لك 💚', 'Saisissez le montant de votre choix et validez. Merci 💚')}</li>
+        </ol>
+      </article>` : ''}
+      <article class="card pad rise support-story" style="--i:2">
+        <div class="story-ico">📸</div>
+        <div><b>${tr('شارك إنجازك في Story', 'Partagez vos progrès en Story')}</b><p class="muted">${tr('نصنع لك صورة جميلة بإحصائياتك (السلسلة، الدورو، مستواك في الإنجليزية والفرنسية) لتنشرها في إنستغرام أو واتساب. أفضل دعم: أن يعرف زملاؤك التطبيق!', 'Une belle image de vos stats (série, Douros, niveaux d’anglais et de français) à publier sur Instagram ou WhatsApp. Le meilleur soutien : faire connaître l’app !')}</p>
+        <button class="btn btn-gold" type="button" data-act="story" style="width:100%">${tr('اصنع صورة إنجازي', 'Créer mon image')}</button></div>
       </article>
-      <article class="card pad rise" style="--i:2">
-        <h3 style="margin:0 0 6px">${tr('لا تملك PayPal؟ هناك طرق أخرى 💚', 'Pas de PayPal ? D’autres façons d’aider 💚')}</h3>
+      <article class="card pad rise" style="--i:3">
+        <h3 style="margin:0 0 6px">${tr('طرق أخرى للدعم 💚', 'D’autres façons d’aider 💚')}</h3>
         <ul class="support-list">
           <li>${tr('شارك التطبيق مع زملائك في القسم وفي مجموعات الدفعة', 'Partagez l’app avec vos camarades et groupes de promo')}</li>
           <li>${tr('ثبّته على هاتفك واستعمله يومياً', 'Installez-la et utilisez-la chaque jour')}</li>
           <li>${tr('شاهد إعلاناً اختيارياً من المحفظة', 'Regardez une pub facultative depuis le portefeuille')}</li>
         </ul>
-        <button class="btn btn-primary" type="button" data-act="share-app" style="width:100%;margin-top:12px">${tr('شارك التطبيق', 'Partager l’app')}</button>
+        <button class="btn btn-ghost" type="button" data-act="share-app" style="width:100%;margin-top:12px">${ic('share', 18)} ${tr('شارك رابط التطبيق', 'Partager le lien')}</button>
       </article>
     </div>`;
   },
@@ -4231,10 +4262,82 @@ function renderFlashcards(root) {
   draw();
 }
 
+/* ——— متابعة الغيابات ——— */
+function renderAbsences(root) {
+  const A = Store.tool('absences', { mods: [], limU: 3, limT: 5 });
+  if (!Array.isArray(A.mods)) A.mods = []; if (!(A.limU > 0)) A.limU = 3; if (!(A.limT > 0)) A.limT = 5;
+  let kind = 'TD', open = null;
+  const cnt = (m) => { const u = m.a.filter((x) => !x.just).length; return { u, j: m.a.length - u, t: m.a.length }; };
+  const state = (m) => { const c = cnt(m); if (c.u >= A.limU || c.t >= A.limT) return 'out'; if (c.u >= A.limU - 1 || c.t >= A.limT - 1) return 'warn'; return 'ok'; };
+  const LBL = { ok: tr('آمن', 'OK'), warn: tr('احذر: غياب واحد يفصلك', 'Attention : une absence de plus'), out: tr('بلغت حد الإقصاء', 'Seuil d’exclusion atteint') };
+  function draw() {
+    const risky = A.mods.filter((m) => state(m) !== 'ok');
+    root.innerHTML = `
+      ${A.mods.length ? `<section class="ab-sum rise ${risky.some((m) => state(m) === 'out') ? 'out' : risky.length ? 'warn' : 'ok'}">
+        <b>${risky.length ? tr(`⚠️ ${risky.length} مقياس في خطر`, `⚠️ ${risky.length} matière(s) à risque`) : tr('✅ كل مقاييسك في أمان', '✅ Toutes vos matières sont OK')}</b>
+        <span>${tr(`الحد: ${A.limU} غيابات غير مبرّرة أو ${A.limT} غيابات في المجموع لكل مقياس`, `Seuil : ${A.limU} absences non justifiées ou ${A.limT} au total par matière`)}</span></section>` : ''}
+      <div class="two-col" style="margin-top:16px">
+        <div>${A.mods.length ? `<div class="ab-list">${A.mods.map((m, i) => { const c = cnt(m), st = state(m), pct = Math.min(100, Math.max(c.u / A.limU, c.t / A.limT) * 100);
+          return `<div class="ab-card rise ${st}" style="--i:${Math.min(i, 8)}" data-id="${m.id}">
+            <div class="ab-top"><div class="ab-name"><b>${esc(m.name)}</b><span class="badge">${esc(m.kind)}</span></div>
+              <button type="button" class="icon-btn" data-do="delmod" aria-label="${tr('حذف', 'Supprimer')}">${ic('trash', 16)}</button></div>
+            <div class="ab-nums num"><span><b>${c.u}</b>/${A.limU} ${tr('غير مبرّر', 'non just.')}</span><span><b>${c.j}</b> ${tr('مبرّر', 'justifiée(s)')}</span><span><b>${c.t}</b>/${A.limT} ${tr('المجموع', 'total')}</span></div>
+            <div class="ab-bar"><i style="width:${pct}%"></i></div>
+            <div class="ab-st">${LBL[st]}</div>
+            <div class="ab-acts"><button type="button" class="btn btn-sm btn-outline" data-do="addU">${ic('plus', 15)} ${tr('غياب', 'Absence')}</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-do="addJ">${ic('plus', 15)} ${tr('غياب مبرّر', 'Justifiée')}</button>
+              ${c.t ? `<button type="button" class="btn btn-sm btn-ghost" data-do="hist">${ic('history', 15)} ${c.t}</button>` : ''}</div>
+            ${open === m.id && c.t ? `<div class="card list ab-hist">${m.a.slice().sort((x, y) => y.date.localeCompare(x.date)).map((x) => `<div class="row" data-aid="${x.id}"><div class="rt"><b>${esc(fmtD(x.date, { weekday: 'short', day: 'numeric', month: 'short' }))}</b><span>${x.just ? tr('مبرّر ✓', 'Justifiée ✓') : tr('غير مبرّر', 'Non justifiée')}</span></div>
+              <button type="button" class="btn btn-sm btn-ghost" data-do="tog">${x.just ? tr('إلغاء التبرير', 'Annuler just.') : tr('تبرير', 'Justifier')}</button>
+              <button type="button" class="icon-btn" data-do="dela" aria-label="${tr('حذف', 'Supprimer')}">${ic('x', 16)}</button></div>`).join('')}</div>` : ''}
+          </div>`; }).join('')}</div>`
+          : emptyState('calcheck', 'study', tr('لا توجد مقاييس بعد', 'Aucune matière'), tr('أضف مقاييس TD و TP، وسجّل كل غياب بضغطة. نُنبّهك قبل أن تبلغ حد الإقصاء.', 'Ajoutez vos matières TD/TP et notez chaque absence d’un geste. Vous serez alerté avant le seuil d’exclusion.'))}
+        </div>
+        <aside class="side">
+          <form class="card pad rise" id="abForm" autocomplete="off">
+            <h3 style="font-size:16px;margin-bottom:12px">${tr('إضافة مقياس', 'Ajouter une matière')}</h3>
+            <div class="field"><label>${tr('المقياس', 'Matière')}</label><input class="input" name="name" list="modList" required placeholder="${tr('مثلاً: Analyse 2', 'Ex : Analyse 2')}"></div>
+            <div class="field"><label>${tr('النوع', 'Type')}</label><div class="chips" id="abK">${['TD', 'TP', tr('محاضرة', 'Cours')].map((k) => `<button type="button" class="chip sm" aria-pressed="${kind === k}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div></div>
+            <button class="btn btn-primary btn-block" type="submit">${ic('plus', 18)} ${tr('إضافة', 'Ajouter')}</button>
+          </form>
+          <form class="card pad rise" id="abLim" style="margin-top:14px">
+            <h3 style="font-size:16px;margin-bottom:6px">${tr('حدّ الإقصاء', 'Seuil d’exclusion')}</h3>
+            <p class="hint" style="margin:0 0 10px">${tr('يختلف حسب الكلية. اضبطه حسب النظام الداخلي لكليتك.', 'Il varie selon la faculté : réglez-le selon votre règlement intérieur.')}</p>
+            <div class="grid-3"><div class="field"><label>${tr('غير مبرّرة', 'Non justifiées')}</label><input class="input num" type="number" min="1" max="20" name="u" value="${A.limU}"></div>
+              <div class="field"><label>${tr('المجموع', 'Total')}</label><input class="input num" type="number" min="1" max="30" name="t" value="${A.limT}"></div></div>
+            <button class="btn btn-ghost btn-block" type="submit">${t('save')}</button>
+          </form>
+        </aside>
+      </div>${modList()}`;
+  }
+  root.onsubmit = (e) => {
+    e.preventDefault(); const f = new FormData(e.target);
+    if (e.target.id === 'abForm') { const name = String(f.get('name') || '').trim(); if (!name) return; A.mods.push({ id: uid(), name, kind, a: [] }); Store.save(); draw(); UI.toast(tr('تمت الإضافة ✓', 'Ajoutée ✓')); }
+    if (e.target.id === 'abLim') { A.limU = Math.max(1, Math.min(20, +f.get('u') || 3)); A.limT = Math.max(A.limU, Math.min(30, +f.get('t') || 5)); Store.save(); draw(); UI.toast(t('saved')); }
+  };
+  root.onclick = (e) => {
+    const k = e.target.closest('#abK [data-k]'); if (k) { kind = k.dataset.k; root.querySelectorAll('#abK [data-k]').forEach((b) => b.setAttribute('aria-pressed', b === k)); return; }
+    const b = e.target.closest('[data-do]'); if (!b) return;
+    const card = b.closest('[data-id]'), m = card && A.mods.find((x) => x.id === card.dataset.id); if (!m) return;
+    const before = state(m);
+    switch (b.dataset.do) {
+      case 'addU': case 'addJ': m.a.push({ id: uid(), date: dayKey(), just: b.dataset.do === 'addJ' }); break;
+      case 'hist': open = open === m.id ? null : m.id; break;
+      case 'tog': { const x = m.a.find((y) => y.id === b.closest('[data-aid]').dataset.aid); if (x) x.just = !x.just; break; }
+      case 'dela': m.a = m.a.filter((y) => y.id !== b.closest('[data-aid]').dataset.aid); break;
+      case 'delmod': { const i = A.mods.indexOf(m); A.mods.splice(i, 1); Store.save(); draw(); UI.toast(tr('حُذف المقياس', 'Matière supprimée'), 'ok', { label: tr('تراجع', 'Annuler'), fn: () => { A.mods.splice(i, 0, m); Store.save(); if (Router.current().arg === 'absences') draw(); } }); return; }
+    }
+    Store.save(); draw();
+    const after = state(m);
+    if (after !== before && after !== 'ok') UI.toast(after === 'out' ? tr(`🚫 ${m.name}: بلغت حد الإقصاء`, `🚫 ${m.name} : seuil atteint`) : tr(`⚠️ ${m.name}: غياب واحد آخر ويفصلك`, `⚠️ ${m.name} : plus qu’une absence`));
+  };
+  draw();
+}
+
 /* ——— ربط أدوات المرحلة 2 بمصفوفة TOOLS ——— */
 Object.entries({
   'gpa-lmd': renderGPA, 'needed-grade': renderNeeded, 'revision-planner': renderPlanner, pomodoro: renderPomodoro,
-  timetable: renderTimetable, 'exam-countdown': renderExams, tasks: renderTasks, notes: renderNotes, flashcards: renderFlashcards
+  timetable: renderTimetable, 'exam-countdown': renderExams, absences: renderAbsences, tasks: renderTasks, notes: renderNotes, flashcards: renderFlashcards
 }).forEach(([id, fn]) => { const tool = toolById(id); if (tool) tool.render = fn; });
 
 /* =====================================================================
@@ -8234,6 +8337,102 @@ const FR = Object.assign(Object.create(EN), {
   data: null, P: null, _loading: null, px: null, _pxLoading: null, _st: 0
 });
 
+/* ===== الدعم وصورة الإنجاز (Story) ===== */
+const Support = {
+  rip() { const r = String(CONFIG.SUPPORT_RIP || '').replace(/\D/g, ''); return r.length === 20 ? r : ''; },
+  fmtRip(r) { return `${r.slice(0, 3)} ${r.slice(3, 8)} ${r.slice(8, 18)} ${r.slice(18)}`; },
+  async copyRip() {
+    const r = this.rip(); if (!r) return;
+    try { await navigator.clipboard.writeText(r); UI.toast(tr('تم نسخ RIP ✓', 'RIP copié ✓')); }
+    catch (e) { const el = $('#ripNum'); if (el) { const rg = document.createRange(); rg.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); } UI.toast(tr('حدّد الرقم وانسخه يدوياً', 'Sélectionnez et copiez le numéro')); }
+  },
+  /* يجمع الإحصائيات الحقيقية فقط (لا أرقام وهمية) */
+  async stats() {
+    const out = { name: (S.profile.name || '').trim(), douro: S.douro.balance, streak: Douro.currentStreak(), best: S.streak.best || 0, langs: [] };
+    for (const A of [EN, FR]) {
+      try {
+        await A.content(); const st = A.stats(); const est = A.estimate();
+        const badges = (A.load().badges || []).length;
+        if (st.done || est || badges) out.langs.push({ code: A.LANG.toUpperCase(), lv: est || 'A0', done: st.done, badges });
+      } catch (e) { /* المحتوى غير متاح: نتجاهل هذه اللغة */ }
+    }
+    return out;
+  },
+  async storyBlob() {
+    const st = await this.stats(), ar = lang() === 'ar';
+    try { await Promise.all(['800 80px Cairo', '700 40px Cairo', '800 80px Inter'].map((f) => document.fonts.load(f))); } catch (e) {}
+    const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'); g.direction = ar ? 'rtl' : 'ltr';
+    const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#0F766E'); bg.addColorStop(1, '#0B2A2E'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    // نقش الزليج الخفيف
+    g.save(); g.globalAlpha = .07; g.strokeStyle = '#F7D774'; g.lineWidth = 3;
+    for (let y = 0; y < H + 160; y += 160) for (let x = 0; x < W + 160; x += 160) { g.strokeRect(x - 30, y - 30, 60, 60); g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.strokeRect(-30, -30, 60, 60); g.restore(); }
+    g.restore();
+    // الشعار
+    const gold = g.createLinearGradient(440, 150, 640, 350); gold.addColorStop(0, '#F7D774'); gold.addColorStop(.55, '#D4A017'); gold.addColorStop(1, '#A87C0C');
+    g.save(); g.translate(W / 2, 250); g.strokeStyle = gold; g.lineWidth = 12; g.lineJoin = 'round';
+    g.strokeRect(-62, -62, 124, 124); g.rotate(Math.PI / 4); g.strokeRect(-62, -62, 124, 124); g.restore();
+    g.beginPath(); g.arc(W / 2, 250, 26, 0, Math.PI * 2); g.fillStyle = gold; g.fill();
+    g.textAlign = 'center'; g.fillStyle = '#fff';
+    g.font = '800 64px Cairo, sans-serif';
+    const who = st.name ? (ar ? `إنجازات ${st.name}` : `Les progrès de ${st.name}`) : (ar ? 'إنجازاتي الدراسية' : 'Mes progrès');
+    g.fillText(who, W / 2, 470, W - 140);
+    g.font = '700 38px Cairo, sans-serif'; g.fillStyle = '#F7D774';
+    g.fillText(new Intl.DateTimeFormat(ar ? 'ar-DZ' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()), W / 2, 540);
+    // بطاقات
+    const card = (x, y, w, h) => { g.save(); g.fillStyle = 'rgba(255,255,255,.96)'; g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 40; g.shadowOffsetY = 14; g.beginPath(); g.roundRect(x, y, w, h, 40); g.fill(); g.restore(); };
+    const stat = (x, y, w, emoji, val, label, color) => {
+      card(x, y, w, 260); g.textAlign = 'center';
+      g.font = '72px sans-serif'; g.fillText(emoji, x + w / 2, y + 95);
+      g.font = '800 76px Inter, Cairo, sans-serif'; g.fillStyle = color; g.fillText(String(val), x + w / 2, y + 180);
+      g.font = '700 34px Cairo, sans-serif'; g.fillStyle = '#3D4F4D'; g.fillText(label, x + w / 2, y + 228, w - 30);
+    };
+    stat(80, 620, 440, '🔥', st.streak, ar ? 'أيام متتالية' : 'jours de série', '#EA580C');
+    stat(560, 620, 440, '🪙', st.douro, ar ? 'دورو' : 'Douros', '#B8860B');
+    let y = 940;
+    const LN = { EN: ar ? 'الإنجليزية' : 'Anglais', FR: ar ? 'الفرنسية' : 'Français' };
+    if (st.langs.length) {
+      st.langs.forEach((l) => {
+        card(80, y, 920, 210);
+        g.textAlign = 'center';
+        const bx = ar ? 870 : 210; // شارة المستوى
+        const lg = g.createLinearGradient(bx - 80, y + 25, bx + 80, y + 185); lg.addColorStop(0, '#14B8A6'); lg.addColorStop(1, '#0F766E');
+        g.fillStyle = lg; g.beginPath(); g.roundRect(bx - 80, y + 25, 160, 160, 36); g.fill();
+        g.fillStyle = '#fff'; g.font = '800 64px Inter, sans-serif'; g.fillText(l.lv, bx, y + 128);
+        g.textAlign = ar ? 'right' : 'left'; const tx = ar ? 750 : 330;
+        g.fillStyle = '#0B1416'; g.font = '800 50px Cairo, sans-serif'; g.fillText(`${LN[l.code] || l.code}`, tx, y + 90);
+        g.fillStyle = '#3D4F4D'; g.font = '700 34px Cairo, sans-serif';
+        g.fillText(ar ? `${l.done} درساً مكتملاً · ${l.badges} شارة` : `${l.done} leçons · ${l.badges} badges`, tx, y + 150, 560);
+        y += 250;
+      });
+    }
+    if (st.best) { card(80, y, 920, 150); g.textAlign = 'center'; g.fillStyle = '#0B1416'; g.font = '800 44px Cairo, sans-serif';
+      g.fillText(ar ? `🏆 أفضل سلسلة: ${st.best} أيام` : `🏆 Meilleure série : ${st.best} jours`, W / 2, y + 92); y += 190; }
+    // الدعوة
+    g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '800 54px Cairo, sans-serif';
+    g.fillText(ar ? 'أدرس مع Polycop DZ 📚' : 'J’étudie avec Polycop DZ 📚', W / 2, Math.max(y + 110, 1560));
+    g.font = '700 36px Cairo, sans-serif'; g.fillStyle = '#DDF5F0';
+    g.fillText(ar ? 'كل أدوات الطالب الجزائري مجاناً' : 'Tous les outils de l’étudiant algérien, gratuits', W / 2, Math.max(y + 175, 1625), W - 120);
+    g.font = '800 34px Inter, sans-serif'; g.fillStyle = '#F7D774'; g.direction = 'ltr';
+    g.fillText(CONFIG.SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, 1820);
+    return await new Promise((res) => c.toBlob(res, 'image/png'));
+  },
+  async openStory(btn) {
+    UI.setLoading?.(btn, true);
+    let blob; try { blob = await this.storyBlob(); } catch (e) { UI.toast(tr('تعذّر إنشاء الصورة', 'Impossible de créer l’image')); return; } finally { UI.setLoading?.(btn, false); }
+    const url = URL.createObjectURL(blob), file = new File([blob], 'polycop-dz-story.png', { type: 'image/png' });
+    const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+    UI.modal({
+      title: tr('صورة إنجازك جاهزة 🎉', 'Votre image est prête 🎉'),
+      body: `<img class="story-prev" src="${url}" alt="">`,
+      actions: [
+        { label: tr('تحميل', 'Télécharger'), cls: 'btn-ghost', onClick: () => { downloadBlob(blob, 'polycop-dz-story.png'); return false; } },
+        ...(canShare ? [{ label: tr('مشاركة', 'Partager'), cls: 'btn-primary', onClick: () => { navigator.share({ files: [file], title: 'Polycop DZ', text: CONFIG.SITE_URL }).catch(() => {}); return false; } }] : [])
+      ]
+    });
+  }
+};
+
 const Router = {
   current() {
     const [name, arg] = location.hash.replace(/^#\/?/, '').split('/');
@@ -8398,8 +8597,10 @@ document.addEventListener('click', (e) => {
     case 'import': $('#importFile').click(); break;
     case 'wipe': App.wipeData(); break;
     case 'install': PWA.prompt(); break;
+    case 'copy-rip': Support.copyRip(); break;
+    case 'story': Support.openStory(el); break;
     case 'share-app': {
-      const url = location.origin + location.pathname, text = tr('Polycop DZ — كل أدوات الطالب الجزائري في مكان واحد، مجاناً:', 'Polycop DZ — tous les outils de l’étudiant algérien, gratuitement :');
+      const url = CONFIG.SITE_URL, text = tr('Polycop DZ — كل أدوات الطالب الجزائري في مكان واحد، مجاناً:', 'Polycop DZ — tous les outils de l’étudiant algérien, gratuitement :');
       if (navigator.share) navigator.share({ title: 'Polycop DZ', text, url }).catch(() => {});
       else navigator.clipboard?.writeText(`${text} ${url}`).then(() => UI.toast(tr('تم نسخ الرابط ✓', 'Lien copié ✓'))).catch(() => UI.toast(url));
       break;
