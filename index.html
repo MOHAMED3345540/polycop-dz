@@ -878,6 +878,15 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 .about-seo h2{font-size:18px;color:var(--text);margin-bottom:8px;line-height:1.5}
 .about-seo ul{margin:10px 0 0;padding-inline-start:20px;display:grid;gap:6px}
 .about-seo b{color:var(--text)}
+.support-cta{display:flex;align-items:center;gap:14px;margin:18px auto 0;max-width:860px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(225,29,72,.08),rgba(212,160,23,.12));border:1px solid rgba(225,29,72,.18);color:var(--text);text-decoration:none}
+.support-cta>svg{color:#E11D48;flex:none}.support-cta div{flex:1;min-width:0;display:grid;gap:2px}.support-cta span{font-size:13px;color:var(--text-2)}
+.support-wrap{display:grid;gap:14px;max-width:620px;margin-inline:auto}
+.support-hero{text-align:center}.support-hero h2{font-size:20px;margin:10px 0 8px;line-height:1.5}.support-hero p{line-height:1.85}
+.support-heart{width:68px;height:68px;margin:0 auto;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#FB7185,#E11D48);box-shadow:0 12px 26px -10px rgba(225,29,72,.7)}
+.btn-paypal{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;padding:14px;font-size:17px;background:#FFC439;color:#111;border-radius:14px;text-decoration:none;font-weight:800}
+.btn-paypal .ltr{direction:ltr;font-family:Inter,sans-serif;font-style:italic}
+.support-qr{display:flex;align-items:center;gap:16px}.support-qr img{width:120px;height:120px;border-radius:12px;background:#fff;padding:6px;flex:none}.support-qr p{margin:4px 0 0;font-size:13.5px}
+.support-list{margin:8px 0 0;padding-inline-start:20px;display:grid;gap:6px;color:var(--text-2);line-height:1.7}
 
 
 /* =====================================================================
@@ -1820,7 +1829,8 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 
 /* ===== 1. الإعدادات العامة ===== */
 const CONFIG = {
-  VERSION: '2.6.1',
+  VERSION: '2.6.2',
+  SUPPORT_URL: 'https://www.paypal.com/donate/?business=ahmeeeedyasin%40gmail.com&no_recurring=0&item_name=Polycop+DZ', // رابط الدعم على PayPal
   LS_KEY: 'polycopdz:v1',
   DAILY_REWARD: 20,          // مكافأة يومية
   STREAK_BONUS: 30,          // مكافأة إضافية كل 7 أيام متتالية
@@ -2032,6 +2042,7 @@ const ICONS = {
   upload: 'M12 16V5M7 9.5l5-5 5 5M5 20h14',
   trash: 'M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5M14 11v5',
   info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.5M12 7.6v.1',
+  heart: 'M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z',
   shield: 'M12 3l7.5 3v6c0 4.8-3.2 7.8-7.5 9-4.3-1.2-7.5-4.2-7.5-9V6zM9 12l2 2 4-4',
   globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.4 2.6 3.5 5.6 3.5 9s-1.1 6.4-3.5 9c-2.4-2.6-3.5-5.6-3.5-9S9.6 5.6 12 3z',
   user: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20.5c1-3.7 3.9-5.5 7.5-5.5s6.5 1.8 7.5 5.5',
@@ -2600,7 +2611,8 @@ const Views = {
       <div class="sec-head"><h2><span class="bar"></span>${t('sec_tools')}</h2><a class="link-more" href="#/tools">${t('see_all')} ${ic('chev', 16, 'class="flip"')}</a></div>
       ${toolsByCategory(TOOLS)}
     </section>
-    ${seoAbout()}`;
+    ${seoAbout()}
+    <a class="support-cta rise" href="#/support">${ic('heart', 22)}<div><b>${tr('أعجبك التطبيق؟ ادعمنا ❤️', 'Vous aimez l’app ? Soutenez-nous ❤️')}</b><span>${tr('تبرّع صغير يساعدنا على إبقاء التطبيق مجانياً', 'Un petit don nous aide à rester gratuits')}</span></div>${ic('chev', 18, 'class="flip"')}</a>`;
   },
 
   /* ——— كل الأدوات ——— */
@@ -2709,6 +2721,7 @@ const Views = {
         <div class="card list rise" style="--i:3">
           <button class="row" type="button" data-act="install" ${PWA.deferred ? '' : 'aria-disabled="true"'}><span class="ri">${ic('phone', 20)}</span><div class="rt"><b>${t('install')}</b><span>${installState}</span></div></button>
           <a class="row" href="#/wallet"><span class="ri">${coin(22)}</span><div class="rt"><b>${t('wallet_title')}</b><span class="num"><span data-douro>${fmt(S.douro.balance)}</span> Douro</span></div>${ic('chev', 18, 'class="flip muted"')}</a>
+          <a class="row" href="#/support"><span class="ri" style="color:#E11D48">${ic('heart', 20)}</span><div class="rt"><b>${tr('ادعم المشروع', 'Soutenir le projet')}</b><span>${tr('تبرّع عبر PayPal أو شارك التطبيق', 'Don via PayPal ou partage')}</span></div>${ic('chev', 18, 'class="flip muted"')}</a>
           <a class="row" href="#/about"><span class="ri">${ic('info', 20)}</span><div class="rt"><b>${t('about')}</b><span>${t('about_d')}</span></div>${ic('chev', 18, 'class="flip muted"')}</a>
           <a class="row" href="#/privacy"><span class="ri">${ic('shield', 20)}</span><div class="rt"><b>${t('privacy')}</b><span>${t('privacy_d')}</span></div>${ic('chev', 18, 'class="flip muted"')}</a>
         </div>
@@ -2737,7 +2750,35 @@ const Views = {
       <ul><li><b>Gratuit</b> : les outils de base le restent toujours. Les Douros servent aux outils avancés et se gagnent facilement.</li>
       <li><b>Votre vie privée d'abord</b> : pas de compte, pas de serveur. Tout reste sur votre appareil.</li>
       <li><b>Léger</b> : fonctionne sur tout téléphone, même avec une connexion faible ou hors ligne après installation.</li>
-      <li><b>Pubs optionnelles</b> : jamais imposées.</li></ul>`}</article>`;
+      <li><b>Pubs optionnelles</b> : jamais imposées.</li></ul>`}</article>
+    <a class="support-cta rise" href="#/support">${ic('heart', 22)}<div><b>${tr('ادعم Polycop DZ', 'Soutenir Polycop DZ')}</b><span>${tr('ساعدنا على إبقاء التطبيق مجانياً وتطوير أدوات جديدة', 'Aidez-nous à rester gratuits et à créer de nouveaux outils')}</span></div>${ic('chev', 18, 'class="flip"')}</a>`;
+  },
+
+  support() {
+    const url = CONFIG.SUPPORT_URL;
+    return `${pageHead(tr('ادعم المشروع', 'Soutenir le projet'), '', '#/settings')}
+    <div class="support-wrap">
+      <article class="card pad rise support-hero">
+        <div class="support-heart">${ic('heart', 34)}</div>
+        <h2>${tr('Polycop DZ مجاني… وسيبقى مجانياً', 'Polycop DZ est gratuit… et le restera')}</h2>
+        <p class="muted">${tr('بلا حسابات ولا اشتراكات. إذا ساعدك التطبيق في دراستك وأردت المساهمة في استضافته وتطوير أدوات جديدة، يمكنك دعمنا بالمبلغ الذي تريده. الدعم اختياري تماماً ولا يغيّر شيئاً في استعمالك للتطبيق.', 'Sans compte ni abonnement. Si l’app vous aide dans vos études et que vous souhaitez contribuer à son hébergement et à de nouveaux outils, vous pouvez nous soutenir du montant de votre choix. C’est entièrement facultatif et ne change rien à votre utilisation.')}</p>
+        <a class="btn btn-paypal" href="${url}" target="_blank" rel="noopener noreferrer"><span class="ltr"><b style="color:#003087">Pay</b><b style="color:#0079C1">Pal</b></span> ${tr('تبرّع الآن', 'Faire un don')}</a>
+        <p class="hint">${tr('تُفتح صفحة PayPal الرسمية الآمنة. لا نرى بيانات بطاقتك أبداً.', 'La page officielle et sécurisée de PayPal s’ouvre. Nous ne voyons jamais vos données bancaires.')}</p>
+      </article>
+      <article class="card pad rise support-qr" style="--i:1">
+        <img src="support-qr.png" alt="PayPal QR" width="180" height="180" loading="lazy">
+        <div><b>${tr('من جهاز آخر؟', 'Depuis un autre appareil ?')}</b><p class="muted">${tr('امسح الرمز بكاميرا الهاتف لفتح صفحة الدعم.', 'Scannez le code avec l’appareil photo pour ouvrir la page de don.')}</p></div>
+      </article>
+      <article class="card pad rise" style="--i:2">
+        <h3 style="margin:0 0 6px">${tr('لا تملك PayPal؟ هناك طرق أخرى 💚', 'Pas de PayPal ? D’autres façons d’aider 💚')}</h3>
+        <ul class="support-list">
+          <li>${tr('شارك التطبيق مع زملائك في القسم وفي مجموعات الدفعة', 'Partagez l’app avec vos camarades et groupes de promo')}</li>
+          <li>${tr('ثبّته على هاتفك واستعمله يومياً', 'Installez-la et utilisez-la chaque jour')}</li>
+          <li>${tr('شاهد إعلاناً اختيارياً من المحفظة', 'Regardez une pub facultative depuis le portefeuille')}</li>
+        </ul>
+        <button class="btn btn-primary" type="button" data-act="share-app" style="width:100%;margin-top:12px">${tr('شارك التطبيق', 'Partager l’app')}</button>
+      </article>
+    </div>`;
   },
 
   privacy() {
@@ -8209,7 +8250,7 @@ const Router = {
     view.classList.remove('view-enter'); void view.offsetWidth; view.classList.add('view-enter');
     if (!keepScroll) window.scrollTo(0, 0);
     // تفعيل تبويب التنقل
-    const navId = name === 'en' || name === 'fr' ? 'tools' : name === 'tool' ? (toolById(arg)?.cat === 'ai' ? 'ai' : 'tools') : ['wallet', 'about', 'privacy'].includes(name) ? 'settings' : name;
+    const navId = name === 'en' || name === 'fr' ? 'tools' : name === 'tool' ? (toolById(arg)?.cat === 'ai' ? 'ai' : 'tools') : ['wallet', 'about', 'privacy', 'support'].includes(name) ? 'settings' : name;
     $$('[data-nav]').forEach((a) => { const on = a.dataset.nav === navId; a.classList.toggle('active', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     // تشغيل الأداة
     if (name === 'tool') {
@@ -8357,6 +8398,12 @@ document.addEventListener('click', (e) => {
     case 'import': $('#importFile').click(); break;
     case 'wipe': App.wipeData(); break;
     case 'install': PWA.prompt(); break;
+    case 'share-app': {
+      const url = location.origin + location.pathname, text = tr('Polycop DZ — كل أدوات الطالب الجزائري في مكان واحد، مجاناً:', 'Polycop DZ — tous les outils de l’étudiant algérien, gratuitement :');
+      if (navigator.share) navigator.share({ title: 'Polycop DZ', text, url }).catch(() => {});
+      else navigator.clipboard?.writeText(`${text} ${url}`).then(() => UI.toast(tr('تم نسخ الرابط ✓', 'Lien copié ✓'))).catch(() => UI.toast(url));
+      break;
+    }
   }
 });
 /* اختصارات لوحة المفاتيح */
