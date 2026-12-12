@@ -1,27 +1,84 @@
 {
   "id": "./",
-  "name": "Polycop DZ – علبة أدوات الطالب الجزائري",
-  "short_name": "Polycop DZ",
-  "description": "أدوات وقوالب مجانية للطلبة الجامعيين في الجزائر (LMD): حاسبة المعدل، قوالب المذكرة، أدوات PDF، ومساعد ذكي.",
+  "name": "ارتقِ – تعلّم · احفظ · ارتقِ",
+  "short_name": "ارتقِ",
+  "description": "تعلّم الإنجليزية والفرنسية والألمانية، احفظ القرآن الكريم بخطة منظمة، وطوّر شخصيتك وعلاقاتك. مجاني وبلا تسجيل.",
   "start_url": "./index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#FAFAF7",
   "theme_color": "#0F766E",
   "dir": "rtl",
   "lang": "ar",
-  "categories": ["education", "productivity", "utilities"],
+  "categories": [
+    "education",
+    "books",
+    "lifestyle"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ],
   "shortcuts": [
-    { "name": "كل الأدوات", "short_name": "الأدوات", "url": "./index.html#/tools", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "صاحبي 🤖", "short_name": "صاحبي", "url": "./index.html#/ai", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "محفظة الدورو", "short_name": "الدورو", "url": "./index.html#/wallet", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "اللغات",
+      "short_name": "اللغات",
+      "url": "./index.html#/langs",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "حفظ القرآن",
+      "short_name": "القرآن",
+      "url": "./index.html#/quran",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "صوّر وتعلّم",
+      "short_name": "صوّر",
+      "url": "./index.html#/snap",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

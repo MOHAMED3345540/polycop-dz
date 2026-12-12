@@ -1,5 +1,5 @@
 /* =====================================================================
-   Polycop DZ — Service Worker (تطبيق PWA يعمل بدون إنترنت)
+   Irtaqi — Service Worker (تطبيق PWA يعمل بدون إنترنت)
    ---------------------------------------------------------------------
    الاستراتيجيات:
    - ملفات التطبيق الأساسية: تُخزَّن عند التثبيت (precache).
@@ -10,9 +10,10 @@
    مهم: غيّر VERSION عند كل نشر جديد حتى يحصل المستخدمون على التحديث.
    ===================================================================== */
 
-const VERSION = 'pdz-v3.2.0';
+const VERSION = 'pdz-v4.2.0';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
+const REMIND_CACHE = 'irtaqi-remind'; // حالة التذكير اليومي (تكتبها الصفحة)
 const CDN_CACHE = 'pdz-cdn-v1'; // يبقى بين الإصدارات لأن محتوى CDN ثابت
 
 const SHELL = [
@@ -54,7 +55,7 @@ self.addEventListener('activate', (event) => {
     const keys = await caches.keys();
     await Promise.all(
       keys
-        .filter((k) => k !== SHELL_CACHE && k !== RUNTIME_CACHE && k !== CDN_CACHE)
+        .filter((k) => k !== SHELL_CACHE && k !== RUNTIME_CACHE && k !== CDN_CACHE && k !== REMIND_CACHE)
         .map((k) => caches.delete(k))
     );
     await self.clients.claim();
@@ -133,3 +134,41 @@ function promiseTimeout(p, ms) {
     p.then((v) => { clearTimeout(t); resolve(v); }, (e) => { clearTimeout(t); reject(e); });
   });
 }
+
+
+/* ---------- 🔔 التذكير اليومي في الخلفية (Periodic Background Sync — Android/Chrome) ---------- */
+async function remindCheck() {
+  const cache = await caches.open(REMIND_CACHE);
+  const r = await cache.match('./__remind.json'); if (!r) return;
+  const d = await r.json(); if (!d.on) return;
+  const now = new Date(), pad = (n) => String(n).padStart(2, '0');
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const [h, m] = String(d.time || '20:00').split(':').map(Number);
+  if (now.getHours() * 60 + now.getMinutes() < h * 60 + m) return;
+  const s = await cache.match('./__sent.json'); const sent = s ? (await s.json()).day : '';
+  if (sent === today || d.last === today) return;
+  // إذا كُتبت الحالة اليوم نعرف ما المعلّق بدقّة، وإلا نرسل رسالة عامة
+  const fresh = d.day === today;
+  if (fresh && !d.pending) return;
+  await self.registration.showNotification(d.title || 'ارتقِ', {
+    body: fresh ? d.body : d.generic, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'irtaqi-daily', renotify: true,
+    data: { url: d.url || './#/home' }
+  });
+  await cache.put('./__sent.json', new Response(JSON.stringify({ day: today })));
+}
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'irtaqi-daily') event.waitUntil(remindCheck().catch(() => {}));
+});
+
+/* ---------- الضغط على الإشعار: افتح التطبيق على الصفحة المناسبة ---------- */
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || './#/home', self.registration.scope).href;
+  event.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const w of wins) {
+      if (w.url.startsWith(self.registration.scope)) { await w.focus(); try { await w.navigate(target); } catch {} return; }
+    }
+    await self.clients.openWindow(target);
+  })());
+});
