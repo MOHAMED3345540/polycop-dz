@@ -1283,6 +1283,55 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 .rem-time{width:auto;min-width:110px;flex:none;padding:8px 10px}
 .rem-card .chips{flex-wrap:nowrap;flex:none}.rem-what{flex-wrap:wrap;row-gap:8px}.rem-what .rt{min-width:60px}.rem-card .chips .chip{padding-inline:12px}.rem-acts{gap:8px;flex-wrap:wrap}.rem-acts .btn{flex:1 1 140px}
 .rem-note{padding:4px 16px 14px;margin:0;font-size:12.5px;line-height:1.7}
+
+/* التكرار والتسميع */
+.q-now{margin:10px 0 0;padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--brand) 10%,var(--surface));color:var(--brand);font-weight:800;font-size:14px;text-align:center}
+.q-tools .chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:transparent}
+.q-sheikh{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);color:var(--text)}
+.q-sheikh>span{font-size:26px}.q-sheikh div{flex:1;display:flex;flex-direction:column}.q-sheikh small{color:var(--muted);font-size:12.5px}
+.ts-card{padding:14px}
+.ts-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ts-prog{flex:1;height:8px;border-radius:99px;background:var(--surface-3);overflow:hidden}.ts-prog i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--brand),var(--gold));transition:width .3s}
+.ts-text{max-height:46vh;overflow-y:auto;padding:6px 4px;font-size:25px;line-height:2.2}
+.tw{border-radius:6px;padding:0 2px;transition:filter .25s,background .25s,color .25s}
+.ts-text[data-show="0"] .tw.p{filter:blur(7px);opacity:.55;user-select:none}
+.ts-text[data-show="1"] .tw.p{color:var(--text-2)}
+.tw.ok{color:#15803D}.tw.fix{color:#B45309}
+.tw.err{color:#fff;background:#DC2626;animation:tsShake .35s}
+.tw.skip{color:#B45309;background:rgba(245,158,11,.18);text-decoration:underline wavy}
+.tw.cur{outline:2px dashed var(--brand);outline-offset:3px;filter:none!important;opacity:1!important;color:transparent}
+.ts-text[data-show="1"] .tw.cur{color:var(--text)}
+[data-theme="dark"] .tw.ok{color:#4ADE80}
+@keyframes tsShake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.ts-msg{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:14px;line-height:1.7;text-align:center;min-height:44px}
+.ts-msg.bad{background:rgba(220,38,38,.1);color:#B91C1C;font-weight:700}.ts-msg.warn{background:rgba(245,158,11,.14);color:#92400E}.ts-msg.good{color:#15803D}
+[data-theme="dark"] .ts-msg.bad{color:#FCA5A5}[data-theme="dark"] .ts-msg.warn{color:#FCD34D}[data-theme="dark"] .ts-msg.good{color:#4ADE80}
+.ts-w{font-family:'Amiri Quran',Amiri,serif;font-size:21px;font-weight:400}
+.ts-heard{min-height:20px;font-size:13px;color:var(--muted);text-align:center;margin-top:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ts-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.ts-ctrl .btn{flex:1}
+.ts-mic{width:76px;height:76px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#14B8A6,var(--brand));box-shadow:0 10px 24px -8px var(--brand)}
+.ts-mic.on{background:#DC2626;box-shadow:0 0 0 0 rgba(220,38,38,.5);animation:tsPulse 1.4s infinite}
+.ts-mic[disabled]{opacity:.4}
+@keyframes tsPulse{70%{box-shadow:0 0 0 18px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
+.ts-tip{margin-top:12px;text-align:center}
+.ts-res{text-align:center}.ts-res h2{margin-top:10px;font-size:19px}
+.ts-score{width:116px;height:116px;margin:4px auto 0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) var(--p),var(--surface-3) 0)}
+.ts-score b{width:92px;height:92px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:26px}
+.ts-errs .row{align-items:center}
+
+/* صاحبي بملء الشاشة */
+.sahbi-full .chat{height:calc(100dvh - var(--top-h) - var(--nav-h) - 26px - env(safe-area-inset-bottom));min-height:440px;border-radius:20px}
+@media (min-width:900px){.sahbi-full .chat{height:calc(100dvh - var(--top-h) - 40px)}}
+.sahbi-full .msgs{padding:16px 12px}
+.sahbi-full .msg{max-width:min(97%,820px)}
+.sahbi-full .msg.bot .bubble{background:transparent;padding:4px 2px}
+.sahbi-full .msg.bot{width:100%}
+.sahbi-full .bubble .md{font-size:15.5px;line-height:1.85}
+.sahbi-full .composer{padding:8px 10px}
+.sahbi-full .modes{margin-bottom:6px}
+.md a.md-app{display:inline-flex;align-items:center;gap:4px;padding:1px 10px;border-radius:99px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-weight:700;text-decoration:none;white-space:nowrap}
+.md a.md-app::after{content:"↗";font-size:11px}
 </style>
 </head>
 <body>
@@ -1362,9 +1411,12 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 
 /* ===== 1. الإعدادات العامة ===== */
 const CONFIG = {
-  VERSION: '4.2.0',
+  VERSION: '4.3.0',
   // رقم RIP (بريد الجزائر / بريدي موب) لصفحة «ادعم المشروع»: 20 رقماً بالضبط، وإلا لن يظهر قسم التحويل
   SUPPORT_RIP: '00799999004265664640',
+  /* 🔔 رابط خادم الإشعارات (Cloudflare Worker المجاني — انظر push-worker.js و PUSH-SETUP.md).
+     اتركه فارغاً ليعمل التذكير بدون خادم (عندما يكون التطبيق مفتوحاً أو بالتقويم). */
+  PUSH_URL: '',
   SITE_URL: 'https://mohamed3345540.github.io/polycop-dz/',
   LS_KEY: 'polycopdz:v1',
   DAILY_REWARD: 20,          // مكافأة يومية
@@ -1419,7 +1471,7 @@ function deepMerge(base, extra) {
 const DEFAULT_STATE = () => ({
   app: 'polycop-dz', schema: 1,
   onboarded: false,
-  profile: { name: '', uni: '', major: '', year: 'L1', studyLang: 'fr' },
+  profile: { name: '' },
   settings: { lang: 'ar', theme: 'auto' },
   douro: { balance: 0, tx: [] },          // tx: {id, amt, key, ref, at}
   streak: { count: 0, last: null, best: 0 },
@@ -1688,7 +1740,7 @@ const TOOLS = [
   // ——— الملفات (المرحلة 4)
   // ——— البحث العلمي (المرحلة 5)
   // ——— الذكاء الاصطناعي (المرحلة 6)
-  T('sahbi', 'صاحبي – المساعد الذكي', 'Sahbi – Assistant IA', 'يلخّص، يشرح بالدارجة، ويصحح فرنسيتك.', 'Résume, explique en darija, corrige votre français.', 'bot', 'ai', 6, { cost: A, costType: 'request', kw: 'ai chat ذكاء مساعد gemini' }),
+  T('sahbi', 'صاحبي – مدرّبك الشخصي', 'Sahbi – ton coach', 'يصنع خططك، يحلّل تقدّمك ويقترح الخطوة التالية.', 'Crée tes plans, analyse tes progrès, propose la suite.', 'bot', 'ai', 6, { cost: A, costType: 'request', kw: 'ai chat ذكاء مساعد gemini' }),
 ];
 
 const toolById = (id) => TOOLS.find((x) => x.id === id);
@@ -1705,11 +1757,6 @@ const TIPS = [
   { ar: 'راجع كلمات قاموسك قبل النوم بخمس دقائق: النوم يثبّت ما تعلمته.', fr: 'Révisez vos mots cinq minutes avant de dormir : le sommeil consolide.' },
   { ar: 'اسأل صاحبي أن يصحّح لك جملة كتبتها بالإنجليزية أو الفرنسية أو الألمانية.', fr: 'Demandez à Sahbi de corriger une phrase en anglais, français ou allemand.' }
 ];
-
-/* قوائم مساعدة للتسجيل */
-const UNIS = ['جامعة الجزائر 1 – بن يوسف بن خدة','جامعة الجزائر 2 – أبو القاسم سعد الله','جامعة الجزائر 3','جامعة العلوم والتكنولوجيا هواري بومدين (USTHB)','المدرسة الوطنية المتعددة التقنيات (ENP)','المدرسة الوطنية العليا للإعلام الآلي (ESI)','جامعة وهران 1 – أحمد بن بلة','جامعة وهران 2 – محمد بن أحمد','جامعة العلوم والتكنولوجيا بوهران (USTO-MB)','جامعة قسنطينة 1 – الإخوة منتوري','جامعة قسنطينة 2 – عبد الحميد مهري','جامعة قسنطينة 3 – صالح بوبنيدر','جامعة الأمير عبد القادر للعلوم الإسلامية','جامعة سطيف 1 – فرحات عباس','جامعة سطيف 2 – محمد لمين دباغين','جامعة باتنة 1','جامعة باتنة 2 – مصطفى بن بولعيد','جامعة تلمسان – أبو بكر بلقايد','جامعة بجاية – عبد الرحمان ميرة','جامعة تيزي وزو – مولود معمري','جامعة عنابة – باجي مختار','جامعة البليدة 1 – سعد دحلب','جامعة البليدة 2 – لونيسي علي','جامعة بومرداس – امحمد بوقرة','جامعة ورقلة – قاصدي مرباح','جامعة بسكرة – محمد خيضر','جامعة مستغانم – عبد الحميد بن باديس','جامعة سيدي بلعباس – جيلالي ليابس','جامعة الشلف – حسيبة بن بوعلي','جامعة الجلفة – زيان عاشور','جامعة المسيلة – محمد بوضياف','جامعة جيجل – محمد الصديق بن يحيى','جامعة قالمة – 8 ماي 1945','جامعة سكيكدة – 20 أوت 1955','جامعة تبسة – العربي التبسي','جامعة معسكر – مصطفى اسطمبولي','جامعة تيارت – ابن خلدون','جامعة الأغواط – عمار ثليجي','جامعة أدرار – أحمد دراية','جامعة بشار – طاهري محمد','جامعة غرداية','جامعة الوادي – الشهيد حمه لخضر','جامعة خنشلة – عباس لغرور','جامعة سوق أهراس – محمد الشريف مساعدية','جامعة أم البواقي – العربي بن مهيدي','جامعة المدية – يحيى فارس','جامعة البويرة – أكلي محند أولحاج','جامعة برج بوعريريج – البشير الإبراهيمي','جامعة سعيدة – مولاي الطاهر','جامعة خميس مليانة – الجيلالي بونعامة','جامعة عين تموشنت – بلحاج بوشعيب','جامعة الطارف – الشاذلي بن جديد','جامعة تمنراست','جامعة النعامة – صالحي أحمد','جامعة غليزان – أحمد زبانة','جامعة تيسمسيلت – أحمد بن يحيى الونشريسي','جامعة الطيب – المركز الجامعي'];
-const MAJORS = ['إعلام آلي','رياضيات','فيزياء','كيمياء','علوم طبيعية وحياة','علوم المادة','هندسة مدنية','هندسة كهربائية','هندسة ميكانيكية','إلكترونيك','اتصالات سلكية ولاسلكية','حقوق','علوم سياسية','علوم اقتصادية','علوم تجارية','علوم التسيير','محاسبة ومالية','أدب عربي','لغة فرنسية','لغة إنجليزية','ترجمة','علم النفس','علم الاجتماع','علوم الإعلام والاتصال','تاريخ','فلسفة','علوم إسلامية','طب','صيدلة','طب الأسنان','بيطرة','هندسة معمارية','علوم وتقنيات النشاطات البدنية والرياضية','فلاحة','Informatique','Médecine','Droit','Génie civil','Sciences économiques'];
-const YEARS = ['L1', 'L2', 'L3', 'M1', 'M2', 'Doctorat'];
 
 /* ===== 7. الواجهة: Toast، نوافذ، Confetti، عدّاد ===== */
 const UI = {
@@ -2192,13 +2239,11 @@ const Views = {
         <div class="group-title">${t('profile')}</div>
         <form class="card pad rise" id="profileForm" autocomplete="off">
           <div class="field"><label for="pName">${t('name')}</label><input class="input" id="pName" name="name" value="${esc(p.name)}" maxlength="40" required></div>
-          <div class="field"><label for="pUni">${t('uni')}</label><input class="input" id="pUni" name="uni" list="uniList" value="${esc(p.uni)}" placeholder="${t('uni_ph')}"></div>
-          <div class="field"><label for="pMajor">${t('major')}</label><input class="input" id="pMajor" name="major" list="majorList" value="${esc(p.major)}" placeholder="${t('major_ph')}"></div>
-          <div class="field"><label>${t('year')}</label><div class="chips" data-group="year">${YEARS.map((y) => `<button type="button" class="chip num" aria-pressed="${p.year === y}" data-val="${y}">${y}</button>`).join('')}</div></div>
-          <div class="field"><label>${t('study_lang')}</label><div class="chips" data-group="studyLang">${[['ar', 'العربية'], ['fr', 'Français'], ['en', 'English']].map(([v, l]) => `<button type="button" class="chip" aria-pressed="${p.studyLang === v}" data-val="${v}">${l}</button>`).join('')}</div></div>
+          <div class="field"><label>${tr('أهدافي', 'Mes objectifs')}</label><div class="chips" data-multi="goals">${[['en', '🇬🇧', 'الإنجليزية', 'Anglais'], ['fr', '🇫🇷', 'الفرنسية', 'Français'], ['de', '🇩🇪', 'الألمانية', 'Allemand'], ['quran', '📖', 'القرآن', 'Coran'], ['self', '🌱', 'تطوير الذات', 'Dév. perso'], ['rel', '🤝', 'العلاقات', 'Relations']].map(([k, e, a, f]) => `<button type="button" class="chip" aria-pressed="${Hub.goals().includes(k)}" data-val="${k}">${e} ${tr(a, f)}</button>`).join('')}</div>
+            <span class="hint">${tr('تُرتّب «خطتك اليوم» في الرئيسية حسبها، ويستعملها صاحبي في خططه.', 'Elles ordonnent votre plan du jour et guident Sahbi.')}</span></div>
+          <div class="field"><label>${tr('وقتي اليومي للتعلّم', 'Mon temps quotidien')}</label><div class="chips" data-group="daily">${[10, 15, 30, 45, 60].map((m) => `<button type="button" class="chip num" aria-pressed="${(DE.goals().day || 15) === m}" data-val="${m}">${m} ${tr('دقيقة', 'min')}</button>`).join('')}</div></div>
           <button class="btn btn-primary" type="submit">${ic('check', 18)} ${t('save')}</button>
         </form>
-        ${dataLists()}
       </div>
       <div>
         <div class="group-title">${t('appearance')}</div>
@@ -2349,9 +2394,6 @@ function toolsByCategory(list) {
       <div class="grid">${items.map((x) => toolCard(x, Math.min(i++, 10))).join('')}</div>`;
   }).join('');
 }
-function dataLists() {
-  return `<datalist id="uniList">${UNIS.map((u) => `<option value="${esc(u)}">`).join('')}</datalist><datalist id="majorList">${MAJORS.map((u) => `<option value="${esc(u)}">`).join('')}</datalist>`;
-}
 
 /* =====================================================================
    المرحلة 2: أدوات الدراسة والنقاط 📊
@@ -2389,12 +2431,6 @@ const tr = (ar, fr) => (lang() === 'ar' ? ar : fr);
 
 const locale = () => (lang() === 'ar' ? 'ar-DZ' : 'fr-FR');
 const fmtD = (d, o = { weekday: 'short', day: 'numeric', month: 'short' }) => new Intl.DateTimeFormat(locale(), o).format(toDate(d));
-
-function nDays(n) {
-  n = Math.abs(n);
-  if (lang() !== 'ar') return `${n} ${n > 1 ? 'jours' : 'jour'}`;
-  return n === 1 ? 'يوم واحد' : n === 2 ? 'يومين' : n <= 10 ? `${n} أيام` : `${n} يوماً`;
-}
 
 /* تنظيف عند مغادرة الصفحة (مؤقتات...) */
 function onLeave(fn) { Router._leave.push(fn); }
@@ -2453,7 +2489,8 @@ const MD = {
     s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/__(.+?)__/g, '<strong>$1</strong>')
       .replace(/(^|[^\w*])\*(?!\s)(.+?)\*(?!\w)/g, '$1<em>$2</em>')
       .replace(/~~(.+?)~~/g, '<del>$1</del>').replace(/==(.+?)==/g, '<mark>$1</mark>')
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+      .replace(/\[([^\]]+)\]\((#\/[\w./-]*)\)/g, '<a class="md-app" href="$2">$1</a>');
     return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
   },
   render(src) {
@@ -2772,15 +2809,40 @@ const AI = {
 
   /* ——— معلومات الطالب لتخصيص الردود ——— */
   context() {
-    const p = S.profile, today = dayKey();
-    const top = Object.entries(S.usage || {}).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id]) => toolById(id)?.name.fr).filter(Boolean);
-    const ex = (S.exams || []).filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4).map((e) => `${e.name} (${e.date}, J-${daysBetween(new Date(), e.date)})`);
-    const tasks = (S.tools.tasks?.items || []).filter((x) => !x.done && x.due).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 4).map((x) => `${x.title} (${x.due})`);
-    return `STUDENT PROFILE — first name: ${p.name || '?'}; university: ${p.uni || '?'}; field: ${p.major || '?'}; level: ${p.year || '?'} (Algerian LMD system); study language: ${p.studyLang || '?'}; app interface language: ${lang()}.
-Most used Irtaqi tools: ${top.join(', ') || 'none yet'}.
-Upcoming exams: ${ex.join('; ') || 'none recorded'}.
-Upcoming deadlines: ${tasks.join('; ') || 'none recorded'}.
-Today: ${today}.`;
+    const p = S.profile, today = dayKey(), wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], L = [];
+    const last7 = (days) => { let s = 0; for (let k = 0; k < 7; k++) { const d = new Date(); d.setDate(d.getDate() - k); s += days?.[dayKey(d)] || 0; } return s; };
+    L.push(`USER: first name ${p.name || '?'}; goals (priority order): ${Hub.goals().join(', ')}; target study time ≈ ${DE.goals().day || 15} min/day; interface ${lang()}; today ${today} (${wd[new Date().getDay()]}); streak ${S.streak?.count || 0} days (best ${S.streak?.best || 0}).`);
+    try {
+      L.push('LANGUAGE ACADEMIES:');
+      for (const [k, A] of [['English', EN], ['French', FR], ['German', DE]]) {
+        const P = A.load(), lv = Hub.lvOf(A), done = Object.values(P.lessons || {}).filter((r) => r.st === 2).length, idle = A.idleDays();
+        if (!lv && !done && idle === null) { L.push(`- ${k}: not started`); continue; }
+        L.push(`- ${k}: level ${lv || 'unknown (placement not taken)'}${P.place?.start ? `, placement result ${P.place.start}` : ''}; lessons completed ${done}; minutes last 7 days ${Math.round(last7(P.days) / 60)}; total ${Math.round(A.totalSec() / 60)} min; last activity ${idle === null ? 'never' : idle === 0 ? 'today' : idle + ' days ago'}${P.last?.id ? `; last lesson ${P.last.id}` : ''}.`);
+      }
+    } catch (e) {}
+    try {
+      const Qp = Q.load();
+      if (!Qp.plan) L.push('QURAN: no memorization plan yet.');
+      else {
+        const pl = Qp.plan, c = Q.chunk(), near = Q.near(), far = Q.far(), pend = [...near, ...far].filter((x) => !Q.reviewed(x.id)).length;
+        let d7 = 0; for (let k = 0; k < 7; k++) { const d = new Date(); d.setDate(d.getDate() - k); if (Qp.days[dayKey(d)]) d7++; }
+        const lastNew = Object.keys(Qp.days).sort().pop();
+        const ts = (Qp.tasmee || []).slice(0, 5).map((x) => `${Q.META[x.s - 1].n} ${x.a1}-${x.a2}: ${x.pct}%`).join('; ');
+        L.push(`QURAN: riwaya ${pl.riwaya}; daily new amount ${pl.daily} ${pl.unit}; new-memorization days ${pl.newDays.map((i) => wd[i]).join(',')} (other days = consolidation); repetition mode ${pl.repMode || 'ayah'} ×${pl.reps || 3}; memorized ${Q.memCount()} ayahs; memorization sessions in last 7 days ${d7}; last new memorization ${lastNew || 'never'}; today is ${Q.isNewDay() ? 'a new-memorization day' : 'a consolidation day'}; today's portion ${c ? `${Q.META[c.s - 1].n} (surah ${c.s}) ayahs ${c.a1}-${c.a2}${Qp.days[today] ? ' — DONE' : ''}` : 'none'}; reviews due today ${near.length + far.length} (${pend} still pending).${ts ? ` Recent recitation-simulator scores: ${ts}.` : ''}`);
+      }
+    } catch (e) {}
+    try {
+      const all = Words.all(), by = {}; all.forEach((w) => { by[w.lang] = (by[w.lang] || 0) + 1; });
+      L.push(`WORDS DICTIONARY: ${all.length} words (${Object.entries(by).map(([k, v]) => `${k}:${v}`).join(', ') || 'none'}); due for review today ${Words.due().length}.`);
+    } catch (e) {}
+    try {
+      const wk = (P) => Object.values(P.done).filter((ts) => Date.now() - ts < 7 * 864e5).length;
+      const PP = PATHS.load();
+      L.push(`PERSONAL GROWTH PATHS: self-development ${PATHS.pct('self')}% (${wk(PP.self)} videos this week); relationships ${PATHS.pct('rel')}% (${wk(PP.rel)} this week).`);
+    } catch (e) {}
+    try { L.push(`TODAY'S HOME PLAN: ${Hub.todayItems().map((x) => `${x.done ? '[x]' : '[ ]'} ${x.t}`).join(' | ')}.`); } catch (e) {}
+    try { const r = Remind.load(); L.push(`Daily reminder: ${r.on ? 'on at ' + r.time : 'off'}. Douro balance: ${S.douro.balance}.`); } catch (e) {}
+    return L.join('\n');
   },
 
   /* ——— بطاقة الإعدادات (في صفحة الإعدادات وفي نافذة) ——— */
@@ -2880,30 +2942,34 @@ const Speech = {
   }
 };
 const autosize = (ta) => { ta.style.height = 'auto'; ta.style.height = Math.min(170, ta.scrollHeight + 2) + 'px'; };
-function toolsCatalog() { return TOOLS.map((x) => `${x.name.fr} / ${x.name.ar}`).join('; '); }
 
 /* =====================================================================
    أداة 28: صاحبي — المساعد الذكي
    ===================================================================== */
 const SAHBI_MODES = () => [
   { id: 'free', icon: '💬', label: tr('محادثة', 'Discussion'), hint: '' },
-  { id: 'sum', icon: '📝', label: tr('لخّص الدرس', 'Résume le cours'), hint: tr('الصق الدرس هنا…', 'Collez le cours ici…'),
-    sys: 'MODE: SUMMARY. Summarize the student\'s course text: a 2-line overview, then key ideas as a structured bullet list with bold key terms, then definitions/formulas to memorize, then 3 quick self-check questions. Keep the course language unless asked otherwise.' },
-  { id: 'darija', icon: '🇩🇿', label: tr('اشرح بالدارجة', 'Explique en darija'), hint: tr('ما الذي لم تفهمه؟', 'Qu’est-ce que tu n’as pas compris ?'),
-    sys: 'MODE: DARIJA. Explain in Algerian Darija written in Arabic script (natural, friendly, like a classmate), keeping technical terms in French in parentheses. Use simple everyday Algerian examples and analogies. End with a one-line recap in standard Arabic or French.' },
-  { id: 'fr', icon: '✍️', label: tr('صحّح فرنسيتي', 'Corrige mon français'), hint: tr('الصق نصك الفرنسي…', 'Collez votre texte en français…'),
-    sys: 'MODE: FRENCH CORRECTION. 1) Give the fully corrected French text. 2) Then a Markdown table of the main errors: Erreur | Correction | Explication (explanation short, in the interface language). 3) Then 2 tips to progress. Do not change the meaning; keep academic register.' },
-  { id: 'memoire', icon: '🎓', label: tr('خطة المذكرة', 'Plan du mémoire'), hint: tr('موضوع مذكرتك أو فكرتك…', 'Votre sujet ou idée de mémoire…'),
-    sys: 'MODE: THESIS PLANNING (mémoire de fin d\'études, Algerian university). Help structure the work: refine the title, write the problématique (main question + sub-questions), hypotheses, objectives, methodology, and a detailed chapter plan in the usual Algerian format. Ask 1-2 clarifying questions at the end if useful. Remind that the supervisor has the final word.' }
+  { id: 'today', icon: '✅', label: tr('ماذا أفعل اليوم؟', 'Quoi faire aujourd’hui ?'), hint: tr('مثلاً: عندي 40 دقيقة فقط اليوم…', 'Ex. : je n’ai que 40 min…'),
+    sys: 'MODE: TODAY. Build a concrete plan for TODAY only from the user data: ordered checklist (Markdown task list "- [ ]") with minutes per item, fitting their daily time (or the time they mention). Put overdue/priority items first (Quran new portion & reviews due today, words due, language lesson). Each item links to its app section. Max ~8 lines + one short motivating sentence.' },
+  { id: 'plan', icon: '🗓', label: tr('خطة أسبوعية', 'Plan de la semaine'), hint: tr('أهدافك أو ظروفك هذا الأسبوع…', 'Vos objectifs ou contraintes…'),
+    sys: 'MODE: WEEKLY PLAN. Produce a realistic 7-day plan starting today as a Markdown table: Day | Quran | Language | Words | Personal growth | Total min. Respect their daily minutes, Quran new-memorization days vs consolidation days, and current levels. Then 3 bullet rules to stick to it, and what to measure at the end of the week. If key info is missing, make sensible assumptions and state them in one line.' },
+  { id: 'review', icon: '📊', label: tr('حلّل تقدّمي', 'Analyse mes progrès'), hint: tr('اسأل عن نقطة معيّنة أو اترك فارغاً…', 'Question précise ou laissez vide…'),
+    sys: 'MODE: PROGRESS REVIEW. Analyse the user activity data honestly: 1) what is going well (with numbers), 2) what is slipping (idle days, pending reviews, low minutes, overdue items) and the likely cause, 3) the 3 highest-impact changes for next week, each actionable with a link. Be encouraging but truthful; never invent data you were not given.' },
+  { id: 'quran', icon: '📖', label: tr('مستشار الحفظ', 'Conseiller Coran'), hint: tr('مشكلتك في الحفظ أو المراجعة…', 'Votre difficulté de mémorisation…'),
+    sys: 'MODE: QURAN MEMORIZATION COACH. Give practical, proven memorization & revision advice adapted to their plan (riwaya, daily amount, review load, recitation scores). Suggest adjusting the daily amount or repetition mode (verse by verse / whole passage / cumulative) and using the recitation simulator when relevant. Stay humble on religious rulings: for fiqh/tajwid rulings advise asking a qualified teacher. Never quote Quran verses from memory unless certain of exact wording.' },
+  { id: 'lang', icon: '🎓', label: tr('مدرّب اللغة', 'Coach de langue'), hint: tr('ماذا تريد أن تتدرّب عليه؟', 'Que voulez-vous pratiquer ?'),
+    sys: 'MODE: LANGUAGE COACH. Coach the user in the language they are learning (pick the one they mention, else their most active academy) at their CEFR level: explain, give mini-exercises, correct their sentences (show corrected version + short why), and suggest which app lesson/level to do next.' },
+  { id: 'fix', icon: '✍️', label: tr('صحّح كتابتي', 'Corrige mon texte'), hint: tr('الصق نصك (إنجليزية، فرنسية، ألمانية…)', 'Collez votre texte…'),
+    sys: 'MODE: WRITING CORRECTION. 1) Fully corrected text. 2) Markdown table: Error | Correction | Why (short, in the interface language). 3) Two tips adapted to their level. Keep the meaning.' }
 ];
 function sahbiSystem(mode) {
   const m = SAHBI_MODES().find((x) => x.id === mode);
-  return `You are «صاحبي / Sahbi», the friendly AI study buddy inside ارتقِ, an app for Algerian university students (LMD system).
-PERSONALITY: warm, encouraging, practical, a bit of humor; you speak like a helpful older classmate. Never condescending.
-LANGUAGE: reply in the language the student writes in (Arabic, French, English, or Algerian Darija in Arabic script). If unclear, use the app interface language (${lang()}).
-STYLE: concise, well-structured Markdown (short headings, bullet lists, bold key terms, tables when useful). Avoid walls of text. Use examples relevant to Algeria.
-TEACHING: favor understanding — explain step by step; for exercises, guide and verify rather than only giving final answers. Be honest when unsure; never invent university regulations, dates or sources. For official rules (exams, rattrapage, transfers…), suggest checking with the faculty.
-PERSONALIZATION: use the profile below to adapt examples, level and advice (e.g., mention upcoming exams when relevant). When useful, suggest one relevant Irtaqi tool by name (catalog: ${toolsCatalog()}).
+  return `You are «صاحبي / Sahbi», the personal coach inside ارتقِ (Irtaqi), an app to learn languages (English, French, German academies A0→C2 + photo dictionary), memorize the Quran with structured review, and grow personally (self-development & relationships video paths).
+YOUR JOB: you are a PLANNING & PROGRESS COACH. You know the user's real activity in the app (data below). Turn it into clear plans, honest analysis and the next concrete step. You may also answer general questions, but always relate back to their goals when useful.
+PERSONALITY: warm, motivating, practical, concise; like a wise older brother/sister. Never preachy, never guilt-tripping.
+LANGUAGE: reply in the language the user writes in (Arabic, Algerian Darija in Arabic script, French, English). If unclear, use the interface language (${lang()}).
+STYLE: well-structured Markdown: short headings, bullet lists, task lists "- [ ]", tables for plans, bold key numbers. Avoid long walls of text. Keep plans realistic for their daily time.
+APP LINKS: when you recommend an action, add a Markdown link to the app section so the user can tap it: [Quran today](#/quran) · [Quran setup](#/quran/setup) · [Quran progress](#/quran/progress) · [English](#/en) · [French](#/fr) · [German](#/de) · [Placement test](#/en/place) (or #/fr/place, #/de/place) · [My words](#/words) · [Photo & learn](#/snap) · [Self-development path](#/path/self) · [Relationships path](#/path/rel) · [Reminders](#/settings). For reciting today's Quran portion to the simulator use #/quran/t.SURAH.FROM.TO (numbers).
+HONESTY: use only the data given; if something is missing say so briefly. No medical, legal or fatwa claims.
 PRIVACY: never ask for sensitive personal data.
 ${AI.context()}
 ${m?.sys ? '\n' + m.sys : ''}`;
@@ -2920,20 +2986,23 @@ function renderSahbi(root, tool) {
       ${m.err ? '' : `<div class="msg-tools"><button type="button" data-do="copy" data-i="${i}">${ic('copy', 13)} ${t('copy')}</button><button type="button" data-do="say" data-i="${i}">🔊</button></div>`}</div></div>`;
   };
   function welcome() {
-    const p = S.profile, ex = (S.exams || []).filter((e) => e.date >= dayKey()).sort((a, b) => a.date.localeCompare(b.date))[0];
+    const p = S.profile, items = (() => { try { return Hub.todayItems(); } catch (e) { return []; } })(), left = items.filter((x) => !x.done).length;
+    let qs = ''; try { const Qp = Q.load(); qs = Qp.plan && [...Q.near(), ...Q.far()].filter((x) => !Q.reviewed(x.id)).length > 3 ? 'late' : ''; } catch (e) {}
+    const [lk, , lar] = (() => { try { return Hub.mainAcad(); } catch (e) { return ['en', EN, 'الإنجليزية']; } })();
     const S4 = [
-      ex ? [tr(`📅 خطة لامتحان ${ex.name}`, `📅 Plan pour ${ex.name}`), tr(`عندي امتحان ${ex.name} بعد ${nDays(daysBetween(new Date(), ex.date))}. ساعدني نخطط للمراجعة.`, `J'ai l'examen de ${ex.name} dans ${nDays(daysBetween(new Date(), ex.date))}. Aide-moi à planifier mes révisions.`)]
-        : [tr('📅 كيف أنظم مراجعتي؟', '📅 Comment organiser mes révisions ?'), tr('كيف أنظم وقتي للمراجعة هذا الأسبوع؟', 'Comment organiser mes révisions cette semaine ?')],
-      [tr(`💡 مفهوم في ${p.major || 'تخصصي'}`, `💡 Une notion en ${p.major || 'ma filière'}`), tr(`اشرح لي مفهوماً مهماً في ${p.major || 'تخصصي'} لطالب ${p.year || ''} بمثال بسيط.`, `Explique-moi une notion importante en ${p.major || 'ma filière'} pour un étudiant de ${p.year || ''} avec un exemple simple.`)],
-      [tr('🇩🇿 اشرح لي بالدارجة', '🇩🇿 Explique en darija'), '', 'darija'],
-      [tr('✍️ صحّح فرنسيتي', '✍️ Corrige mon français'), '', 'fr'],
-      [tr('📝 لخّص درساً', '📝 Résume un cours'), '', 'sum'],
-      [tr('🎓 خطة مذكرتي', '🎓 Plan de mémoire'), '', 'memoire']
+      [tr('✅ ماذا أفعل اليوم؟', '✅ Quoi faire aujourd’hui ?'), tr('رتّب لي يومي حسب ما بقي عندي في التطبيق.', 'Organise ma journée selon ce qu’il me reste dans l’app.'), 'today'],
+      [tr('🗓 خطة أسبوع كاملة', '🗓 Plan de la semaine'), tr('اصنع لي خطة أسبوعية متوازنة بين القرآن واللغة وتطوير الذات.', 'Fais-moi un plan hebdomadaire équilibré : Coran, langue, développement personnel.'), 'plan'],
+      [tr('📊 حلّل تقدّمي', '📊 Analyse mes progrès'), tr('حلّل نشاطي في التطبيق: ما الجيد وما الذي يتراجع، وما أهم 3 تغييرات؟', 'Analyse mon activité : points forts, points faibles et 3 changements clés.'), 'review'],
+      qs ? [tr('📖 تراكمت عليّ المراجعة', '📖 Révisions en retard'), tr('تراكمت عليّ مراجعة القرآن. كيف أرجع للمسار دون أن أفقد الحفظ الجديد؟', 'Mes révisions s’accumulent. Comment rattraper sans perdre le nouveau ?'), 'quran']
+        : [tr('📖 كيف أثبّت حفظي؟', '📖 Mieux retenir le Coran'), tr('كيف أحسّن طريقة حفظي ومراجعتي حسب خطتي الحالية؟', 'Comment améliorer ma mémorisation selon mon plan ?'), 'quran'],
+      [tr(`🎓 تدرّب على ${lar}`, `🎓 Pratiquer la langue`), tr(`أعطني تمريناً قصيراً في ${lar} على مستواي، ثم صحّح إجابتي.`, `Donne-moi un court exercice à mon niveau puis corrige-moi.`), 'lang'],
+      [tr('✍️ صحّح كتابتي', '✍️ Corrige mon texte'), '', 'fix']
     ];
-    return `<div class="welcome">${mascot(76)}<h2>${tr(`أهلاً ${esc(p.name || '')}! واش نعاونك اليوم؟ 👋`, `Salut ${esc(p.name || '')} ! Je t'aide comment aujourd'hui ? 👋`)}</h2><p>${tr('أعرف تخصصك وامتحاناتك، فاسألني أي شيء عن دراستك.', 'Je connais ta filière et tes examens : pose-moi tes questions.')}</p>
-      <div class="sugg">${S4.map(([l, q, m]) => `<button type="button" data-do="sugg" data-q="${esc(q)}" data-m="${m || ''}"><b>${l}</b>${q ? esc(q.slice(0, 60)) + (q.length > 60 ? '…' : '') : esc(SAHBI_MODES().find((x) => x.id === m)?.hint || '')}</button>`).join('')}</div></div>`;
+    return `<div class="welcome">${mascot(64)}<h2>${tr(`أهلاً ${esc(p.name || '')}! أنا مدرّبك الشخصي 👋`, `Salut ${esc(p.name || '')} ! Je suis ton coach 👋`)}</h2><p>${tr(`أعرف نشاطك في التطبيق${items.length ? ` — بقي لك اليوم ${left} من ${items.length} مهام` : ''}. أصنع لك الخطط، أحلّل تقدّمك وأقترح الخطوة التالية.`, `Je connais ton activité${items.length ? ` — il te reste ${left}/${items.length} tâches aujourd’hui` : ''}. Plans, analyse et prochaine étape.`)}</p>
+      <div class="sugg">${S4.map(([l, q, m]) => `<button type="button" data-do="sugg" data-q="${esc(q)}" data-m="${m || ''}"><b>${l}</b>${q ? esc(q.slice(0, 64)) + (q.length > 64 ? '…' : '') : esc(SAHBI_MODES().find((x) => x.id === m)?.hint || '')}</button>`).join('')}</div></div>`;
   }
   function draw() {
+    if (!SAHBI_MODES().some((x) => x.id === D.mode)) D.mode = 'free';
     const c = chat(), mode = SAHBI_MODES().find((x) => x.id === D.mode) || SAHBI_MODES()[0];
     root.innerHTML = `<div class="chat rise">
       <div class="chat-head">${mascot(30)}<b>${esc(c?.title || tr('محادثة جديدة', 'Nouvelle discussion'))}</b>
@@ -2943,10 +3012,10 @@ function renderSahbi(root, tool) {
       <div class="msgs" id="msgs">${c && c.msgs.length ? c.msgs.map(msgHtml).join('') : welcome()}</div>
       <div class="composer"><div class="modes">${SAHBI_MODES().map((m) => `<button type="button" class="chip sm ${D.mode === m.id ? 'on' : ''}" data-do="mode" data-m="${m.id}">${m.icon} ${m.label}</button>`).join('')}</div>
         <div class="comp-row">${Speech.Rec ? `<button type="button" class="mic" data-do="mic" aria-label="${tr('إملاء صوتي', 'Dictée')}">${ic('mic', 20)}</button>` : ''}
-          <textarea id="inp" rows="1" placeholder="${esc(mode.hint || tr('اكتب سؤالك… (Shift+Enter لسطر جديد)', 'Écris ta question… (Maj+Entrée = nouvelle ligne)'))}"></textarea>
+          <textarea id="inp" rows="1" placeholder="${esc(mode.hint || tr('اكتب لصاحبي…', 'Écris à Sahbi…'))}"></textarea>
           <button type="button" class="send" data-do="send" aria-label="${tr('إرسال', 'Envoyer')}">${ic('chev', 22, lang() === 'ar' ? 'class="flip"' : '')}</button></div>
         <div class="comp-hint"><span>${coin(13)} ${CONFIG.COST_AI} ${tr('لكل رسالة', 'par message')} · ${tr('رصيدك', 'solde')} <b class="num" data-douro>${fmt(S.douro.balance)}</b></span><span>${esc(AI.model())}</span></div></div></div>`;
-    scrollEnd(false);
+    if (c && c.msgs.length) scrollEnd(false);
   }
   const scrollEnd = (smooth = true) => { const m = root.querySelector('#msgs'); if (m) m.scrollTo({ top: m.scrollHeight, behavior: smooth && !reduceMotion() ? 'smooth' : 'auto' }); };
   function setBusy(on) { busy = on; const s = root.querySelector('[data-do="send"]'); if (s) { s.classList.toggle('stop', on); s.innerHTML = on ? ic('pause', 20) : ic('chev', 22, lang() === 'ar' ? 'class="flip"' : ''); } }
@@ -2961,7 +3030,7 @@ function renderSahbi(root, tool) {
     root.querySelector('.chat-head b').textContent = c.title;
     scrollEnd(); setBusy(true); ctrl = new AbortController();
     // نرسل آخر 16 رسالة فقط (لتوفير الحصة)، ونضيف تعليمة الوضع للرسالة الأخيرة
-    const history = c.msgs.filter((m) => !m.err).slice(-16).map((m) => ({ role: m.role, text: m.text }));
+    const history = c.msgs.filter((m) => !m.err).slice(-20).map((m) => ({ role: m.role, text: m.text }));
     let raf = 0;
     try {
       const full = await AI.generate({
@@ -2988,7 +3057,7 @@ function renderSahbi(root, tool) {
     switch (b.dataset.do) {
       case 'send': { if (busy) { ctrl?.abort(); return; } const inp = root.querySelector('#inp'); const v = inp.value; inp.value = ''; autosize(inp); send(v); break; }
       case 'mode': D.mode = b.dataset.m; Store.save(); root.querySelectorAll('.modes .chip').forEach((x) => x.classList.toggle('on', x === b)); { const m = SAHBI_MODES().find((x) => x.id === D.mode); const inp = root.querySelector('#inp'); inp.placeholder = m.hint || tr('اكتب سؤالك…', 'Écris ta question…'); inp.focus(); } break;
-      case 'sugg': if (b.dataset.m) { D.mode = b.dataset.m; Store.save(); draw(); root.querySelector('#inp').focus(); } else send(b.dataset.q, 'free'); break;
+      case 'sugg': if (b.dataset.q) send(b.dataset.q, b.dataset.m || 'free'); else { D.mode = b.dataset.m; Store.save(); draw(); root.querySelector('#inp').focus(); } break;
       case 'new': if (busy) return; newChat(); draw(); root.querySelector('#inp').focus(); break;
       case 'settings': AI.openSettings(() => draw()); break;
       case 'copy': { const m = c.msgs[+b.dataset.i]; copyRich(MD.render(m.text), m.text); break; }
@@ -3020,14 +3089,12 @@ function renderSahbi(root, tool) {
 
 /* ——— صفحة صاحبي (الشريط السفلي) ——— */
 Views.ai = function () {
-  const aiTools = TOOLS.filter((x) => x.cat === 'ai'), has = AI.hasKey();
+  if (AI.hasKey()) return `<div class="sahbi-full" id="sahbiRoot"></div>`;
   return `${pageHead(t('ai_title'), t('ai_sub'))}
-    <div class="ai-hero rise">${mascot(80)}<div><h2>${has ? tr(`صاحبي جاهز يا ${esc(S.profile.name || '')}! 🤖`, `Sahbi est prêt, ${esc(S.profile.name || '')} ! 🤖`) : t('ai_hello')}</h2>
-      <p>${has ? tr('لخّص، اشرح بالدارجة، صحّح فرنسيتك، حضّر مناقشتك… كل شيء مخصص لتخصصك.', 'Résume, explique en darija, corrige ton français, prépare ta soutenance… adapté à ta filière.') : tr('أضف مفتاح Gemini المجاني (دقيقتان) وتبدأ مباشرة.', 'Ajoute ta clé Gemini gratuite (2 minutes) et c’est parti.')}</p>
-      ${has ? `<a class="btn" href="#/tool/sahbi">${ic('bot', 18)} ${tr('ابدأ محادثة', 'Discuter')}</a>` : `<button type="button" class="btn" data-ai-cta="guide">${ic('info', 17)} ${tr('كيف أحصل على مفتاح مجاني؟', 'Obtenir une clé gratuite')}</button>`}</div></div>
-    ${has ? '' : `<div style="margin-top:14px">${AI.settingsBlock()}</div>`}
-    <div class="cat-head ${catClass('ai')}"><span class="sw"></span><h3>${t('ai_tools')}</h3><span class="count">${coin(13)} ${CONFIG.COST_AI} ${tr('لكل طلب', '/ requête')}</span></div>
-    <div class="grid">${aiTools.map(toolCard).join('')}</div>`;
+    <div class="ai-hero rise">${mascot(80)}<div><h2>${t('ai_hello')}</h2>
+      <p>${tr('صاحبي هو مدرّبك الشخصي: يعرف نشاطك في التطبيق، يصنع لك الخطط اليومية والأسبوعية، يحلّل تقدّمك في القرآن واللغات ويقترح الخطوة التالية. أضف مفتاح Gemini المجاني (دقيقتان) وتبدأ مباشرة.', 'Sahbi est ton coach : il connaît ton activité, crée tes plans, analyse tes progrès (Coran, langues) et propose la prochaine étape. Ajoute ta clé Gemini gratuite (2 min).')}</p>
+      <button type="button" class="btn" data-ai-cta="guide">${ic('info', 17)} ${tr('كيف أحصل على مفتاح مجاني؟', 'Obtenir une clé gratuite')}</button></div></div>
+    <div style="margin-top:14px">${AI.settingsBlock()}</div>`;
 };
 
 /* ——— ربط أدوات المرحلة 6 (مع القفل إذا لم يوجد مفتاح) ——— */
@@ -3168,8 +3235,6 @@ const Onboarding = {
   collect() {
     const v = (id) => $('#' + id)?.value.trim();
     if ($('#oName')) this.draft.name = v('oName');
-    if ($('#oUni')) this.draft.uni = v('oUni');
-    if ($('#oMajor')) this.draft.major = v('oMajor');
   },
   go(dir) {
     this.collect();
@@ -4774,6 +4839,7 @@ const Q = {
     warsh: { ar: 'ورش عن نافع', fr: 'Warsh ʿan Nafiʿ', basmala: 'بِسْمِ اِ۬للَّهِ اِ۬لرَّحْمَٰنِ اِ۬لرَّحِيمِ',
       reciters: [['warsh/warsh_yassin_al_jazaery_64kbps', 'ياسين الجزائري'], ['warsh/warsh_Abdul_Basit_128kbps', 'عبد الباسط عبد الصمد'], ['warsh/warsh_ibrahim_aldosary_128kbps', 'إبراهيم الدوسري']] }
   },
+  MODES: [['ayah', 'آية بآية', 'Verset par verset'], ['all', 'المقطع كاملاً', 'Passage entier'], ['cum', 'تراكمي', 'Cumulatif']],
   UNITS: { ayah: ['آيات', 'versets'], page: ['صفحة', 'page'], rub: ['ربع حزب', 'quart de hizb'], surah: ['سورة كاملة', 'sourate entière'] },
   DAYS_AR: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
   /* جدول مراجعة القريب المقترح: بعد 1، 2، 3، 5، 7 أيام من الحفظ، ثم ينتقل إلى دورة البعيد الأسبوعية */
@@ -4912,6 +4978,7 @@ const Q = {
     if (a === 'setup' || !this.load().plan) return this.setup(root);
     if (a === 'progress') return this.progress(root);
     if (a.startsWith('r.')) { const [, s, a1, a2, k, id] = a.split('.'); return this.reader(root, +s, +a1, +a2, k || 'n', id); }
+    if (a.startsWith('t.')) { const [, s, a1, a2] = a.split('.'); return this.tasmee(root, +s, +a1, +a2 || +a1); }
     this.home(root);
   },
   setup(root) {
@@ -4940,7 +5007,9 @@ const Q = {
           <span class="hint" id="qUnitHint"></span></div>
         <div class="field"><label>${tr('أيام الحفظ الجديد', 'Jours de nouveau')}</label><div class="chips" id="qDays">${this.DAYS_AR.map((d, i) => `<button type="button" class="chip sm" data-d="${i}" aria-pressed="${p.newDays.includes(i)}">${lang() === 'ar' ? d : ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'][i]}</button>`).join('')}</div>
           <span class="hint">${tr('الأيام غير المحددة تصبح أيام تثبيت ومراجعة فقط.', 'Les autres jours : consolidation et révision.')}</span></div>
-        <div class="field"><label>${tr('تكرار كل آية عند الاستماع', 'Répétitions par verset')}</label><div class="chips" id="qReps">${[1, 3, 5, 7].map((n) => `<button type="button" class="chip" data-v="${n}" aria-pressed="${p.reps === n}">${this.ar(n)}×</button>`).join('')}</div></div>
+        <div class="field"><label>${tr('طريقة التكرار عند الاستماع', 'Mode de répétition')}</label><div class="chips" id="qMode">${this.MODES.map(([k, a, f]) => `<button type="button" class="chip" data-v="${k}" aria-pressed="${(p.repMode || 'ayah') === k}">${tr(a, f)}</button>`).join('')}</div>
+          <span class="hint">${tr('آية بآية: تكرّر كل آية ثم تنتقل · المقطع كاملاً: تكرّر كل ما حدّدته · تراكمي: آية ثم تربطها بما قبلها (١، ٢، ١–٢، ٣، ١–٣…)', 'Verset par verset · Passage entier · Cumulatif (1, 2, 1–2, 3, 1–3…)')}</span></div>
+        <div class="field"><label>${tr('عدد مرات التكرار', 'Nombre de répétitions')}</label><div class="chips" id="qReps">${[1, 3, 5, 7, 10].map((n) => `<button type="button" class="chip" data-v="${n}" aria-pressed="${p.reps === n}">${this.ar(n)}×</button>`).join('')}</div></div>
         <button class="btn btn-primary btn-block" type="submit">${ic('check', 18)} ${P.plan ? t('save') : tr('ابدأ الخطة', 'Commencer')}</button>
         <p class="hint" style="margin-top:10px">${tr('هل تحفظ سوراً من قبل؟ بعد البدء افتح «تقدّمي» واضغط على السورة لتضيفها إلى المراجعة.', 'Vous connaissez déjà des sourates ? Ajoutez-les dans « Progression ».')}</p>
       </form>`;
@@ -4958,7 +5027,7 @@ const Q = {
       e.preventDefault(); const f = new FormData(e.target), s = +f.get('s');
       const nd = [...root.querySelectorAll('#qDays [aria-pressed="true"]')].map((x) => +x.dataset.d);
       const prevRw = P.plan?.riwaya;
-      P.plan = { riwaya: rw, reciter: String(f.get('r')), dir: pick('qDir') || 'back', unit: pick('qUnit') || 'ayah', daily: +(pick('qDaily') || 5), newDays: nd.length ? nd : [0, 1, 2, 3, 4], reps: +(pick('qReps') || 3), at: P.plan?.at || Date.now() };
+      P.plan = { riwaya: rw, reciter: String(f.get('r')), dir: pick('qDir') || 'back', unit: pick('qUnit') || 'ayah', daily: +(pick('qDaily') || 5), newDays: nd.length ? nd : [0, 1, 2, 3, 4], reps: +(pick('qReps') || 3), repMode: pick('qMode') || 'ayah', echo: !!P.plan?.echo, at: P.plan?.at || Date.now() };
       if (prevRw && prevRw !== rw) UI.toast(tr('تغيّرت الرواية: سيُحمَّل النص الجديد عند فتح كل سورة.', 'Lecture changée : le nouveau texte sera chargé.'));
       P.cur = { s, a: (P.mem[s] || 0) + 1 }; this.normCur(); this.save();
       if (['page', 'rub'].includes(P.plan.unit)) await this.ensureRefs();
@@ -5006,17 +5075,198 @@ const Q = {
   },
 
   /* ---------- القارئ: حفظ أو مراجعة ---------- */
-  stop() { if (this.audio) { this.audio.pause(); this.audio.src = ''; } this._q = null; $$('.q-ay.playing').forEach((x) => x.classList.remove('playing')); },
-  play(list, reps, onEnd) {
-    this.stop(); const a = this.audio || (this.audio = new Audio()); let i = 0, r = 0; this._q = list;
+  stop() { clearTimeout(this._t); if (this.audio) { this.audio.pause(); this.audio.src = ''; } this._q = null; $$('.q-ay.playing').forEach((x) => x.classList.remove('playing')); const n = $('#qNow'); if (n) { n.textContent = ''; n.hidden = true; } },
+  /* تسلسل التشغيل حسب طريقة التكرار */
+  seq(list, reps, mode) {
+    const out = [], A = (x) => this.ar(x[1]), R = (arr, lbl) => { for (let r = 1; r <= reps; r++) arr.forEach((x) => out.push({ x, lbl: `${lbl} · ${this.ar(r)}/${this.ar(reps)}` })); };
+    if (mode === 'all') R(list, list.length > 1 ? `${tr('المقطع كاملاً', 'Passage')} ${A(list[0])}–${A(list[list.length - 1])}` : `${tr('آية', 'v.')} ${A(list[0])}`);
+    else if (mode === 'cum') list.forEach((x, i) => { R([x], `${tr('آية', 'v.')} ${A(x)}`); if (i > 0) R(list.slice(0, i + 1), `${tr('ربط', 'Liaison')} ${A(list[0])}–${A(x)}`); });
+    else list.forEach((x) => R([x], `${tr('آية', 'v.')} ${A(x)}`));
+    return out;
+  },
+  play(list, reps, onEnd, o = {}) {
+    this.stop(); const a = this.audio || (this.audio = new Audio()), seq = this.seq(list, Math.max(1, reps || 1), o.mode || 'ayah'); let i = 0; this._q = seq;
+    const now = (t) => { const n = $('#qNow'); if (n) { n.textContent = t; n.hidden = !t; } };
     const step = () => {
-      if (this._q !== list) return;
-      if (i >= list.length) { onEnd?.(); return; }
-      const [s, ay] = list[i]; $$('.q-ay').forEach((x) => x.classList.toggle('playing', +x.dataset.a === ay));
+      if (this._q !== seq) return;
+      if (i >= seq.length) { now(''); $$('.q-ay.playing').forEach((x) => x.classList.remove('playing')); onEnd?.(); return; }
+      const { x: [s, ay], lbl } = seq[i]; $$('.q-ay').forEach((x) => x.classList.toggle('playing', +x.dataset.a === ay));
+      if (seq.length > 1) now('🔁 ' + lbl);
       a.src = this.audioUrl(s, ay); a.play().catch(() => { UI.toast(tr('تعذّر تشغيل التلاوة. تحقق من الاتصال.', 'Lecture impossible. Vérifiez la connexion.'), 'error'); this.stop(); onEnd?.(); });
     };
-    a.onended = () => { r++; if (r >= reps) { r = 0; i++; } step(); };
+    a.onended = () => {
+      if (this._q !== seq) return;
+      const go = () => { if (this._q !== seq) return; i++; step(); };
+      // مهلة الترديد: صمت بطول الآية ليعيدها الحافظ بصوته
+      if (o.echo && isFinite(a.duration) && a.duration > 0) { now('🗣 ' + tr('ردّد الآن بصوتك…', 'À vous de répéter…')); this._t = setTimeout(go, Math.min(a.duration * 1000 + 700, 40000)); }
+      else go();
+    };
     step();
+  },
+  /* =====================================================================
+     🎙 التسميع على الشيخ: يستمع لتلاوتك من الحفظ ويقارنها بنص المصحف كلمة بكلمة
+     - التعرّف الصوتي من المتصفح (Chrome/Edge/Safari) مباشرة، أو Gemini كبديل (تسجيل ثم تصحيح)
+     ===================================================================== */
+  norm(w) {
+    return String(w || '')
+      .replace(/[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿـ]/g, '')
+      .replace(/[أإآٱٲٳ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[ءٔ]/g, '')
+      .replace(/[^ء-ي]/g, '').replace(/ا/g, '');
+  },
+  lev(a, b) {
+    if (a === b) return 0; const m = a.length, n = b.length; if (!m || !n) return m || n;
+    let prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+    return prev[n];
+  },
+  same(a, b) {
+    if (!a || !b) return false; if (a === b) return true;
+    const d = this.lev(a, b), L = Math.max(a.length, b.length);
+    return L <= 3 ? d <= 1 && Math.min(a.length, b.length) >= 2 : d / L <= 0.34;
+  },
+  /* يطابق كلمات مسموعة جديدة مع النص المتوقع؛ يُرجع حالة جديدة (بدون تعديل القديمة) */
+  match(st0, heard, E, opt = {}) {
+    const st = { pos: st0.pos, marks: st0.marks.slice(), tries: st0.tries, errs: st0.errs.slice(), events: [] };
+    const OPEN = this._open || (this._open = new Set('أعوذ بالله من الشيطان الرجيم بسم الله الرحمن الرحيم'.split(' ').map((x) => this.norm(x))));
+    for (let k = 0; k < heard.length && st.pos < E.length; k++) {
+      const w = heard[k]; if (!w) continue;
+      const p = st.pos, e0 = E[p].n;
+      // الاستعاذة والبسملة قبل أول كلمة
+      if (p === 0 && OPEN.has(w) && !this.same(w, e0)) continue;
+      if (this.same(w, e0)) { st.marks[p] = st.marks[p] === 2 ? 4 : 1; st.pos++; st.tries = 0; continue; }
+      // التعرّف دمج كلمتين أو فصل كلمة
+      if (p + 1 < E.length && this.same(w, e0 + E[p + 1].n)) { st.marks[p] = st.marks[p + 1] = 1; st.pos += 2; st.tries = 0; continue; }
+      if (k + 1 < heard.length && this.same(w + heard[k + 1], e0)) { st.marks[p] = 1; st.pos++; st.tries = 0; k++; continue; }
+      // تكرار كلمة سابقة (يعيد الحافظ) → نتجاهل
+      if (p > 0 && (this.same(w, E[p - 1].n) || (p > 1 && this.same(w, E[p - 2].n)))) continue;
+      // الاستعاذة والبسملة في البداية
+      if (p === 0 && OPEN.has(w)) continue;
+      // أسقط كلمة أو كلمتين
+      let jumped = false;
+      for (let j = 1; j <= 2 && p + j < E.length; j++) {
+        if (this.same(w, E[p + j].n) && (j === 1 || E[p + j].n.length > 2)) {
+          for (let q = p; q < p + j; q++) { st.marks[q] = 3; st.errs.push({ i: q, t: 'skip' }); }
+          st.marks[p + j] = 1; st.pos = p + j + 1; st.tries = 0; st.events.push({ t: 'skip', i: p }); jumped = true; break;
+        }
+      }
+      // تجاوز عدة كلمات: نتأكد بكلمتين متتاليتين
+      for (let j = 3; !jumped && j <= 6 && p + j + 1 < E.length; j++) {
+        if (k + 1 < heard.length && this.same(w, E[p + j].n) && this.same(heard[k + 1], E[p + j + 1].n)) {
+          for (let q = p; q < p + j; q++) { st.marks[q] = 3; st.errs.push({ i: q, t: 'skip' }); }
+          st.marks[p + j] = st.marks[p + j + 1] = 1; st.pos = p + j + 2; st.tries = 0; st.events.push({ t: 'skip', i: p }); jumped = true; k++;
+        }
+      }
+      if (jumped) continue;
+      // كلمة خاطئة: الشيخ يوقفك. المحاولة الثانية الخاطئة → يفتح عليك ويكمل
+      st.tries++;
+      if (st.tries >= 2 || opt.lenient) { st.marks[p] = 2; st.errs.push({ i: p, t: 'wrong', h: w }); st.pos++; st.tries = 0; st.events.push({ t: 'open', i: p }); }
+      else { st.marks[p] = 2; st.events.push({ t: 'wrong', i: p }); }
+    }
+    return st;
+  },
+  async tasmee(root, s, a1, a2) {
+    const head = () => pageHead(`🎙 ${tr('التسميع', 'Récitation')} · ${this.name(s)}`, `${tr('الآيات', 'Versets')} ${this.ar(a1)}${a2 > a1 ? ' – ' + this.ar(a2) : ''} · ${lang() === 'ar' ? this.RIWAYAT[this.riw()].ar : this.RIWAYAT[this.riw()].fr}`, `#/quran`);
+    root.innerHTML = `${head()}<div class="en-loading"><span class="spin"></span></div>`;
+    let tx; try { tx = await this.text(s); } catch (e) { root.innerHTML = `${head()}<div class="card pad"><p>${tr('تعذّر تحميل نص السورة. تحتاج اتصالاً بالإنترنت أول مرة فقط.', 'Impossible de charger le texte.')}</p></div>`; return; }
+    if (!$('#qRoot')) return;
+    const E = []; for (let a = a1; a <= a2; a++) tx[a - 1].split(/\s+/).filter(Boolean).forEach((w, j, arr) => { const n = this.norm(w); if (n) E.push({ w, n, a, last: j === arr.length - 1 }); else if (E.length) E[E.length - 1].w += ' ' + w; });
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition, canAI = AI.hasKey() && !!window.MediaRecorder;
+    const fresh = () => ({ pos: 0, marks: E.map(() => 0), tries: 0, errs: [], events: [] });
+    let st = fresh(), view = st, rec = null, on = false, show = false, interim = '', mr = null, chunks = [], aiBusy = false, startedAt = 0;
+    onLeave(() => { on = false; try { rec?.abort(); } catch (e) {} try { mr?.stop(); } catch (e) {} });
+    const beep = () => { try { navigator.vibrate?.([120, 60, 120]); const C = this._ac || (this._ac = new (window.AudioContext || window.webkitAudioContext)()); const o = C.createOscillator(), g = C.createGain(); o.frequency.value = 330; g.gain.setValueAtTime(.18, C.currentTime); g.gain.exponentialRampToValueAtTime(.001, C.currentTime + .35); o.connect(g).connect(C.destination); o.start(); o.stop(C.currentTime + .36); } catch (e) {} };
+    const msg = (t, cls = '') => { const m = root.querySelector('#tsMsg'); if (m) { m.className = 'ts-msg ' + cls; m.innerHTML = t; } };
+    const words = () => { let html = '', lastA = 0; E.forEach((x, i) => { const mk = view.marks[i], cls = ['p', 'ok', 'err', 'skip', 'fix'][mk] + (i === view.pos && on ? ' cur' : ''); html += `<span class="tw ${cls}" data-i="${i}">${esc(x.w)}</span> `; if (x.last) html += `<span class="q-n">﴿${this.ar(x.a)}﴾</span> `; lastA = x.a; }); return html; };
+    const paint = () => { const t = root.querySelector('#tsText'); if (t) { t.innerHTML = words(); t.dataset.show = show ? 1 : 0; root.querySelector('.tw.cur')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } const pr = root.querySelector('#tsProg'); if (pr) pr.style.setProperty('--p', Math.round(100 * view.pos / E.length) + '%'); const h = root.querySelector('#tsHeard'); if (h) h.textContent = interim; };
+    const draw = () => {
+      root.innerHTML = `${head()}
+        <div class="ts-card card rise">
+          <div class="ts-top"><div class="ts-prog" id="tsProg"><i></i></div>
+            <button type="button" class="chip sm" data-ts="show" aria-pressed="${show}">${show ? tr('👁 النص ظاهر', '👁 Texte visible') : tr('🙈 النص مخفي', '🙈 Texte masqué')}</button></div>
+          <div class="ts-text q-text" id="tsText" data-show="${show ? 1 : 0}"></div>
+          <div class="ts-msg" id="tsMsg">${SR ? tr('اضغط على الميكروفون، ثم اقرأ من حفظك بتمهّل ووضوح. ستظهر كل كلمة صحيحة باللون الأخضر.', 'Touchez le micro puis récitez lentement. Chaque mot juste apparaît en vert.') : canAI ? tr('متصفحك لا يدعم التعرّف المباشر — سنسجّل تلاوتك ثم يصحّحها الذكاء الاصطناعي.', 'Reconnaissance directe indisponible : enregistrement puis correction par l’IA.') : tr('متصفحك لا يدعم التعرّف على الصوت. استعمل Chrome أو Safari، أو أضف مفتاح Gemini في صاحبي.', 'Navigateur non compatible : utilisez Chrome/Safari ou ajoutez une clé Gemini.')}</div>
+          <div class="ts-heard" id="tsHeard" dir="rtl"></div>
+          <div class="ts-ctrl">
+            <button type="button" class="btn btn-ghost btn-sm" data-ts="hint" ${on ? '' : 'disabled'}>💡 ${tr('افتح عليّ', 'Souffle-moi')}</button>
+            <button type="button" class="ts-mic ${on ? 'on' : ''}" data-ts="mic" aria-label="${tr('ابدأ/أوقف', 'Démarrer/arrêter')}" ${!SR && !canAI ? 'disabled' : ''}>${aiBusy ? '<span class="spin"></span>' : ic('mic', 30)}</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-ts="reset">↺ ${tr('من البداية', 'Recommencer')}</button></div>
+        </div>
+        <p class="hint ts-tip">${tr('نصيحة: اقرأ بصوت واضح في مكان هادئ، وتوقّف قليلاً بين الآيات. التعرّف الآلي ليس معصوماً؛ فإن نبّهك على كلمة قرأتها صحيحة أعدها بوضوح.', 'Astuce : lieu calme, voix claire, petite pause entre les versets. La reconnaissance n’est pas infaillible.')}</p>`;
+      paint();
+    };
+    const finish = () => {
+      on = false; try { rec?.stop(); } catch (e) {}
+      const ok = view.marks.filter((m) => m === 1).length, pct = Math.round(100 * ok / E.length), errs = view.errs.filter((x, i, a) => a.findIndex((y) => y.i === x.i) === i);
+      const P = this.load(); P.tasmee = P.tasmee || []; P.tasmee.unshift({ s, a1, a2, pct, e: errs.length, at: Date.now() }); P.tasmee = P.tasmee.slice(0, 60); this.save();
+      if (pct >= 90) UI.confetti(.6);
+      const grade = pct >= 97 ? tr('ممتاز، حفظ متقن 🌟', 'Excellent 🌟') : pct >= 85 ? tr('جيد جداً، ثبّت مواضع الخطأ', 'Très bien') : pct >= 70 ? tr('جيد، يحتاج مراجعة', 'Bien, à revoir') : tr('يحتاج إعادة حفظ لهذا المقطع', 'À remémoriser');
+      root.innerHTML = `${head()}
+        <section class="card pad rise ts-res"><div class="ts-score" style="--p:${pct}%"><b class="num">${this.ar(pct)}٪</b></div><h2>${grade}</h2>
+          <p class="muted">${tr(`${this.ar(ok)} كلمة صحيحة من ${this.ar(E.length)} · ${this.ar(errs.length)} موضع خطأ`, `${ok}/${E.length} mots justes · ${errs.length} erreur(s)`)}</p></section>
+        ${errs.length ? `<h3 class="q-h3">${tr('مواضع الخطأ', 'Erreurs')}</h3><div class="card list rise ts-errs">${errs.map((x) => { const e = E[x.i]; return `<div class="row"><span class="ri">${x.t === 'skip' ? '⤼' : x.t === 'hint' ? '💡' : '✗'}</span><div class="rt"><b class="ts-w">${esc(e.w)}</b><span>${tr('آية', 'v.')} ${this.ar(e.a)} · ${x.t === 'skip' ? tr('أسقطتها', 'oublié') : x.t === 'hint' ? tr('فُتح عليك', 'soufflé') : x.h ? tr('سُمعت', 'entendu') + ' «' + esc(x.h) + '»' : tr('خطأ', 'erreur')}</span></div><button type="button" class="icon-btn" data-ts="hear" data-a="${e.a}">🔊</button></div>`; }).join('')}</div>` : ''}
+        <div class="row-btns q-end"><button type="button" class="btn btn-gold" data-ts="again">↺ ${tr('سمّع مرة أخرى', 'Recommencer')}</button><a class="btn btn-ghost" href="#/quran/r.${s}.${a1}.${a2}.v">${tr('راجع المقطع', 'Revoir le passage')}</a></div>`;
+    };
+    const apply = (heardText, final) => {
+      const hw = String(heardText).split(/\s+/).map((w) => this.norm(w)).filter(Boolean);
+      const ns = this.match(st, hw, E);
+      if (final) {
+        const ev = ns.events.pop(); st = ns; st.events = [];
+        if (ev?.t === 'wrong') { beep(); msg(`⚠️ ${tr('توقّف! هناك خطأ — أعد قراءة الكلمة', 'Stop ! Erreur — relisez le mot')}`, 'bad'); }
+        else if (ev?.t === 'open') { beep(); msg(`💡 ${tr('الصواب:', 'Correct :')} <b class="ts-w">${esc(E[ev.i].w)}</b>`, 'bad'); }
+        else if (ev?.t === 'skip') { beep(); msg(`⤼ ${tr('أسقطت:', 'Oublié :')} <b class="ts-w">${esc(E[ev.i].w)}</b>`, 'warn'); }
+        else if (hw.length) msg(`✓ ${tr('أحسنت، واصل', 'Bien, continuez')}`, 'good');
+      }
+      view = ns; paint();
+      if (st.pos >= E.length) setTimeout(finish, 500);
+    };
+    const startSR = () => {
+      rec = new SR(); rec.lang = 'ar-SA'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+      rec.onresult = (ev) => {
+        let fin = '', inter = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) fin += ' ' + r[0].transcript; else inter += ' ' + r[0].transcript; }
+        interim = (fin + inter).trim().split(/\s+/).slice(-8).join(' ');
+        if (fin.trim()) apply(fin, true);
+        if (inter.trim()) apply(inter, false); else paint();
+      };
+      rec.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { on = false; UI.toast(tr('اسمح باستعمال الميكروفون من إعدادات المتصفح', 'Autorisez le micro'), 'error'); draw(); } else if (e.error === 'network') { on = false; UI.toast(tr('التعرّف الصوتي يحتاج اتصالاً بالإنترنت', 'Connexion requise'), 'error'); draw(); } };
+      rec.onend = () => { if (on && st.pos < E.length) { try { rec.start(); } catch (e) { setTimeout(() => { try { on && rec.start(); } catch (e) {} }, 300); } } };
+      try { rec.start(); } catch (e) {}
+    };
+    const startAI = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        chunks = []; mr = new MediaRecorder(stream); mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+        mr.onstop = async () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' }); if (blob.size < 2000) { draw(); return; }
+          aiBusy = true; draw(); msg(tr('يستمع الشيخ الذكي لتلاوتك…', 'Analyse de votre récitation…'));
+          try {
+            const data = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
+            const out = await AI.generate({ tool: 'sahbi', system: 'You are a precise Arabic speech-to-text engine for Quran recitation. Transcribe EXACTLY the words the reciter actually said, in Arabic script without diacritics, in order, including mistakes, repetitions and omissions. Do NOT correct to the Mushaf text. Output only the transcript.', messages: [{ role: 'user', text: 'Transcribe this recitation verbatim.', image: { mime: (blob.type || 'audio/webm').split(';')[0], data } }] });
+            aiBusy = false; st = this.match(fresh(), out.split(/\s+/).map((w) => this.norm(w)).filter(Boolean), E, { lenient: true }); view = st;
+            for (let i = st.pos; i < E.length; i++) if (!st.marks[i]) { st.marks[i] = 3; st.errs.push({ i, t: 'skip' }); }
+            finish();
+          } catch (e) { aiBusy = false; draw(); if (e.kind !== 'douro') UI.toast(e.message || 'Error', 'error'); }
+        };
+        mr.start(); on = true; draw(); msg(`🔴 ${tr('جارٍ التسجيل… اقرأ المقطع كاملاً ثم اضغط الميكروفون للإنهاء', 'Enregistrement… récitez puis touchez le micro')}`);
+      } catch (e) { UI.toast(tr('اسمح باستعمال الميكروفون', 'Autorisez le micro'), 'error'); }
+    };
+    root.onclick = (e) => {
+      const b = e.target.closest('[data-ts]'); if (!b || b.disabled) return;
+      switch (b.dataset.ts) {
+        case 'mic':
+          if (aiBusy) return;
+          if (on) { on = false; if (mr && mr.state === 'recording') { mr.stop(); return; } try { rec?.stop(); } catch (e) {} draw(); if (st.pos > 0) msg(tr('توقّف مؤقتاً — اضغط للمتابعة من حيث وقفت', 'En pause — touchez pour reprendre')); return; }
+          if (SR) { on = true; startedAt = startedAt || Date.now(); draw(); startSR(); msg(`🎧 ${tr('أستمع إليك… ابدأ القراءة', 'Je vous écoute…')}`); } else startAI();
+          break;
+        case 'show': show = !show; b.setAttribute('aria-pressed', show); b.textContent = show ? tr('👁 النص ظاهر', '👁 Texte visible') : tr('🙈 النص مخفي', '🙈 Texte masqué'); paint(); break;
+        case 'hint': if (st.pos < E.length) { st.marks[st.pos] = 2; st.errs.push({ i: st.pos, t: 'hint' }); msg(`💡 <b class="ts-w">${esc(E[st.pos].w)}</b>`, 'warn'); st.pos++; st.tries = 0; view = st; paint(); if (st.pos >= E.length) finish(); } break;
+        case 'reset': on = false; try { rec?.abort(); } catch (e) {} st = view = fresh(); interim = ''; draw(); break;
+        case 'again': st = view = fresh(); interim = ''; draw(); break;
+        case 'hear': this.play([[s, +b.dataset.a]], 1); break;
+      }
+    };
+    draw();
   },
   async reader(root, s, a1, a2, kind, id) {
     const P = this.load(), isNew = kind === 'n';
@@ -5024,7 +5274,9 @@ const Q = {
     await this.ensureRefs();
     let tx; try { tx = await this.text(s); } catch (e) { root.querySelector('.en-loading').outerHTML = `<div class="card pad"><p>${tr('تعذّر تحميل نص السورة. تحتاج اتصالاً بالإنترنت أول مرة فقط.', 'Impossible de charger le texte (connexion requise la première fois).')}</p></div>`; return; }
     if (!$('#qRoot')) return;
-    let hide = isNew ? 0 : 2, reps = P.plan?.reps || 3; // 0 ظاهر · 1 أول كلمة · 2 مخفي
+    let hide = isNew ? 0 : 2, reps = P.plan?.reps || 3, mode = P.plan?.repMode || 'ayah', echo = !!P.plan?.echo; // 0 ظاهر · 1 أول كلمة · 2 مخفي
+    const keep = () => { if (P.plan) { P.plan.reps = reps; P.plan.repMode = mode; P.plan.echo = echo; this.save(); } };
+    const opt = () => ({ mode, echo });
     const steps = [[tr('استمع', 'Écouter'), 3], [tr('اقرأ نظراً', 'Lire'), 5], [tr('سمّع غيباً', 'Réciter'), 3], [tr('اربط بما قبلها', 'Relier'), 1]];
     const cnt = [0, 0, 0, 0];
     const ayahs = []; for (let k = a1; k <= a2; k++) ayahs.push(k);
@@ -5035,8 +5287,12 @@ const Q = {
         ${isNew ? `<div class="q-steps rise">${steps.map(([l, n], i) => `<button type="button" class="q-step ${cnt[i] >= n ? 'ok' : ''}" data-st="${i}"><span>${this.ar(i + 1)}</span><b>${l}</b><small class="num">${this.ar(cnt[i])}/${this.ar(n)}</small></button>`).join('')}</div>
           <p class="hint">${tr('اضغط على الخطوة بعد كل مرة تنجزها. في خطوة «سمّع غيباً» استعمل زر الإخفاء.', 'Touchez une étape à chaque répétition. Pour « Réciter », masquez le texte.')}</p>` : `<p class="hint">${tr('النص مخفي: سمّع من حفظك، واضغط على أي آية لتكشفها وتتأكد.', 'Texte masqué : récitez, puis touchez un verset pour vérifier.')}</p>`}
         <div class="q-tools rise"><button type="button" class="btn btn-primary btn-sm" data-q="play">${ic('play', 16)} ${tr('استمع للمقطع', 'Écouter')}</button><button type="button" class="btn btn-ghost btn-sm" data-q="stop">■</button>
-          <button type="button" class="chip sm" data-q="reps">${tr('تكرار', 'Répéter')} ${this.ar(reps)}×</button>
+          <button type="button" class="chip sm" data-q="mode">🔁 ${tr(...this.MODES.find((m) => m[0] === mode).slice(1))}</button>
+          <button type="button" class="chip sm" data-q="reps">${this.ar(reps)}×</button>
+          <button type="button" class="chip sm" data-q="echo" aria-pressed="${echo}">🗣 ${tr('مهلة للترديد', 'Pause pour répéter')}</button>
           <button type="button" class="chip sm" data-q="hide">${[tr('👁 ظاهر', '👁 Visible'), tr('◐ أول كلمة', '◐ 1er mot'), tr('🙈 مخفي', '🙈 Masqué')][hide]}</button></div>
+        <div class="q-now" id="qNow" hidden></div>
+        <a class="q-sheikh rise" href="#/quran/t.${s}.${a1}.${a2}"><span>🎙</span><div><b>${tr('سمّع على الشيخ', 'Réciter au cheikh')}</b><small>${tr('اقرأ بصوتك من حفظك، وينبّهك عند كل خطأ', 'Récitez de mémoire, il vous signale chaque erreur')}</small></div>${ic('chev', 18, 'class="flip"')}</a>
         ${s !== 1 && s !== 9 && a1 === 1 ? `<div class="q-basmala">${this.BASMALA}</div>` : ''}
         <div class="q-text" data-hide="${hide}">
           ${prev ? `<p class="q-ay prev" data-a="${prev}"><span class="q-w">${esc(tx[prev - 1])}</span> <span class="q-n">﴿${this.ar(prev)}﴾</span></p>` : ''}
@@ -5045,13 +5301,15 @@ const Q = {
         <div class="row-btns q-end">${isNew ? `<button type="button" class="btn btn-gold" data-q="done">✓ ${tr('حفظتُها بإذن الله', 'Mémorisé')}</button>` : `<button type="button" class="btn btn-gold" data-q="rev">✓ ${tr('راجعتُها جيداً', 'Bien révisé')}</button><button type="button" class="btn btn-ghost" data-q="again">${tr('أخطأت كثيراً، أعدها للقريب', 'Beaucoup d’erreurs')}</button>`}</div>`;
     };
     root.onclick = (e) => {
-      const st = e.target.closest('[data-st]'); if (st) { const i = +st.dataset.st; cnt[i]++; if (i === 0 && cnt[0] === 1) this.play(ayahs.map((k) => [s, k]), reps); if (i === 2 && hide === 0) hide = 2; draw(); return; }
+      const st = e.target.closest('[data-st]'); if (st) { const i = +st.dataset.st; cnt[i]++; if (i === 0 && cnt[0] === 1) this.play(ayahs.map((k) => [s, k]), reps, null, opt()); if (i === 2 && hide === 0) hide = 2; draw(); return; }
       const ay = e.target.closest('.q-ay'); if (ay && !e.target.closest('[data-q]')) { if (+root.querySelector('.q-text').dataset.hide) ay.classList.toggle('show'); this.play([[s, +ay.dataset.a]], 1); return; }
       const b = e.target.closest('[data-q]'); if (!b) return;
       switch (b.dataset.q) {
-        case 'play': this.play(ayahs.map((k) => [s, k]), reps); break;
+        case 'play': this.play(ayahs.map((k) => [s, k]), reps, null, opt()); break;
         case 'stop': this.stop(); break;
-        case 'reps': reps = [1, 3, 5, 7][([1, 3, 5, 7].indexOf(reps) + 1) % 4]; this.stop(); draw(); break;
+        case 'reps': reps = [1, 3, 5, 7, 10][([1, 3, 5, 7, 10].indexOf(reps) + 1) % 5]; keep(); this.stop(); draw(); break;
+        case 'mode': { const i = this.MODES.findIndex((m) => m[0] === mode); mode = this.MODES[(i + 1) % this.MODES.length][0]; keep(); this.stop(); draw(); UI.toast('🔁 ' + tr(...this.MODES.find((m) => m[0] === mode).slice(1))); break; }
+        case 'echo': echo = !echo; keep(); this.stop(); draw(); break;
         case 'hide': hide = (hide + 1) % 3; draw(); break;
         case 'done': this.memorize(s, a1, a2); this.stop(); UI.confetti(.5); UI.toast(tr('بارك الله في حفظك 🤍 سيظهر في مراجعة القريب غداً', 'Bravo 🤍 À réviser dès demain')); location.hash = '#/quran'; break;
         case 'rev': case 'again': if (id) this.markReviewed(id, b.dataset.q === 'again'); this.stop(); UI.toast(b.dataset.q === 'again' ? tr('ستعود في مراجعة القريب', 'Elle reviendra en révision proche') : tr('أحسنت 🤍', 'Bravo 🤍')); location.hash = '#/quran'; break;
@@ -5245,7 +5503,7 @@ const Remind = {
     if (!('caches' in window)) return;
     try {
       const c = this.load(), m = this.content();
-      const data = { on: c.on, time: c.time, day: dayKey(), last: c.last, title: m.title, body: m.body, pending: m.pending, url: m.url,
+      const data = { on: c.on, push: !!c.push, time: c.time, day: dayKey(), last: c.last, title: m.title, body: m.body, pending: m.pending, url: m.url,
         generic: tr('وِردك ومراجعة كلماتك في انتظارك 🌿', 'Votre programme et vos mots vous attendent 🌿') };
       const cache = await caches.open(this.CACHE);
       await cache.put('./__remind.json', new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } }));
@@ -5264,7 +5522,7 @@ const Remind = {
     return true;
   },
   async tick() {
-    const c = this.load(); if (!c.on || this.perm() !== 'granted') return;
+    const c = this.load(); if (!c.on || c.push || this.perm() !== 'granted') return; // مع خادم الإشعارات هو من يرسل
     const now = new Date(), today = dayKey();
     if (now.getHours() * 60 + now.getMinutes() < this.minutes(c.time)) return;
     if (c.last === today || this._busy) return;
@@ -5286,8 +5544,35 @@ const Remind = {
       return 'ok';
     } catch { return 'none'; }
   },
+  /* ---------- الإشعارات من الخادم (تصل حتى والتطبيق مغلق) ---------- */
+  pushOK() { return !!String(CONFIG.PUSH_URL || '').trim() && this.supported() && 'PushManager' in window; },
+  api(path, body) { return fetch(String(CONFIG.PUSH_URL).replace(/\/+$/, '') + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}).then((r) => { if (!r.ok) throw new Error('push ' + r.status); return r.json(); }); },
+  async pushOn() {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      const { key } = await this.api('/vapid');
+      const raw = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((key.length + 3) % 4)), (ch) => ch.charCodeAt(0));
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: raw });
+    }
+    const c = this.load();
+    await this.api('/sub', { sub: sub.toJSON(), time: c.time, tz: new Date().getTimezoneOffset() });
+    const n = this.load(); n.push = true; n.pushDay = dayKey(); this.save(n);
+    return true;
+  },
+  async pushOff() {
+    try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) { await this.api('/unsub', { endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe(); } } catch (e) {}
+    const n = this.load(); n.push = false; this.save(n);
+  },
+  /* مرة في اليوم (أو عند تغيير الوقت): نؤكد الاشتراك ونحدّث المنطقة الزمنية (التوقيت الصيفي…) */
+  async pushSync(force) {
+    const c = this.load(); if (!c.on || !this.pushOK() || this.perm() !== 'granted') return;
+    if (!force && c.push && c.pushDay === dayKey()) return;
+    try { await this.pushOn(); } catch (e) { if (force) UI.toast(tr('تعذّر الاتصال بخادم الإشعارات — سيعمل التذكير والتطبيق مفتوح', 'Serveur de notifications injoignable'), 'error'); }
+  },
   init() {
     if (this._init) return; this._init = true;
+    setTimeout(() => this.pushSync(false), 5000);
     this.sync();
     setInterval(() => this.tick(), 60 * 1000);
     setTimeout(() => this.tick(), 4000);
@@ -5316,7 +5601,7 @@ const Remind = {
     const status = !this.supported() ? tr('متصفحك لا يدعم الإشعارات — استعمل التقويم بالأسفل', 'Notifications non prises en charge — utilisez le calendrier')
       : ios && !standalone ? tr('على iPhone: ثبّت التطبيق على الشاشة الرئيسية أولاً، أو استعمل التقويم', 'Sur iPhone : installez l’app ou utilisez le calendrier')
       : p === 'denied' ? tr('الإشعارات محظورة — فعّلها من إعدادات المتصفح', 'Notifications bloquées dans le navigateur')
-      : c.on && p === 'granted' ? tr(`مفعّل · كل يوم على ${c.time}`, `Activé · chaque jour à ${c.time}`) : tr('غير مفعّل', 'Désactivé');
+      : c.on && p === 'granted' ? (c.push ? tr(`مفعّل · يصلك كل يوم على ${c.time} حتى والتطبيق مغلق ✓`, `Activé · chaque jour à ${c.time}, même app fermée ✓`) : tr(`مفعّل · كل يوم على ${c.time}`, `Activé · chaque jour à ${c.time}`)) : tr('غير مفعّل', 'Désactivé');
     return `<div class="card list rise rem-card" style="--i:2" id="remCard">
       <div class="row"><span class="ri">🔔</span><div class="rt"><b>${tr('تذكير يومي', 'Rappel quotidien')}</b><span id="remStatus">${status}</span></div>
         <button type="button" class="rem-sw ${c.on ? 'on' : ''}" role="switch" aria-checked="${c.on}" data-rem="toggle" aria-label="${tr('تفعيل التذكير', 'Activer le rappel')}"><i></i></button></div>
@@ -5325,13 +5610,13 @@ const Remind = {
         <div class="chips"><button type="button" class="chip" aria-pressed="${c.quran}" data-rem="quran">📖 ${tr('الورد', 'Coran')}</button><button type="button" class="chip" aria-pressed="${c.words}" data-rem="words">📒 ${tr('الكلمات', 'Mots')}</button></div></div>
       <div class="row rem-acts"><button type="button" class="btn btn-ghost btn-sm" data-rem="test">${tr('جرّب الإشعار', 'Tester')}</button>
         <button type="button" class="btn btn-ghost btn-sm" data-rem="ics">📅 ${tr('أضفه لتقويم الهاتف', 'Ajouter au calendrier')}</button></div>
-      <p class="hint rem-note">${tr('بدون سيرفر، يصل الإشعار في وقته عندما يكون التطبيق مفتوحاً أو في الخلفية. على Android (تطبيق مثبّت) يحاول الهاتف التذكير حتى وهو مغلق. وللتذكير المضمون دائماً، خاصة على iPhone، أضفه لتقويم الهاتف.', 'Sans serveur, la notification arrive quand l’app est ouverte ou en arrière-plan ; sur Android (app installée) le téléphone essaie même app fermée. Pour un rappel garanti (surtout iPhone), ajoutez-le au calendrier.')}</p>
+      <p class="hint rem-note">${this.pushOK() ? tr('يصلك الإشعار في وقته كل يوم حتى والتطبيق مغلق. على iPhone: ثبّت التطبيق على الشاشة الرئيسية أولاً (iOS 16.4 أو أحدث). ويمكنك إضافته للتقويم كاحتياط.', 'La notification arrive chaque jour à l’heure, même app fermée. Sur iPhone : installez l’app sur l’écran d’accueil (iOS 16.4+).') : tr('بدون سيرفر، يصل الإشعار في وقته عندما يكون التطبيق مفتوحاً أو في الخلفية. على Android (تطبيق مثبّت) يحاول الهاتف التذكير حتى وهو مغلق. وللتذكير المضمون دائماً، خاصة على iPhone، أضفه لتقويم الهاتف.', 'Sans serveur, la notification arrive quand l’app est ouverte ou en arrière-plan ; sur Android (app installée) le téléphone essaie même app fermée. Pour un rappel garanti (surtout iPhone), ajoutez-le au calendrier.')}</p>
     </div>`;
   },
   bind() {
     const card = $('#remCard'); if (!card) return;
     const refresh = () => { card.outerHTML = this.block(); this.bind(); };
-    $('#remTime').addEventListener('change', (e) => { const c = this.load(); c.time = e.target.value || '20:00'; if (this.minutes(c.time) > new Date().getHours() * 60 + new Date().getMinutes()) c.last = ''; this.save(c); refresh(); UI.toast(tr(`سنذكّرك يومياً على ${c.time}`, `Rappel à ${c.time}`)); });
+    $('#remTime').addEventListener('change', (e) => { const c = this.load(); c.time = e.target.value || '20:00'; if (this.minutes(c.time) > new Date().getHours() * 60 + new Date().getMinutes()) c.last = ''; this.save(c); refresh(); UI.toast(tr(`سنذكّرك يومياً على ${c.time}`, `Rappel à ${c.time}`)); if (c.on && c.push) this.pushSync(true); });
     card.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-rem]'); if (!b) return;
       const k = b.dataset.rem, c = this.load();
@@ -5343,7 +5628,10 @@ const Remind = {
         if (Notification.permission !== 'granted') { UI.toast(tr('لم يُسمح بالإشعارات', 'Notifications refusées')); if (k === 'toggle') { c.on = false; this.save(c); } refresh(); return; }
         if (k === 'test') { await this.show(true); return; }
         c.on = !c.on; if (c.on && this.minutes(c.time) > new Date().getHours() * 60 + new Date().getMinutes()) c.last = '';
-        this.save(c); await this.registerPeriodic(); refresh();
+        this.save(c);
+        if (c.on && this.pushOK()) { b.disabled = true; try { await this.pushOn(); } catch (e) { UI.toast(tr('تعذّر تفعيل الإشعارات من الخادم — سيعمل التذكير والتطبيق مفتوح', 'Notifications serveur indisponibles'), 'error'); } }
+        if (!c.on && this.load().push) await this.pushOff();
+        await this.registerPeriodic(); refresh();
         UI.toast(c.on ? tr(`تم! سنذكّرك كل يوم على ${c.time} 🔔`, `Activé : chaque jour à ${c.time} 🔔`) : tr('أُوقف التذكير', 'Rappel désactivé'));
       }
     });
@@ -5381,7 +5669,7 @@ const Router = {
     if (typeof Pomo !== 'undefined') Pomo.emit();
     if (name === 'tools') App.bindToolFilter();
     Ads.fill();
-    if (name === 'ai') { AI.bindSettings($('#view'), () => Router.render(true)); $('[data-ai-cta]')?.addEventListener('click', () => AI.showGuide()); }
+    if (name === 'ai') { const sr = $('#sahbiRoot'); if (sr) { const tool = toolById('sahbi'); App.trackUse('sahbi'); tool.render(sr, tool); } else { AI.bindSettings($('#view'), () => Router.render(true)); $('[data-ai-cta]')?.addEventListener('click', () => AI.showGuide()); } }
     if (name === 'settings') App.bindSettings();
     if (name === 'en') { document.title = 'English Academy · Irtaqi'; EN.mount(arg); }
     if (name === 'fr') { document.title = 'Académie de français · Irtaqi'; FR.mount(arg); }
@@ -5457,6 +5745,7 @@ const App = {
     Remind.bind();
     const form = $('#profileForm'); if (!form) return;
     form.addEventListener('click', (e) => {
+      const multi = e.target.closest('[data-multi] .chip'); if (multi) { multi.setAttribute('aria-pressed', multi.getAttribute('aria-pressed') !== 'true'); return; }
       const chip = e.target.closest('[data-group] .chip'); if (!chip) return;
       $$('.chip', chip.parentElement).forEach((c) => c.setAttribute('aria-pressed', c === chip));
     });
@@ -5464,7 +5753,10 @@ const App = {
       e.preventDefault();
       const name = $('#pName').value.trim(); if (!name) { UI.toast(t('name_req'), 'error'); return; }
       const pick = (g) => $(`[data-group="${g}"] [aria-pressed="true"]`, form)?.dataset.val;
-      S.profile = { ...S.profile, name, uni: $('#pUni').value.trim(), major: $('#pMajor').value.trim(), year: pick('year') || S.profile.year, studyLang: pick('studyLang') || S.profile.studyLang };
+      const goals = $$('[data-multi="goals"] [aria-pressed="true"]', form).map((x) => x.dataset.val), daily = +(pick('daily') || 0);
+      const { uni, major, year, studyLang, ...rest } = S.profile;
+      S.profile = { ...rest, name, goals: goals.length ? goals : Hub.goals() };
+      if (daily) { S.profile.daily = daily; for (const A of [EN, FR, DE]) { A.goals().day = daily; A.save(); } }
       Store.save(); UI.toast(t('saved'));
     });
     $('#importFile').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) this.importData(f); e.target.value = ''; });
