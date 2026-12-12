@@ -44,3 +44,13 @@
 - `french-practice.json`: التمارين + بنك اختبارات المستوى (مع تحضير DELF/DALF).
 - الروابط: `#/fr` · `#/fr/A1` · `#/fr/l.A1L01` · `#/fr/place` · `#/fr/test.B2` · `#/fr/admin`.
 - لإضافة لغة ثالثة لاحقاً: نسخة جديدة بـ `Object.create(EN)` + ملفا `xxx.json` و `xxx-practice.json` + سطر في الموجّه.
+
+
+## 🇩🇪 Deutsch-Akademie (v2.9.0)
+- المستويات A0 → B1 (107 درساً، 4 مهارات)، و B2–C2 قريباً.
+- فيديوهات مدمجة من: DW Deutsch lernen (Nicos Weg)، Learn German، Easy German، Learn German with Anja (تم التحقق منها كلها عبر oEmbed).
+- الملفات: `german.json` و `german-practice.json`.
+
+## اختبار تحديد المستوى (كل اللغات)
+- تكيّفي: 8 أسئلة لكل مستوى، و4 أسئلة تأكيد في الحالات الحدّية.
+- النتيجة تعرض المستوى، المستوى القريب، ونسبة القواعد/المفردات والاستماع.

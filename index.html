@@ -65,7 +65,7 @@
 <!-- الخطوط: Cairo للعربية + Inter للفرنسية والأرقام. display=swap حتى لا يتأخر ظهور النص على إنترنت ضعيف -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=Amiri+Quran&display=swap">
 
 <style>
 /* =====================================================================
@@ -366,6 +366,7 @@ kbd{font-family:"Inter",monospace;font-size:11.5px;font-weight:600;padding:2px 7
 .cat-files{--c:var(--c-files);--c2:var(--c-files-2)}
 .cat-research{--c:var(--c-research);--c2:var(--c-research-2)}
 .cat-ai{--c:var(--c-ai);--c2:var(--c-ai-2)}
+.cat-self{--c:#047857;--c2:#D4A017}
 
 /* تمرير أفقي للمفضلة والأخيرة */
 .hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
@@ -1100,6 +1101,7 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 .en-result .en-ring{color:var(--brand)}.en-result .en-ring b{color:var(--text)}
 .en-result.fail .en-ring{color:var(--warn)}
 .en-result h2{font-size:20px}.en-result p{color:var(--text-2);max-width:520px;line-height:1.7}
+.en-plsk{display:grid;gap:10px;margin:14px auto 6px;max-width:420px;text-align:start}.en-plsk>div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}.en-plsk>div>b{font-size:13.5px}.en-plsk .en-bar{grid-column:1/-1}
 .en-pldet{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .en-review{background:var(--surface-2);border-radius:14px;padding:10px 14px}
 .en-review summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
@@ -1154,6 +1156,52 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 .en-promo>div{flex:1;min-width:0}
 .en-promos{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .en-promo.fr{background:linear-gradient(135deg,#1E3A8A,#B91C1C)}
+.q-promo{display:flex;align-items:center;gap:14px;margin:16px 0 10px;padding:16px 18px;border-radius:20px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#064E3B,#0F766E 60%,#B8860B);box-shadow:var(--shadow)}
+.q-promo div{flex:1;min-width:0;display:grid;gap:3px}.q-promo span{font-size:13px;opacity:.92}
+.gift-form{display:grid;gap:8px;margin:14px 0}
+.q-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.q-hero div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;display:grid}.q-hero b{font-size:22px}.q-hero span{font-size:12.5px;color:var(--text-2)}
+.q-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow-sm);display:grid;gap:8px}
+.q-ch{display:flex;justify-content:space-between;align-items:center;gap:8px}.q-tag{font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;color:#fff}.q-tag.new{background:#B8860B}.q-tag.near{background:#0F766E}.q-tag.far{background:#4F46E5}
+.q-big{font-family:'Amiri Quran',Amiri,serif;font-size:28px;margin:4px 0 0}
+.q-list{display:grid;gap:8px}.q-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--surface-2);color:var(--text);text-decoration:none}.q-item div{flex:1;min-width:0;display:grid}.q-item span{font-size:13px;color:var(--text-2)}.q-item.done{opacity:.6}
+.q-sn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);font-weight:800;flex:none}
+.q-method h3{margin:0 0 6px}.q-h3{margin:18px 0 8px;font-size:16px}
+.q-juz{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}.q-j{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;background:linear-gradient(0deg,#0F766E var(--p),var(--surface-2) var(--p));border:1px solid var(--line);font-size:13px}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.q-s{display:grid;gap:2px;padding:10px 8px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(0deg,rgba(15,118,110,.18) var(--p),var(--surface) var(--p));text-align:center;color:var(--text);cursor:pointer;font:inherit}.q-s b{font-size:14px}.q-s small{font-size:11.5px;color:var(--text-2)}.q-s span{font-size:11px;color:var(--text-2)}.q-s.full{border-color:#0F766E;background:rgba(15,118,110,.16)}
+.q-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}.q-step{display:grid;gap:2px;padding:8px 4px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font:inherit;color:var(--text);cursor:pointer;text-align:center}.q-step span{width:24px;height:24px;margin:0 auto;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-weight:800;font-size:12px}.q-step b{font-size:12.5px}.q-step small{font-size:11px;color:var(--text-2)}.q-step.ok{border-color:#0F766E;background:rgba(15,118,110,.12)}.q-step.ok span{background:#0F766E;color:#fff}
+.q-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.q-basmala{text-align:center;font-family:'Amiri Quran',Amiri,serif;font-size:24px;margin:10px 0}
+.q-text{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 16px;font-family:'Amiri Quran',Amiri,'Traditional Arabic',serif;font-size:clamp(22px,6vw,28px);line-height:2.3;direction:rtl;text-align:justify}
+.q-ay{margin:0 0 6px;padding:2px 6px;border-radius:10px;cursor:pointer;transition:background .2s}.q-ay.playing{background:rgba(212,160,23,.18)}.q-ay.prev{opacity:.55;font-size:.85em}
+.q-n{color:#B8860B;font-size:.8em;white-space:nowrap}
+.q-text[data-hide="1"] .q-ay:not(.show):not(.prev) .q-w{filter:blur(7px);user-select:none}
+.q-text[data-hide="2"] .q-ay:not(.show):not(.prev) .q-w,.q-text[data-hide="2"] .q-ay:not(.show):not(.prev) .q-first{filter:blur(7px);user-select:none}
+.q-end{margin-top:14px}
+.snap-promo{display:flex;align-items:center;gap:14px;margin:16px 0 10px;padding:16px 18px;border-radius:20px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#0F766E,#14B8A6 55%,#D4A017);box-shadow:var(--shadow)}
+.snap-promo div{flex:1;min-width:0;display:grid;gap:3px}.snap-promo span:not(.badge){font-size:13px;opacity:.92}.snap-pico{font-size:34px;line-height:1;flex:none}
+.snap-lang{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.snap-drop{text-align:center;padding:28px 18px;border:2px dashed var(--line-2);border-radius:24px;background:var(--surface)}
+.snap-drop h2{font-size:19px;margin:8px 0 4px}.snap-ico{font-size:54px}.snap-btn{font-size:16px;padding:14px 22px}
+.snap-res{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm)}
+@media(min-width:760px){.snap-res{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.snap-img{width:100%;max-height:340px;object-fit:cover;display:block;background:#000}
+.snap-body{padding:6px 18px 18px;display:grid;gap:10px;align-content:start}
+.snap-w{font:800 clamp(30px,8vw,40px)/1.15 Inter,sans-serif;color:var(--text)}.snap-ar{font-size:22px;font-weight:800;color:var(--primary,#0F766E)}
+.snap-sent{border-inline-start:4px solid #D4A017;padding:8px 12px;border-radius:10px;background:var(--surface-2)}.snap-sent p{margin:0 0 4px;line-height:1.7}.snap-sent p[lang]{font-size:17px;font-weight:700}
+.snap-tip{margin:0;font-size:14px;color:var(--text-2);line-height:1.7}.snap-others{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.snap-others b{width:100%;font-size:13.5px}
+.snap-load{display:flex;align-items:center;gap:10px;padding:18px 0;font-weight:700}.snap-load .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line-2);border-top-color:#0F766E;animation:enspin .8s linear infinite}
+.wd-art{font-weight:800}.wd-art.m{color:#2563EB}.wd-art.f{color:#DC2626}.wd-art.n{color:#16A34A}.wd-art.x{color:var(--text-2)}
+.wd-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.wd-hero div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;display:grid}.wd-hero b{font-size:24px}.wd-hero span{font-size:12.5px;color:var(--text-2)}
+.wd-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.wd-form{margin-top:12px;display:grid;gap:4px}
+.wd-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.wd-card{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.wd-th{width:62px;height:62px;border-radius:14px;object-fit:cover;flex:none;background:var(--surface-2)}.wd-th.ph{display:grid;place-items:center;font:800 26px Inter,sans-serif;color:#0F766E}
+.wd-main{flex:1;min-width:0;display:grid;gap:3px}.wd-w{font:800 18px Inter,sans-serif;overflow-wrap:anywhere}.wd-ar{font-weight:700;color:var(--text-2)}.wd-s{font-size:13.5px;color:var(--text-2);line-height:1.6}
+.wd-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}.wd-box{font-size:11px;letter-spacing:1px;color:#D4A017}.wd-acts{display:grid;gap:4px}
+.wd-rev{text-align:center;display:grid;gap:10px;justify-items:center;margin:12px 0}.wd-rev img{width:120px;height:120px;border-radius:20px;object-fit:cover}.wd-ar.big{font-size:26px;color:var(--text)}.wd-w.big{font-size:30px}
+.pomo-pill{display:none!important}
+.en-promo.de{background:linear-gradient(135deg,#1F2937,#B91C1C 70%,#CA8A04)}
 
 /* =====================================================================
    📱 طبقة توافق الهاتف: لا شيء يخرج من حدود الشاشة (320px فما فوق)
@@ -1846,7 +1894,7 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 
 /* ===== 1. الإعدادات العامة ===== */
 const CONFIG = {
-  VERSION: '2.8.0',
+  VERSION: '3.2.0',
   // رقم RIP (بريد الجزائر / بريدي موب) لصفحة «ادعم المشروع»: 20 رقماً بالضبط، وإلا لن يظهر قسم التحويل
   SUPPORT_RIP: '00799999004265664640',
   SITE_URL: 'https://mohamed3345540.github.io/polycop-dz/',
@@ -1947,7 +1995,7 @@ const I18N = {
     favs_empty: 'اضغط ☆ على أي أداة لتجدها هنا بسرعة', recent_empty: 'الأدوات التي تستعملها ستظهر هنا',
     tip_title: 'نصيحة اليوم من صاحبي 🤖',
     free: 'مجاني', cost_export: '{n} للتصدير', cost_req: '{n} للطلب', soon: 'قريباً', all: 'الكل', tools_n: '{n} أدوات',
-    cat_study: 'الدراسة والنقاط', cat_templates: 'القوالب', cat_files: 'الملفات و PDF', cat_research: 'البحث العلمي', cat_ai: 'الذكاء الاصطناعي',
+    cat_langs: 'اللغات', cat_self: 'القرآن وتطوير الذات', cat_study: 'الدراسة والنقاط', cat_templates: 'القوالب', cat_files: 'الملفات و PDF', cat_research: 'البحث العلمي', cat_ai: 'الذكاء الاصطناعي',
     tools_title: 'كل الأدوات', tools_sub: '{n} أداة مجانية تعمل في متصفحك', filter_ph: 'فلترة الأدوات…', no_results: 'لا توجد نتائج لـ "{q}"',
     favs_title: 'المفضلة', favs_sub: 'أدواتك في متناول يدك', favs_big_empty: 'لا توجد أدوات مفضلة بعد', favs_big_desc: 'اضغط على النجمة ☆ في أي بطاقة أداة لتضيفها هنا.', browse: 'تصفح الأدوات',
     fav_added: 'أضيفت إلى المفضلة ⭐', fav_removed: 'أزيلت من المفضلة',
@@ -1959,7 +2007,7 @@ const I18N = {
     prices: 'ماذا يمكنك أن تفعل بالدورو؟', price_free: 'الأدوات البسيطة', price_pdf: 'تصدير قالب PDF', price_ai: 'طلب للمساعد الذكي',
     earn_title: 'كيف تربح الدورو؟', earn_daily: 'مكافأة يومية +{n}', earn_streak: 'كل 7 أيام متتالية +{n}', earn_ad: 'إعلان اختياري +{n} (حتى {c} يومياً)',
     history: 'سجل الحركات', history_empty: 'لا توجد حركات بعد',
-    tx_welcome: 'هدية الترحيب 🎁', tx_daily: 'مكافأة يومية', tx_engoal: 'هدف الإنجليزية اليومي 🎯', tx_frgoal: 'هدف الفرنسية اليومي 🎯', tx_streak: 'مكافأة السلسلة 🔥', tx_ad: 'مشاهدة إعلان', tx_spend: 'استعمال: {tool}', tx_import: 'استيراد نسخة',
+    tx_welcome: 'هدية الترحيب 🎁', tx_daily: 'مكافأة يومية', tx_engoal: 'هدف الإنجليزية اليومي 🎯', tx_frgoal: 'هدف الفرنسية اليومي 🎯', tx_degoal: 'هدف الألمانية اليومي 🎯', tx_gift: 'كود هدية 🎁', tx_streak: 'مكافأة السلسلة 🔥', tx_ad: 'مشاهدة إعلان', tx_spend: 'استعمال: {tool}', tx_import: 'استيراد نسخة',
     earned: '+{n} دورو 🪙', streak_bonus_toast: 'سلسلة {n} أيام! +{b} دورو إضافية 🔥',
     low_title: 'رصيدك غير كافٍ', low_desc: 'تحتاج {need} دورو، ورصيدك {have}. يمكنك مشاهدة إعلان قصير اختياري لتحصل على +{n} دورو، أو العودة غداً لاستلام المكافأة اليومية.',
     low_watch: 'شاهد إعلاناً (+{n})', later: 'لاحقاً', ok: 'حسناً', cancel: 'إلغاء', close: 'إغلاق', confirm: 'تأكيد',
@@ -1995,7 +2043,7 @@ const I18N = {
     favs_empty: 'Touchez ☆ sur un outil pour le retrouver ici', recent_empty: 'Les outils que vous utilisez apparaîtront ici',
     tip_title: 'Le conseil du jour de Sahbi 🤖',
     free: 'Gratuit', cost_export: '{n} / export', cost_req: '{n} / requête', soon: 'Bientôt', all: 'Tous', tools_n: '{n} outils',
-    cat_study: 'Études & notes', cat_templates: 'Modèles', cat_files: 'Fichiers & PDF', cat_research: 'Recherche & sciences', cat_ai: 'Intelligence artificielle',
+    cat_langs: 'Langues', cat_self: 'Coran & développement personnel', cat_study: 'Études & notes', cat_templates: 'Modèles', cat_files: 'Fichiers & PDF', cat_research: 'Recherche & sciences', cat_ai: 'Intelligence artificielle',
     tools_title: 'Tous les outils', tools_sub: '{n} outils gratuits dans votre navigateur', filter_ph: 'Filtrer les outils…', no_results: 'Aucun résultat pour « {q} »',
     favs_title: 'Favoris', favs_sub: 'Vos outils à portée de main', favs_big_empty: 'Aucun favori pour le moment', favs_big_desc: "Touchez l'étoile ☆ sur un outil pour l'ajouter ici.", browse: 'Parcourir les outils',
     fav_added: 'Ajouté aux favoris ⭐', fav_removed: 'Retiré des favoris',
@@ -2007,7 +2055,7 @@ const I18N = {
     prices: 'À quoi servent les Douros ?', price_free: 'Outils simples', price_pdf: 'Export PDF d\'un modèle', price_ai: 'Requête à l\'assistant IA',
     earn_title: 'Comment gagner des Douros ?', earn_daily: 'Bonus quotidien +{n}', earn_streak: 'Tous les 7 jours d\'affilée +{n}', earn_ad: 'Pub optionnelle +{n} (max {c}/jour)',
     history: 'Historique', history_empty: 'Aucune opération pour le moment',
-    tx_welcome: 'Cadeau de bienvenue 🎁', tx_daily: 'Bonus quotidien', tx_engoal: 'Objectif anglais du jour 🎯', tx_frgoal: 'Objectif français du jour 🎯', tx_streak: 'Bonus de série 🔥', tx_ad: 'Publicité regardée', tx_spend: 'Utilisation : {tool}', tx_import: 'Import de sauvegarde',
+    tx_welcome: 'Cadeau de bienvenue 🎁', tx_daily: 'Bonus quotidien', tx_engoal: 'Objectif anglais du jour 🎯', tx_frgoal: 'Objectif français du jour 🎯', tx_degoal: 'Objectif allemand du jour 🎯', tx_gift: 'Code cadeau 🎁', tx_streak: 'Bonus de série 🔥', tx_ad: 'Publicité regardée', tx_spend: 'Utilisation : {tool}', tx_import: 'Import de sauvegarde',
     earned: '+{n} Douros 🪙', streak_bonus_toast: 'Série de {n} jours ! +{b} Douros bonus 🔥',
     low_title: 'Solde insuffisant', low_desc: "Il faut {need} Douros, vous en avez {have}. Vous pouvez regarder une courte pub (optionnelle) pour +{n} Douros, ou revenir demain pour le bonus quotidien.",
     low_watch: 'Voir une pub (+{n})', later: 'Plus tard', ok: 'OK', cancel: 'Annuler', close: 'Fermer', confirm: 'Confirmer',
@@ -2149,10 +2197,8 @@ function mascot(size = 64) {
    - cost = 0 → مجانية. لخصم الدورو داخل الأداة استعمل: await Douro.spend(cost, tool.id)
 */
 const CATS = [
-  { id: 'study', key: 'cat_study' },
-  { id: 'templates', key: 'cat_templates' },
-  { id: 'files', key: 'cat_files' },
-  { id: 'research', key: 'cat_research' },
+  { id: 'study', key: 'cat_langs' },
+  { id: 'self', key: 'cat_self' },
   { id: 'ai', key: 'cat_ai' }
 ];
 const P = CONFIG.COST_PDF, A = CONFIG.COST_AI;
@@ -2161,6 +2207,10 @@ const T = (id, ar, fr, dar, dfr, icon, cat, phase, extra = {}) =>
 
 const TOOLS = [
   // ——— أكاديمية الإنجليزية (صفحة مستقلة #/en)
+  T('quran-hifz', 'حفظ القرآن الكريم', 'Mémoriser le Coran', 'خطة منظمة: ورد يومي بخطوات واضحة، مراجعة القريب والبعيد، تلاوة الحصري والعفاسي والمنشاوي، وتتبّع حسب السورة والجزء.', 'Plan structuré : portion quotidienne, révision proche et lointaine, récitateurs, suivi par sourate et juz.', 'book', 'self', 8, { href: '#/quran', kw: 'قرآن قران حفظ مراجعة سورة جزء quran coran hifz', render: () => location.replace('#/quran') }),
+  T('snap-learn', 'صوّر وتعلّم', 'Photo & mot', 'صوّر أي شيء: الذكاء الاصطناعي يعطيك اسمه بالإنجليزية أو الفرنسية أو الألمانية، كتابةً وصوتاً وفي جملة.', 'Photographiez un objet : l’IA vous donne son nom en anglais, français ou allemand, à l’écrit, à l’oral et en contexte.', 'image', 'ai', 8, { href: '#/snap', kw: 'photo camera كاميرا صورة vocabulaire مفردات image', render: () => location.replace('#/snap') }),
+  T('my-words', 'قاموسي', 'Mon dictionnaire', 'كل كلماتك الجديدة مع النطق وجملة، ومراجعة ذكية حتى لا تنساها.', 'Vos nouveaux mots avec prononciation, phrase et révision espacée.', 'book', 'study', 8, { href: '#/words', kw: 'mots vocabulaire كلمات مفردات قاموس dictionnaire', render: () => location.replace('#/words') }),
+  T('german-academy', 'أكاديمية الألمانية', 'Académie d’allemand', 'من A0 حتى B1 (و B2–C2 قريباً): استماع، تحدث، قراءة وكتابة مع Nicos Weg ودروس فيديو واختبارات Goethe.', 'De A0 à B1 (B2–C2 bientôt) : écoute, oral, lecture, écriture avec Nicos Weg, vidéos et préparation Goethe.', 'translate', 'study', 8, { href: '#/de', kw: 'deutsch allemand german ألمانية الألمانية goethe langue لغة', render: () => location.replace('#/de') }),
   T('french-academy', 'أكاديمية الفرنسية', 'Académie de français', 'من A0 حتى C2: استماع، تحدث، قراءة وكتابة مع دروس فيديو، تمارين واختبارات DELF/DALF.', 'De A0 à C2 : écoute, oral, lecture, écriture, vidéos, exercices et préparation DELF/DALF.', 'translate', 'study', 8, { href: '#/fr', kw: 'français francais فرنسية الفرنسية delf dalf tcf langue لغة', render: () => location.replace('#/fr') }),
   T('english-academy', 'أكاديمية الإنجليزية', 'English Academy', 'من الصفر A0 حتى الإتقان C2: استماع، تحدث، قراءة وكتابة مع دروس فيديو وتتبع للتقدم.', 'De A0 à C2 : écoute, oral, lecture, écriture, vidéos et suivi de progression.', 'translate', 'study', 8, { href: '#/en', kw: 'english anglais انجليزية إنجليزية langue لغة a1 b2 c1 ielts', render: () => location.replace('#/en') }),
   // ——— الدراسة والنقاط (المرحلة 2)
@@ -2202,6 +2252,9 @@ const TOOLS = [
   T('glossary', 'قاموس المصطلحات', 'Glossaire trilingue', 'عربي ↔ فرنسي ↔ إنجليزي حسب تخصصك.', 'Arabe ↔ français ↔ anglais selon votre filière.', 'translate', 'ai', 6, { cost: A, costType: 'request', kw: 'dictionnaire قاموس traduction' }),
   T('slides-outline', 'مخطط عرض المناقشة', 'Plan de présentation', 'عناوين الشرائح ومحتواها المقترح.', 'Titres et contenu des diapositives.', 'slides', 'ai', 6, { cost: A, costType: 'request', kw: 'powerpoint شرائح présentation' })
 ];
+/* التطبيق صار مخصصاً للغات: نُبقي الأكاديميات والمساعد الذكي فقط */
+const KEEP_TOOLS = new Set(['english-academy', 'french-academy', 'german-academy', 'snap-learn', 'my-words', 'quran-hifz', 'sahbi']);
+for (let i = TOOLS.length - 1; i >= 0; i--) if (!KEEP_TOOLS.has(TOOLS[i].id)) TOOLS.splice(i, 1);
 const toolById = (id) => TOOLS.find((x) => x.id === id);
 const isReady = (tool) => typeof tool.render === 'function';
 
@@ -2367,6 +2420,17 @@ const Douro = {
     S.douro.tx = S.douro.tx.slice(0, 200);
   },
 
+  /* أكواد هدية (محفوظة كبصمة SHA-256، لا تظهر في الكود) — كل كود مرة واحدة لكل جهاز */
+  GIFTS: { '959f476e498a2d8af46dd7ef9a86467ddc51d64bc22010cac4e1a963b06f4301': 100000, '2146bae32201e02bc6eb668e69f41a64f83a89b8a777ab48d4401d29ae52f853': 100000 },
+  async redeem(raw) {
+    const n = String(raw || '').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/\s+/g, '').toLowerCase();
+    if (!n) return { ok: false, msg: tr('اكتب الكود أولاً', 'Saisissez un code') };
+    let h; try { const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('pdz:' + n)); h = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
+    catch (e) { return { ok: false, msg: tr('المتصفح لا يدعم التحقق من الكود هنا', 'Vérification impossible ici') }; }
+    const amt = this.GIFTS[h]; if (!amt) return { ok: false, msg: tr('الكود غير صحيح', 'Code invalide') };
+    S.redeemed = S.redeemed || []; if (S.redeemed.includes(h)) return { ok: false, msg: tr('استعملت هذا الكود من قبل على هذا الجهاز', 'Code déjà utilisé sur cet appareil') };
+    S.redeemed.push(h); this.earn(amt, 'gift'); return { ok: true, amt };
+  },
   txLabel(tx) {
     if (tx.key === 'spend') { const tool = toolById(tx.ref); return t('tx_spend', { tool: tool ? L(tool.name) : tx.ref }); }
     return t('tx_' + tx.key);
@@ -2598,10 +2662,7 @@ const Views = {
       <div class="stats">
         <a class="stat gold" href="#/wallet"><div class="lbl">${t('stat_douro')}</div><div class="val">${coin(24)}<span class="num" data-douro>${fmt(S.douro.balance)}</span></div></a>
         <div class="stat"><div class="lbl">${t('stat_streak')}</div><div class="val">🔥<span class="num">${streak}</span><small>${streak === 1 ? t('day_s') : t('days')}</small></div><div class="extra">${t('best', { n: S.streak.best })}</div></div>
-        <a class="stat" href="#/tool/exam-countdown"><div class="lbl">${t('stat_exam')}</div>
-          ${ex ? `<div class="val">${exDays === 0 ? t('exam_today') : `<span class="num">${exDays}</span><small>${exDays === 1 ? t('day_s') : t('days')}</small>`}</div><div class="extra">${esc(ex.name)}</div>`
-               : `<div class="val" style="font-size:16px">${t('no_exam')}</div><div class="extra">${t('add_exam')}</div>`}
-        </a>
+        <a class="stat" href="#/tools"><div class="lbl">${tr('اللغات', 'Langues')}</div><div class="val">🌍<span class="num">3</span></div><div class="extra">EN · FR · DE</div></a>
       </div>
       <div class="daily">
         <div class="txt"><b>${claimed ? t('daily_done') : t('daily_title') + ' 🎁'}</b>${claimed ? t('daily_done_desc') : t('bonus7', { n: CONFIG.STREAK_EVERY, b: CONFIG.STREAK_BONUS })}
@@ -2611,7 +2672,6 @@ const Views = {
     </section>
 
     <button class="spot-trigger rise" style="--i:1" type="button" data-act="spot">${ic('search', 22)}<span>${t('search_ph')}</span><kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd></button>
-    ${todayStrip()}
 
     <section class="section">
       <div class="sec-head"><h2><span class="bar"></span>${t('sec_favs')}</h2>${favs.length ? `<a class="link-more" href="#/favs">${t('see_all')} ${ic('chev', 16, 'class="flip"')}</a>` : ''}</div>
@@ -2624,7 +2684,10 @@ const Views = {
       <div class="tip rise" style="--i:2">${mascot(60)}<div><h3>${t('tip_title')}</h3><p>${esc(L(tip))}</p><a class="link-more" href="#/tool/sahbi">${lang() === 'ar' ? 'اسأل صاحبي' : 'Demander à Sahbi'} ${ic('chev', 15, 'class="flip"')}</a></div></div>
     </section>
 
-    <div class="en-promos"><a class="en-promo rise" href="#/en"><span class="en-badge">EN</span><div><b>${lang() === 'ar' ? 'أكاديمية الإنجليزية' : 'English Academy'}</b><span>${(() => { const d = EN.idleDays(); return d !== null && d >= 3 ? (lang() === 'ar' ? `اشتقنا لك! آخر درس قبل ${d} أيام` : `Votre dernière leçon date de ${d} jours`) : (lang() === 'ar' ? 'من A0 إلى C2 · استماع، تحدث، قراءة، كتابة' : 'De A0 à C2 · écoute, oral, lecture, écriture'); })()}</span></div>${ic('chev', 20, 'class="flip"')}</a><a class="en-promo fr rise" href="#/fr"><span class="en-badge">FR</span><div><b>${lang() === 'ar' ? 'أكاديمية الفرنسية' : 'Académie de français'}</b><span>${(() => { const d = FR.idleDays(); return d !== null && d >= 3 ? (lang() === 'ar' ? `اشتقنا لك! آخر درس قبل ${d} أيام` : `Votre dernière leçon date de ${d} jours`) : (lang() === 'ar' ? 'من A0 إلى C2 · مع تحضير DELF و DALF' : 'De A0 à C2 · avec préparation DELF/DALF'); })()}</span></div>${ic('chev', 20, 'class="flip"')}</a></div>
+    <a class="q-promo rise" href="#/quran"><span class="snap-pico">📖</span><div><b>${tr('حفظ القرآن الكريم', 'Mémoriser le Coran')}</b><span>${(() => { const P = Q.load(); if (!P.plan) return tr('ابدأ خطة حفظ منظمة بخطوات ومراجعة', 'Commencez un plan de mémorisation'); const c = Q.chunk(); return P.days[dayKey()] ? tr('✓ أتممت حفظ اليوم، بارك الله فيك', '✓ Fait aujourd’hui') : c ? tr(`وِرد اليوم: ${Q.name(c.s)} ${Q.ar(c.a1)}${c.a2 > c.a1 ? '–' + Q.ar(c.a2) : ''}`, `Aujourd’hui : ${Q.name(c.s)} ${c.a1}–${c.a2}`) : tr('واصل المراجعة', 'Continuez la révision'); })()}</span></div>${ic('chev', 20, 'class="flip"')}</a>
+    <a class="snap-promo rise" href="#/snap"><span class="snap-pico">📸</span><div><b>${tr('صوّر وتعلّم', 'Photo & mot')} <span class="badge badge-soon">${tr('جديد', 'Nouveau')}</span></b><span>${tr('صوّر أي شيء واعرف اسمه بالإنجليزية والفرنسية والألمانية', 'Photographiez un objet et apprenez son nom en EN · FR · DE')}</span></div>${ic('chev', 20, 'class="flip"')}</a>
+    ${Words.all().length ? `<a class="support-cta rise" href="#/words">📒<div><b>${tr(`قاموسي: ${Words.all().length} كلمة`, `Mon dictionnaire : ${Words.all().length} mots`)}</b><span>${Words.due().length ? tr(`${Words.due().length} كلمة تنتظر المراجعة اليوم`, `${Words.due().length} mots à réviser aujourd’hui`) : tr('لا توجد مراجعة اليوم ✓', 'Rien à réviser aujourd’hui ✓')}</span></div>${ic('chev', 18, 'class="flip"')}</a>` : ''}
+    <div class="en-promos"><a class="en-promo rise" href="#/en"><span class="en-badge">EN</span><div><b>${lang() === 'ar' ? 'أكاديمية الإنجليزية' : 'English Academy'}</b><span>${(() => { const d = EN.idleDays(); return d !== null && d >= 3 ? (lang() === 'ar' ? `اشتقنا لك! آخر درس قبل ${d} أيام` : `Votre dernière leçon date de ${d} jours`) : (lang() === 'ar' ? 'من A0 إلى C2 · استماع، تحدث، قراءة، كتابة' : 'De A0 à C2 · écoute, oral, lecture, écriture'); })()}</span></div>${ic('chev', 20, 'class="flip"')}</a><a class="en-promo fr rise" href="#/fr"><span class="en-badge">FR</span><div><b>${lang() === 'ar' ? 'أكاديمية الفرنسية' : 'Académie de français'}</b><span>${(() => { const d = FR.idleDays(); return d !== null && d >= 3 ? (lang() === 'ar' ? `اشتقنا لك! آخر درس قبل ${d} أيام` : `Votre dernière leçon date de ${d} jours`) : (lang() === 'ar' ? 'من A0 إلى C2 · مع تحضير DELF و DALF' : 'De A0 à C2 · avec préparation DELF/DALF'); })()}</span></div>${ic('chev', 20, 'class="flip"')}</a><a class="en-promo de rise" href="#/de"><span class="en-badge">DE</span><div><b>${lang() === 'ar' ? 'أكاديمية الألمانية' : 'Académie d’allemand'}</b><span>${(() => { const d = DE.idleDays(); return d !== null && d >= 3 ? (lang() === 'ar' ? `اشتقنا لك! آخر درس قبل ${d} أيام` : `Votre dernière leçon date de ${d} jours`) : (lang() === 'ar' ? 'جديد 🆕 من A0 إلى B1 · مع Nicos Weg' : 'Nouveau 🆕 de A0 à B1 · avec Nicos Weg'); })()}</span></div>${ic('chev', 20, 'class="flip"')}</a></div>
 
     ${Ads.banner('home-top')}
 
@@ -2683,6 +2746,7 @@ const Views = {
           <button class="btn btn-outline" type="button" data-act="ad" ${left <= 0 ? 'disabled' : ''}>${ic('play', 16)} ${t('watch_ad', { n: CONFIG.AD_REWARD })}</button>
         </div>
       </section>
+      <form class="card pad rise gift-form" id="giftForm" autocomplete="off"><b>🎁 ${tr('عندك كود هدية؟', 'Un code cadeau ?')}</b><div class="key-row"><input class="input" name="code" placeholder="${tr('اكتب الكود', 'Saisissez le code')}" autocapitalize="off" spellcheck="false"><button class="btn btn-primary" type="submit">${tr('استعمل', 'Valider')}</button></div></form>
       <section class="section rise" style="--i:1"><div class="sec-head"><h2><span class="bar"></span>${t('prices')}</h2></div>
         <div class="prices">
           <div class="price">${t('price_free')}<b>${t('free')} ✨</b></div>
@@ -6287,13 +6351,22 @@ Object.assign(I18N.fr, { tx_refund: 'Remboursement : requête IA échouée' });
 const AI = {
   LS: 'polycopdz:ai',
   BASE: 'https://generativelanguage.googleapis.com/v1beta',
-  DEFAULT_MODEL: 'gemini-flash-latest',
+  DEFAULT_MODEL: 'gemini-flash-lite-latest', // أسرع: بلا تفكير مطوّل
+  FALLBACK_MODEL: 'gemini-flash-latest',
   KEY_URL: 'https://aistudio.google.com/app/apikey',
   get() { try { return JSON.parse(localStorage.getItem(this.LS) || '{}'); } catch (e) { return {}; } },
   set(o) { try { localStorage.setItem(this.LS, JSON.stringify({ ...this.get(), ...o })); } catch (e) { UI.toast(t('storage_err'), 'error'); } },
   clear() { try { localStorage.removeItem(this.LS); } catch (e) {} },
   hasKey() { return !!this.get().key; },
   model() { return String(this.get().model || '').trim().replace(/^models\//, '') || this.DEFAULT_MODEL; },
+  /* أقل تفكير ممكن = رد أسرع. Lite: الافتراضي أصلاً minimal. Flash 3.x: low. 2.5: ميزانية 0 */
+  thinkCfg(m) {
+    m = String(m || '');
+    if (/2\.5-flash/.test(m)) return { thinkingConfig: { thinkingBudget: 0 } };
+    if (/lite/.test(m)) return {};
+    if (/flash/.test(m)) return { thinkingConfig: { thinkingLevel: 'low' } };
+    return {};
+  },
   masked() { const k = this.get().key || ''; return k ? `${k.slice(0, 4)}…${k.slice(-4)}` : ''; },
   /* تنظيف ما يلصقه الهاتف: أحرف خفية (اتجاه النص، مسافة بعرض صفر)، مسافات، أسطر، علامات تنصيص، أو "GEMINI_API_KEY=" قبل المفتاح.
      Google تُصدر منذ 2026 مفاتيح جديدة تبدأ بـ "AQ." (فيها نقطة) إضافة إلى المفاتيح القديمة "AIza…". */
@@ -6311,7 +6384,7 @@ const AI = {
       key: tr('🔑 المفتاح غير صحيح. تأكد أنك نسخته كاملاً من Google AI Studio.', '🔑 Clé invalide. Vérifiez que vous l’avez copiée en entier depuis Google AI Studio.'),
       denied: tr('⛔ المفتاح مرفوض أو غير مفعّل لهذا الاستعمال. أنشئ مفتاحاً جديداً من Google AI Studio.', '⛔ Clé refusée ou non activée. Créez une nouvelle clé dans Google AI Studio.'),
       model: tr(`🤖 الموديل "${extra}" غير متوفر. جرّب ${AI.DEFAULT_MODEL} في الإعدادات.`, `🤖 Modèle « ${extra} » indisponible. Essayez ${AI.DEFAULT_MODEL} dans les réglages.`),
-      quota: tr('⏳ وصلت إلى حد الخطة المجانية مؤقتاً. انتظر دقيقة ثم أعد المحاولة (أو غداً إذا انتهى الحد اليومي).', '⏳ Limite du plan gratuit atteinte. Réessayez dans une minute (ou demain si la limite quotidienne est atteinte).'),
+      quota: tr('⏳ وصلت إلى حد الخطة المجانية مؤقتاً. انتظر دقيقة ثم أعد المحاولة (أو غداً إذا انتهى الحد اليومي). لرفع الحد: الإعدادات ← «كيف أرفع حد الذكاء الاصطناعي؟».', '⏳ Limite du plan gratuit atteinte. Réessayez dans une minute (ou demain si la limite quotidienne est atteinte).'),
       busy: tr('🌐 خدمة Gemini مشغولة حالياً. أعد المحاولة بعد قليل.', '🌐 Gemini est surchargé. Réessayez dans un instant.'),
       offline: tr('📴 لا يوجد اتصال بالإنترنت. أدوات الذكاء الاصطناعي تحتاج اتصالاً.', '📴 Pas de connexion internet. Les outils IA en ont besoin.'),
       safety: tr('🛡️ رفض الموديل الإجابة على هذا الطلب (فلتر الأمان). أعد صياغته.', '🛡️ Le modèle a refusé de répondre (filtre de sécurité). Reformulez.'),
@@ -6359,17 +6432,21 @@ const AI = {
     const cost = CONFIG.COST_AI;
     if (!(await Douro.spend(cost, tool))) { const e = new Error('douro'); e.kind = 'douro'; throw e; }
     const body = {
-      contents: messages.map((m) => ({ role: m.role === 'model' ? 'model' : 'user', parts: [{ text: m.text }] })),
+      contents: messages.map((m) => ({ role: m.role === 'model' ? 'model' : 'user', parts: [...(m.image ? [{ inline_data: { mime_type: m.image.mime, data: m.image.data } }] : []), { text: m.text }] })),
       ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
-      ...(json ? { generationConfig: { responseMimeType: 'application/json' } } : {})
+      generationConfig: { ...(json ? { responseMimeType: 'application/json' } : {}), ...this.thinkCfg(this.model()) }
     };
-    const model = encodeURIComponent(this.model());
+    let model = encodeURIComponent(this.model());
     let full = '', finish = '', blocked = '';
     try {
       const stream = !json && !!onDelta;
       let res;
-      try { res = await fetch(`${this.BASE}/models/${model}:${stream ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, { method: 'POST', headers: this.headers(), body: JSON.stringify(body), signal }); }
+      const call = () => fetch(`${this.BASE}/models/${model}:${stream ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, { method: 'POST', headers: this.headers(), body: JSON.stringify(body), signal });
+      try { res = await call(); }
       catch (e) { if (e.name === 'AbortError') throw e; throw this.error('offline'); }
+      // إعداد التفكير غير مدعوم في هذا الموديل → نعيد بدونه. موديل Lite غير متاح → نرجع للـ Flash.
+      if (res.status === 400 && body.generationConfig.thinkingConfig) { delete body.generationConfig.thinkingConfig; try { res = await call(); } catch (e) { if (e.name === 'AbortError') throw e; throw this.error('offline'); } }
+      if (res.status === 404 && !String(this.get().model || '').trim() && decodeURIComponent(model) === this.DEFAULT_MODEL) { model = encodeURIComponent(this.FALLBACK_MODEL); delete body.generationConfig.thinkingConfig; Object.assign(body.generationConfig, this.thinkCfg(this.FALLBACK_MODEL)); try { res = await call(); } catch (e) { if (e.name === 'AbortError') throw e; throw this.error('offline'); } if (res.status === 400 && body.generationConfig.thinkingConfig) { delete body.generationConfig.thinkingConfig; res = await call(); } }
       if (!res.ok) throw await this.httpError(res);
       const take = (j) => {
         if (j.error) throw this.error('other', j.error.message);
@@ -6428,10 +6505,11 @@ Today: ${today}.`;
       <div class="field"><div class="key-row"><input class="input" type="password" id="aiKeyIn" placeholder="${d.key ? tr('مفتاح محفوظ — الصق مفتاحاً جديداً لتغييره', 'Clé enregistrée — collez-en une nouvelle pour la changer') : 'AIza… / AQ.…'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" inputmode="text" enterkeyhint="done">
         <button type="button" class="icon-btn" data-ai="eye" aria-label="${tr('إظهار', 'Afficher')}">${ic('eye', 18)}</button></div></div>
       <div class="field"><label>${tr('الموديل', 'Modèle')}</label><input class="input" id="aiModelIn" list="aiModels" value="${esc(d.model || '')}" placeholder="${this.DEFAULT_MODEL}" dir="ltr" spellcheck="false"><datalist id="aiModels">${(d.models || []).map((m) => `<option value="${esc(m)}">`).join('')}</datalist>
-        <span class="hint">${tr(`اتركه فارغاً لاستعمال ${this.DEFAULT_MODEL} (أحدث Flash تلقائياً).`, `Laissez vide pour ${this.DEFAULT_MODEL} (toujours le dernier Flash).`)}</span></div>
+        <span class="hint">${tr(`اتركه فارغاً لاستعمال ${this.DEFAULT_MODEL} (أسرع موديل، بلا تفكير مطوّل).`, `Laissez vide pour ${this.DEFAULT_MODEL} (le plus rapide, sans réflexion prolongée).`)}</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary" style="flex:1" data-ai="save">${ic('check', 17)} ${tr('حفظ واختبار المفتاح', 'Enregistrer et tester')}</button>
         ${d.key ? `<button type="button" class="btn btn-ghost" data-ai="del">${ic('trash', 16)} ${tr('حذف المفتاح', 'Supprimer la clé')}</button>` : ''}</div>
       <button type="button" class="link-more" data-ai="guide">${ic('info', 15)} ${tr('كيف أحصل على مفتاح مجاني؟', 'Comment obtenir une clé gratuite ?')}</button>
+      <a class="link-more" href="#/aiplan">🚀 ${tr('أحتاج أكثر: كيف أرفع حد الذكاء الاصطناعي؟', 'Besoin de plus : augmenter la limite IA')}</a>
       <div class="warn-box"><b>⚠️ ${tr('قبل أن تبدأ', 'À savoir')}</b><ul>
         <li>${tr('🔒 مفتاحك يُحفظ في هذا الجهاز فقط، ولا يُرسل إلا إلى Google. لا يدخل في النسخة الاحتياطية.', '🔒 Votre clé reste sur cet appareil et n’est envoyée qu’à Google. Elle n’est pas incluse dans la sauvegarde.')}</li>
         <li>${tr('🙅 لا تُدخل معلومات شخصية حساسة (رقم بطاقة، كلمات سر، معلومات صحية…).', '🙅 Ne saisissez pas d’informations sensibles (numéros, mots de passe, santé…).')}</li>
@@ -7350,10 +7428,10 @@ const EN = {
   /* ---------- 1) اختيار المستوى لأول مرة ---------- */
   pickPage(root) {
     const D = this.data;
-    root.innerHTML = `${pageHead(this.TITLE, tr('تعلّم ' + this.LN_AR + ' من الصفر حتى الإتقان: 4 مهارات، 7 مستويات، ' + D.lessons.length + ' درساً', 'De zéro à la maîtrise : 4 compétences, 7 niveaux, ' + D.lessons.length + ' leçons'), '#/tools')}
+    root.innerHTML = `${pageHead(this.TITLE, tr('تعلّم ' + this.LN_AR + ` من الصفر حتى ${this.LEVELS[this.LEVELS.length - 1]}: 4 مهارات، ${this.LEVELS.length} مستويات، ` + D.lessons.length + ' درساً', `De zéro à ${this.LEVELS[this.LEVELS.length - 1]} : 4 compétences, ${this.LEVELS.length} niveaux, ` + D.lessons.length + ' leçons'), '#/tools')}
       <div class="card pad rise en-intro">
         <h2>${tr('من أين تبدأ؟', 'Par où commencer ?')}</h2>
-        <p class="muted">${tr('لست متأكداً من مستواك؟ اجتز اختبار تحديد المستوى (5 إلى 12 دقيقة)، أو اختر مستواك مباشرة من القائمة. يمكنك تغييره في أي وقت.', 'Pas sûr de votre niveau ? Passez le test de positionnement (5 à 12 min) ou choisissez directement. Vous pourrez changer.')}</p>
+        <p class="muted">${tr('لست متأكداً من مستواك؟ اجتز اختبار تحديد المستوى (10 إلى 25 دقيقة)، أو اختر مستواك مباشرة من القائمة. يمكنك تغييره في أي وقت.', 'Pas sûr de votre niveau ? Passez le test de positionnement (10 à 25 min) ou choisissez directement. Vous pourrez changer.')}</p>
         <a class="btn btn-gold" href="${this.R}/place" style="margin-top:12px">${ic('target', 17)} ${tr('اختبار تحديد المستوى', 'Test de positionnement')}</a>
       </div>
       <div class="en-levels">${D.levels.map((x, i) => `
@@ -7599,6 +7677,11 @@ const EN = {
 };
 Views.en = () => EN.view();
 Views.fr = () => FR.view();
+Views.de = () => DE.view();
+Views.snap = () => Snap.view();
+Views.words = () => Words.view();
+Views.aiplan = () => AIPlan.view();
+Views.quran = () => Q.view();
 
 /* ---------------------------------------------------------------------
    English Academy — المرحلتان 5 و 6: التمارين، التحدث، الكتابة، الاختبارات
@@ -7916,7 +7999,7 @@ Object.assign(EN, {
     const isPlace = kind === 'place';
     const title = isPlace ? tr('اختبار تحديد المستوى', 'Test de positionnement') : tr(`اختبار الانتقال · ${lv}`, `Test de passage · ${lv}`);
     const intro = isPlace
-      ? tr('أسئلة قصيرة تبدأ سهلة وتصعب تدريجياً (من A1 إلى C2). يتوقف الاختبار عندما تصل إلى حدك. بعض الأسئلة صوتية: استعمل السماعات. المدة: 5 إلى 12 دقيقة.', 'Des questions de plus en plus difficiles (A1 → C2). Le test s’arrête à votre limite. Certaines questions sont audio. Durée : 5 à 12 min.')
+      ? tr(`اختبار تكيّفي: ${this.PL_N} أسئلة لكل مستوى من A1 إلى ${this.LEVELS[this.LEVELS.length - 1]} (قواعد، مفردات واستماع). إذا كانت نتيجتك حدّية نضيف أسئلة تأكيد لنكون أدق. يتوقف الاختبار عند حدك. استعمل السماعات. المدة: 10 إلى 25 دقيقة.`, `Test adaptatif : ${this.PL_N} questions par niveau, de A1 à ${this.LEVELS[this.LEVELS.length - 1]} (grammaire, vocabulaire, écoute). En cas de résultat limite, des questions de confirmation sont ajoutées. Le test s’arrête à votre limite. Utilisez un casque. Durée : 10 à 25 min.`)
       : tr(`${(D.bank[lv] || []).length} أسئلة في القواعد والمفردات والاستماع لمستوى ${lv}. تحتاج ${this.PASS_TEST}% للنجاح. يمكنك إعادة الاختبار.`, `${(D.bank[lv] || []).length} questions (grammaire, vocabulaire, écoute) de niveau ${lv}. ${this.PASS_TEST}% pour réussir. Vous pouvez recommencer.`);
     root.innerHTML = `${pageHead(title, '', isPlace ? this.R : `${this.R}/${lv}`)}
       <section class="card pad en-test rise"><p>${esc(intro)}</p>
@@ -7968,35 +8051,74 @@ Object.assign(EN, {
       root.querySelector('[data-en="next"]')?.addEventListener('click', () => { P.cur = nx; this.save(); location.hash = this.R; });
     });
   },
+  /* اختبار تحديد المستوى (تكيّفي ومطوّل):
+     8 أسئلة لكل مستوى (منها سؤالا استماع على الأقل). 6/8 فأكثر = نجاح والانتقال للمستوى التالي.
+     4–5/8 = منطقة حدّية: 4 أسئلة إضافية، والنجاح بـ 8/12. أقل من 4 = توقف.
+     المصدر: بنك الانتقال + بنك تحديد المستوى، بلا تكرار. */
+  PL_N: 8, PL_PASS: 6, PL_BORDER: 4, PL_EXTRA: 4, PL_PASS2: 8,
+  placePool(D, lv) {
+    const seen = new Set(), out = [];
+    for (const it of [...((D.place || {})[lv] || []), ...((D.bank || {})[lv] || [])]) { const k = (it.say || '') + '|' + it.q; if (!seen.has(k)) { seen.add(k); out.push(it); } }
+    return out;
+  },
+  placePick(pool, n) {
+    const ls = this.shuffle(pool.filter((x) => x.t === 'l')), qs = this.shuffle(pool.filter((x) => x.t !== 'l'));
+    const nl = Math.min(ls.length, Math.max(2, Math.round(n / 4)));
+    return this.shuffle([...ls.slice(0, nl), ...qs.slice(0, n - nl), ...ls.slice(nl)].slice(0, n));
+  },
   runPlacement(root, D) {
-    const order = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    const order = this.LEVELS.slice(1).filter((lv) => this.placePool(D, lv).length >= this.PL_N);
     const detail = []; let li = 0;
+    const sk = { l: [0, 0], q: [0, 0] };
     root.querySelector('.en-test').innerHTML = '<div class="en-qbox"></div>';
+    const tally = (res) => res.forEach((r) => { const k = r.it.t === 'l' ? 'l' : 'q'; sk[k][1]++; if (r.ok) sk[k][0]++; });
     const block = () => {
-      const lv = order[li];
-      const items = this.shuffle(D.bank[lv]).slice(0, 4);
-      this.quiz(root, items, () => `${tr('تحديد المستوى', 'Positionnement')} · ${tr('المرحلة', 'étape')} ${li + 1}`, (res) => {
+      const lv = order[li], pool = this.placePool(D, lv);
+      const first = this.placePick(pool, this.PL_N);
+      const lab = () => `${tr('تحديد المستوى', 'Positionnement')} · ${tr('المرحلة', 'étape')} ${li + 1}/${order.length}`;
+      this.quiz(root, first, lab, (res) => {
+        tally(res);
         const c = res.filter((x) => x.ok).length;
-        detail.push({ lv, c, n: res.length });
-        if (c >= 3 && li < order.length - 1) { li++; block(); } else finish();
+        const rest = pool.filter((x) => !first.includes(x));
+        if (c >= this.PL_PASS) return next({ lv, c, n: res.length, ok: true });
+        if (c >= this.PL_BORDER && rest.length >= this.PL_EXTRA) {
+          const more = this.placePick(rest, this.PL_EXTRA);
+          return this.quiz(root, more, () => `${lab()} · ${tr('أسئلة تأكيد', 'questions de confirmation')}`, (res2) => {
+            tally(res2);
+            const c2 = c + res2.filter((x) => x.ok).length, n2 = res.length + res2.length;
+            next({ lv, c: c2, n: n2, ok: c2 >= this.PL_PASS2, border: true });
+          });
+        }
+        next({ lv, c, n: res.length, ok: false });
       });
     };
+    const next = (d) => { detail.push(d); if (d.ok && li < order.length - 1) { li++; block(); } else finish(); };
     const finish = () => {
-      const passed = detail.filter((d) => d.c >= 3).map((d) => d.lv);
+      const passed = detail.filter((d) => d.ok).map((d) => d.lv);
       const est = passed.length ? passed[passed.length - 1] : 'A0';
-      const firstFail = detail.find((d) => d.c < 3);
-      let start = firstFail ? firstFail.lv : 'C2';
-      if (firstFail && firstFail.lv === 'A1' && firstFail.c <= 1) start = 'A0';
-      const P = this.load(); P.place = { lv: est, start, at: Date.now(), detail }; this.logDay(240); this.save(); this.checkRewards();
+      const fail = detail.find((d) => !d.ok);
+      let start = fail ? fail.lv : est;
+      if (fail && fail.lv === order[0] && fail.c / fail.n < .5) start = 'A0';
+      const near = fail && fail.c / fail.n >= .5 ? fail.lv : null; // قريب من المستوى التالي
+      const total = detail.reduce((a, d) => a + d.n, 0), right = detail.reduce((a, d) => a + d.c, 0);
+      const pct = (x) => (x[1] ? Math.round(100 * x[0] / x[1]) : null);
+      const P = this.load(); P.place = { lv: est, start, at: Date.now(), detail, near, skills: { l: pct(sk.l), q: pct(sk.q) }, n: total }; this.logDay(Math.min(900, total * 25)); this.save(); this.checkRewards();
+      const top = est === this.LEVELS[this.LEVELS.length - 1] && !fail;
       root.querySelector('.en-test').innerHTML = `
         <div class="en-result pass"><span class="en-badge big lv-${est}">${est}</span>
           <h2>${tr('مستواك التقديري', 'Votre niveau estimé')}: ${est} · ${esc(this.lvName(est))}</h2>
-          <p>${tr(`ننصحك بالبدء من دروس مستوى <b>${start}</b>.`, `Nous vous conseillons de commencer au niveau <b>${start}</b>.`)}</p>
-          <div class="en-pldet">${detail.map((d) => `<span class="en-tag ${d.c >= 3 ? 'done' : ''}">${d.lv}: ${d.c}/${d.n}</span>`).join('')}</div>
-          <p class="muted sm">${tr('تقدير داخلي من عدد محدود من الأسئلة، وليس شهادة رسمية. ستتأكد منه اختبارات الانتقال.', 'Estimation interne sur peu de questions, pas un certificat. Les tests de passage la confirmeront.')}</p></div>
+          ${near ? `<p>${tr(`أنت قريب من مستوى <b>${near}</b> (${fail.c}/${fail.n}). بقليل من المراجعة تصل إليه.`, `Vous êtes proche du niveau <b>${near}</b> (${fail.c}/${fail.n}). Encore un petit effort !`)}</p>` : ''}
+          <p>${top ? tr('وصلت إلى أعلى مستوى متاح حالياً في هذه الأكاديمية. 🎉', 'Vous avez atteint le plus haut niveau disponible actuellement. 🎉') : tr(`ننصحك بالبدء من دروس مستوى <b>${start}</b>.`, `Nous vous conseillons de commencer au niveau <b>${start}</b>.`)}</p>
+          <div class="en-pldet">${detail.map((d) => `<span class="en-tag ${d.ok ? 'done' : ''}">${d.lv}: ${d.c}/${d.n}${d.border ? ' *' : ''}</span>`).join('')}</div>
+          <div class="en-plsk">
+            <div><b>${tr('القواعد والمفردات', 'Grammaire et vocabulaire')}</b><span class="num">${pct(sk.q) ?? '—'}%</span>${this.bar(pct(sk.q) || 0)}</div>
+            <div><b>${tr('الاستماع', 'Écoute')}</b><span class="num">${pct(sk.l) ?? '—'}%</span>${this.bar(pct(sk.l) || 0)}</div>
+          </div>
+          <p class="muted sm">${tr(`أجبت عن ${total} سؤالاً (${right} صحيحة). ${detail.some((d) => d.border) ? '* مستوى احتاج أسئلة تأكيد. ' : ''}هذا تقدير داخلي وليس شهادة رسمية، وستؤكده اختبارات الانتقال.`, `${total} questions (${right} justes). ${detail.some((d) => d.border) ? '* niveau confirmé par des questions supplémentaires. ' : ''}Estimation interne, pas un certificat officiel ; les tests de passage la confirmeront.`)}</p></div>
         <div class="row-btns"><button type="button" class="btn btn-gold" data-en="use">${tr(`ابدأ من ${start}`, `Commencer au ${start}`)}</button><a class="btn btn-ghost" href="${this.R}">${tr('اختر بنفسي', 'Choisir moi-même')}</a></div>`;
       root.querySelector('[data-en="use"]').onclick = () => { P.cur = start; P.since = P.since || Date.now(); this.save(); location.hash = this.R; };
     };
+    if (!order.length) { finish(); return; }
     block();
   },
   review(res) {
@@ -8337,6 +8459,27 @@ const FR = Object.assign(Object.create(EN), {
   data: null, P: null, _loading: null, px: null, _pxLoading: null, _st: 0
 });
 
+/* 🇩🇪 Deutsch-Akademie: نفس المحرك، المستويات المتاحة حالياً A0–B1 */
+const DE = Object.assign(Object.create(EN), {
+  KEY: 'de', R: '#/de', LANG: 'de', VOICE: 'de-DE', ASR: 'de-DE', TARGET: 'German',
+  TITLE: 'Deutsch-Akademie', LN_AR: 'الألمانية', LN_FR: 'allemand', SUB_AR: 'أكاديمية الألمانية · من A0 إلى B1 (B2–C2 قريباً)', SUB_FR: 'Académie d’allemand · de A0 à B1 (B2–C2 bientôt)',
+  DATA: 'german.json', PXF: 'german-practice.json', TOOL: 'german-academy',
+  LS: 'polycopdz:de', LS_CONTENT: 'polycopdz:de-content',
+  LEVELS: ['A0', 'A1', 'A2', 'B1'],
+  data: null, P: null, _loading: null, px: null, _pxLoading: null, _st: 0
+});
+
+/* كود الهدية في المحفظة */
+document.addEventListener('submit', async (e) => {
+  if (e.target.id !== 'giftForm') return;
+  e.preventDefault();
+  const btn = e.target.querySelector('button'); btn.disabled = true;
+  const r = await Douro.redeem(new FormData(e.target).get('code'));
+  btn.disabled = false;
+  if (r.ok) { UI.toast(tr(`🎁 مبروك! أُضيف ${fmt(r.amt)} دورو`, `🎁 ${fmt(r.amt)} Douros ajoutés !`)); UI.confetti(1); setTimeout(() => Router.render(), 900); }
+  else UI.toast(r.msg, 'error');
+});
+
 /* ===== الدعم وصورة الإنجاز (Story) ===== */
 const Support = {
   rip() { const r = String(CONFIG.SUPPORT_RIP || '').replace(/\D/g, ''); return r.length === 20 ? r : ''; },
@@ -8349,7 +8492,7 @@ const Support = {
   /* يجمع الإحصائيات الحقيقية فقط (لا أرقام وهمية) */
   async stats() {
     const out = { name: (S.profile.name || '').trim(), douro: S.douro.balance, streak: Douro.currentStreak(), best: S.streak.best || 0, langs: [] };
-    for (const A of [EN, FR]) {
+    for (const A of [EN, FR, DE]) {
       try {
         await A.content(); const st = A.stats(); const est = A.estimate();
         const badges = (A.load().badges || []).length;
@@ -8390,7 +8533,7 @@ const Support = {
     stat(80, 620, 440, '🔥', st.streak, ar ? 'أيام متتالية' : 'jours de série', '#EA580C');
     stat(560, 620, 440, '🪙', st.douro, ar ? 'دورو' : 'Douros', '#B8860B');
     let y = 940;
-    const LN = { EN: ar ? 'الإنجليزية' : 'Anglais', FR: ar ? 'الفرنسية' : 'Français' };
+    const LN = { EN: ar ? 'الإنجليزية' : 'Anglais', FR: ar ? 'الفرنسية' : 'Français', DE: ar ? 'الألمانية' : 'Allemand' };
     if (st.langs.length) {
       st.langs.forEach((l) => {
         card(80, y, 920, 210);
@@ -8433,6 +8576,486 @@ const Support = {
   }
 };
 
+/* ===================================================================
+   📸 صوّر وتعلّم + 📒 قاموسي
+   - Snap: صورة → Gemini (رؤية) → الكلمة كتابةً + نطق + جملة → تُضاف تلقائياً لقاموسي
+   - Words: قاموس شخصي بمراجعة متباعدة (Leitner) لكل لغة
+   =================================================================== */
+const ACAD = { en: () => EN, fr: () => FR, de: () => DE };
+const LANG_NAME = { en: ['الإنجليزية', 'Anglais', 'English'], fr: ['الفرنسية', 'Français', 'French'], de: ['الألمانية', 'Allemand', 'German'] };
+const sayIn = (text, l) => { try { return ACAD[l]().sayEn(text); } catch (e) { return false; } };
+
+const Words = {
+  LS: 'polycopdz:words', BOX: [0, 1, 3, 7, 14, 30], _all: null,
+  all() { if (this._all) return this._all; try { this._all = JSON.parse(localStorage.getItem(this.LS) || '[]'); } catch (e) { this._all = []; } if (!Array.isArray(this._all)) this._all = []; return this._all; },
+  save() { try { localStorage.setItem(this.LS, JSON.stringify(this.all())); } catch (e) { UI.toast(t('storage_err'), 'error'); } },
+  reset() { this._all = []; try { localStorage.removeItem(this.LS); } catch (e) {} },
+  key: (l, w) => l + '|' + String(w || '').trim().toLowerCase(),
+  find(l, w) { const k = this.key(l, w); return this.all().find((x) => this.key(x.lang, x.word) === k); },
+  /* يضيف أو يحدّث كلمة. يعيد {item, isNew} */
+  add(o) {
+    const ex = this.find(o.lang, o.word);
+    if (ex) { Object.assign(ex, Object.fromEntries(Object.entries(o).filter(([k, v]) => v && !['id', 'box', 'due', 'at'].includes(k)))); this.save(); return { item: ex, isNew: false }; }
+    const item = { id: uid(), box: 0, due: dayKey(), at: Date.now(), src: 'manual', ...o };
+    this.all().unshift(item); this.save(); return { item, isNew: true };
+  },
+  remove(id) { const a = this.all(), i = a.findIndex((x) => x.id === id); if (i < 0) return null; const [x] = a.splice(i, 1); this.save(); return { x, i }; },
+  due(l) { const d = dayKey(); return this.all().filter((x) => (!l || x.lang === l) && (x.due || d) <= d); },
+  grade(it, ok) {
+    it.box = ok ? Math.min(this.BOX.length - 1, (it.box || 0) + 1) : 0;
+    const dt = new Date(); dt.setDate(dt.getDate() + (ok ? this.BOX[it.box] : 0)); it.due = dayKey(dt); it.seen = (it.seen || 0) + 1; this.save();
+  },
+  artCls: (a) => ({ der: 'm', die: 'f', das: 'n', le: 'm', la: 'f', "l'": 'x', 'l’': 'x', les: 'x' }[String(a || '').toLowerCase()] || 'x'),
+  label(x) { return `${x.article ? `<span class="wd-art ${this.artCls(x.article)}">${esc(x.article)}</span> ` : ''}${esc(x.word)}`; },
+  card(x) {
+    return `<article class="wd-card" data-wid="${x.id}">
+      ${x.thumb ? `<img class="wd-th" src="${x.thumb}" alt="" loading="lazy">` : `<div class="wd-th ph">${esc((x.word || '?')[0].toUpperCase())}</div>`}
+      <div class="wd-main"><div class="wd-w" lang="${x.lang}" dir="ltr">${this.label(x)}${x.plural ? ` <small class="muted">· ${esc(x.plural)}</small>` : ''}</div>
+        <div class="wd-ar">${esc(x.ar || '')}</div>
+        ${x.sentence ? `<div class="wd-s" lang="${x.lang}" dir="ltr">${esc(x.sentence)}</div>` : ''}
+        <div class="wd-meta"><span class="en-tag">${x.lang.toUpperCase()}</span>${x.src === 'snap' ? '<span class="en-tag">📸</span>' : ''}<span class="wd-box" title="${tr('درجة الحفظ', 'Niveau de mémorisation')}">${'●'.repeat(x.box || 0)}${'○'.repeat(this.BOX.length - 1 - (x.box || 0))}</span></div></div>
+      <div class="wd-acts"><button type="button" class="icon-btn" data-w="say" aria-label="${tr('استمع', 'Écouter')}">${ic('headphones', 18)}</button><button type="button" class="icon-btn" data-w="del" aria-label="${tr('حذف', 'Supprimer')}">${ic('trash', 17)}</button></div>
+    </article>`;
+  },
+
+  /* ---------- صفحة القاموس ---------- */
+  view() {
+    return `${pageHead(tr('📒 قاموسي', '📒 Mon dictionnaire'), tr('كل كلمة جديدة تتعلمها، مع نطقها وجملة، ومراجعة ذكية حتى لا تنساها', 'Vos nouveaux mots, avec prononciation, phrase et révision intelligente'), '#/home')}<div id="wdRoot"></div>`;
+  },
+  mount() {
+    const root = $('#wdRoot'); if (!root) return;
+    let f = 'all', q = '', adding = false;
+    const draw = () => {
+      const all = this.all(), list = all.filter((x) => (f === 'all' || x.lang === f) && (!q || (x.word + ' ' + (x.ar || '') + ' ' + (x.sentence || '')).toLowerCase().includes(q)));
+      const due = this.due(f === 'all' ? null : f).length;
+      root.innerHTML = `
+        <section class="wd-hero rise"><div><b class="num">${all.length}</b><span>${tr('كلمة', 'mots')}</span></div><div><b class="num">${due}</b><span>${tr('للمراجعة اليوم', 'à réviser')}</span></div><div><b class="num">${all.filter((x) => (x.box || 0) >= 4).length}</b><span>${tr('محفوظة جيداً', 'bien acquis')}</span></div></section>
+        <div class="wd-bar rise" style="--i:1">
+          <button type="button" class="btn btn-gold" data-w="review" ${due ? '' : 'disabled'}>${ic('cards', 17)} ${tr(`راجع (${due})`, `Réviser (${due})`)}</button>
+          <a class="btn btn-primary" href="#/snap">📸 ${tr('صوّر وتعلّم', 'Photo & mot')}</a>
+          <button type="button" class="btn btn-ghost" data-w="add">${ic('plus', 17)} ${tr('أضف كلمة', 'Ajouter')}</button></div>
+        ${adding ? `<form class="card pad rise wd-form" id="wdForm" autocomplete="off">
+          <div class="chips" id="wdL">${['en', 'fr', 'de'].map((l) => `<button type="button" class="chip sm" data-l="${l}" aria-pressed="${l === (f === 'all' ? Snap.lang() : f)}">${l.toUpperCase()}</button>`).join('')}</div>
+          <div class="grid-3"><div class="field"><label>${tr('الكلمة', 'Mot')}</label><input class="input" name="word" required dir="ltr" placeholder="der Apfel"></div>
+            <div class="field"><label>${tr('المعنى بالعربية', 'Sens en arabe')}</label><input class="input" name="ar" required placeholder="تفاحة"></div></div>
+          <div class="field"><label>${tr('جملة (اختياري)', 'Phrase (facultatif)')}</label><input class="input" name="sentence" dir="ltr"></div>
+          <button class="btn btn-primary btn-block" type="submit">${ic('check', 17)} ${t('save')}</button></form>` : ''}
+        <div class="chips rise" style="--i:2;margin:14px 0 8px">${[['all', tr('الكل', 'Tout')], ['en', 'EN'], ['fr', 'FR'], ['de', 'DE']].map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${f === k}">${l} <small class="num">${k === 'all' ? all.length : all.filter((x) => x.lang === k).length}</small></button>`).join('')}</div>
+        ${all.length > 6 ? `<div class="field" style="max-width:420px"><input class="input" id="wdQ" type="search" value="${esc(q)}" placeholder="${tr('ابحث في قاموسك…', 'Rechercher…')}"></div>` : ''}
+        ${list.length ? `<div class="wd-list">${list.map((x) => this.card(x)).join('')}</div>`
+          : emptyState('book', 'study', tr('قاموسك فارغ', 'Dictionnaire vide'), tr('صوّر أي شيء حولك وسيضيف الذكاء الاصطناعي اسمه هنا، أو أضف كلمة بنفسك.', 'Prenez un objet en photo : son nom sera ajouté ici. Ou ajoutez un mot vous-même.'), `<a class="btn btn-primary" href="#/snap">📸 ${tr('صوّر وتعلّم', 'Photo & mot')}</a>`)}`;
+      const qi = root.querySelector('#wdQ'); if (qi) qi.oninput = () => { q = qi.value.trim().toLowerCase(); const pos = qi.selectionStart; draw(); const n = root.querySelector('#wdQ'); n.focus(); n.setSelectionRange(pos, pos); };
+    };
+    root.onclick = (e) => {
+      const fb = e.target.closest('[data-f]'); if (fb) { f = fb.dataset.f; return draw(); }
+      const lb = e.target.closest('#wdL [data-l]'); if (lb) { root.querySelectorAll('#wdL [data-l]').forEach((b) => b.setAttribute('aria-pressed', b === lb)); return; }
+      const b = e.target.closest('[data-w]'); if (!b) return;
+      const card = b.closest('[data-wid]'), it = card && this.all().find((x) => x.id === card.dataset.wid);
+      switch (b.dataset.w) {
+        case 'add': adding = !adding; draw(); root.querySelector('#wdForm input[name=word]')?.focus(); break;
+        case 'review': this.review(f === 'all' ? null : f); break;
+        case 'say': if (it) sayIn((it.article ? it.article + ' ' : '') + it.word + (it.sentence ? '. ' + it.sentence : ''), it.lang); break;
+        case 'del': { if (!it) return; const r = this.remove(it.id); draw(); UI.toast(tr('حُذفت الكلمة', 'Mot supprimé'), 'ok', { label: tr('تراجع', 'Annuler'), fn: () => { this.all().splice(r.i, 0, r.x); this.save(); if (Router.current().name === 'words') draw(); } }); break; }
+      }
+    };
+    root.onsubmit = (e) => {
+      e.preventDefault(); const fd = new FormData(e.target);
+      const l = root.querySelector('#wdL [aria-pressed="true"]')?.dataset.l || 'en';
+      let word = String(fd.get('word') || '').trim(), article = '';
+      const m = word.match(/^(der|die|das|le|la|les|l['’])\s*(.+)$/i); if (m) { article = m[1]; word = m[2]; }
+      const r = this.add({ lang: l, word, article, ar: String(fd.get('ar') || '').trim(), sentence: String(fd.get('sentence') || '').trim(), src: 'manual' });
+      adding = false; draw(); UI.toast(r.isNew ? tr('أُضيفت إلى قاموسك ✓', 'Ajouté ✓') : tr('الكلمة موجودة، حدّثناها', 'Mot mis à jour'));
+    };
+    draw();
+  },
+
+  /* ---------- المراجعة (بطاقات) ---------- */
+  review(l) {
+    const items = this.shuffle(this.due(l)).slice(0, 20); if (!items.length) return;
+    let i = 0, right = 0;
+    const close = UI.modal({ title: tr('مراجعة الكلمات', 'Révision'), className: 'wd-rev-modal', body: '<div id="wdRev"></div>' });
+    const box = () => document.querySelector('#wdRev');
+    const show = () => {
+      const x = items[i], el = box(); if (!el) return;
+      el.innerHTML = `<div class="en-qtop"><span>${x.lang.toUpperCase()}</span><span class="num">${i + 1}/${items.length}</span></div>
+        <div class="wd-rev">${x.thumb ? `<img src="${x.thumb}" alt="">` : ''}<div class="wd-ar big">${esc(x.ar || '?')}</div>
+        <p class="muted sm">${tr('تذكّر الكلمة، ثم اكشفها', 'Rappelez-vous le mot, puis révélez-le')}</p>
+        <div class="wd-ans" hidden><div class="wd-w big" lang="${x.lang}" dir="ltr">${this.label(x)}</div>${x.sentence ? `<div class="wd-s" lang="${x.lang}" dir="ltr">${esc(x.sentence)}</div>` : ''}</div></div>
+        <div class="row-btns" data-step="1"><button type="button" class="btn btn-primary" data-r="show">${tr('اكشف', 'Révéler')}</button></div>
+        <div class="row-btns" data-step="2" hidden><button type="button" class="btn btn-ghost" data-r="no">✗ ${tr('ما عرفتهاش', 'Je ne savais pas')}</button><button type="button" class="btn btn-gold" data-r="yes">✓ ${tr('عرفتها', 'Je savais')}</button></div>`;
+      el.onclick = (e) => {
+        const b = e.target.closest('[data-r]'); if (!b) return;
+        if (b.dataset.r === 'show') { el.querySelector('.wd-ans').hidden = false; el.querySelector('[data-step="1"]').hidden = true; el.querySelector('[data-step="2"]').hidden = false; sayIn((x.article ? x.article + ' ' : '') + x.word, x.lang); return; }
+        const ok = b.dataset.r === 'yes'; if (ok) right++; this.grade(x, ok); i++;
+        if (i < items.length) show();
+        else { el.innerHTML = `<div class="en-result pass">${EN.ring(Math.round(100 * right / items.length))}<h2>${tr('أحسنت! 🎉', 'Bravo ! 🎉')}</h2><p>${tr(`عرفت ${right} من ${items.length}. الكلمات الصعبة ستعود قريباً.`, `${right}/${items.length} justes. Les mots difficiles reviendront bientôt.`)}</p></div>`; if (right === items.length) UI.confetti(.6); if (Router.current().name === 'words') Words.mount(); }
+      };
+    };
+    show();
+  },
+  shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+};
+
+const Snap = {
+  lang() { const l = localStorage.getItem('polycopdz:snaplang'); return ['en', 'fr', 'de'].includes(l) ? l : 'en'; },
+  setLang(l) { try { localStorage.setItem('polycopdz:snaplang', l); } catch (e) {} },
+  view() {
+    return `${pageHead(tr('📸 صوّر وتعلّم', '📸 Photo & mot'), tr('صوّر أي شيء، والذكاء الاصطناعي يعطيك اسمه كتابةً وصوتاً وفي جملة، ويضيفه لقاموسك', 'Photographiez un objet : l’IA vous donne son nom à l’écrit, à l’oral et dans une phrase, puis l’ajoute à votre dictionnaire'), '#/home')}<div id="snapRoot"></div>`;
+  },
+  /* تصغير الصورة قبل الإرسال (أسرع + أقل استهلاكاً) */
+  async shrink(file, max, q = .82) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', q);
+    } finally { URL.revokeObjectURL(url); }
+  },
+  async square(dataUrl, size = 128) {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = dataUrl; });
+    const s = Math.min(img.width, img.height), c = document.createElement('canvas'); c.width = c.height = size;
+    c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+    return c.toDataURL('image/jpeg', .6);
+  },
+  prompt(l) {
+    const A = ACAD[l](), lv = A.load().cur || (A.load().place || {}).lv || 'A1';
+    return `You are a friendly vision-based language tutor inside "Polycop DZ" for Algerian, Arabic-speaking students learning ${LANG_NAME[l][2]}. The learner's level is about ${lv} (CEFR).
+Look at the photo and identify the MAIN object (the most central / prominent thing). Then answer ONLY with JSON:
+{"found": true, "word": "<the noun in ${LANG_NAME[l][2]}, singular, WITHOUT article>", "article": "<${l === 'de' ? 'der|die|das' : l === 'fr' ? "le|la|l'" : 'empty string for English'}>", "plural": "<plural form in ${LANG_NAME[l][2]}${l === 'de' ? ' with die' : ''}>", "ar": "<Arabic translation (Modern Standard Arabic)>", "fr": "<French translation>", "sentence": "<one natural ${LANG_NAME[l][2]} sentence using the word, at level ${lv}, max 12 words>", "sentence_ar": "<Arabic translation of the sentence>", "tip_ar": "<one short Arabic tip about pronunciation, gender or usage>", "others": [{"word": "<other visible object in ${LANG_NAME[l][2]}${l !== 'en' ? ' WITH its article' : ''}>", "ar": "<Arabic>"}]}
+Rules: "others" has 0 to 3 items. Use common everyday vocabulary. If the main subject is a person, never guess who they are: use a generic word (e.g. person, man, child) and focus on objects. If the image is unclear, inappropriate, or contains nothing identifiable, answer {"found": false, "reason_ar": "<short Arabic explanation>"}.`;
+  },
+  mount() {
+    const root = $('#snapRoot'); if (!root) return;
+    let l = this.lang(), busy = false, ctrl = null;
+    onLeave(() => ctrl?.abort());
+    const head = () => `
+      <div class="snap-lang rise">${['en', 'fr', 'de'].map((k) => `<button type="button" class="chip" data-sl="${k}" aria-pressed="${k === l}">${k.toUpperCase()} · ${lang() === 'ar' ? LANG_NAME[k][0] : LANG_NAME[k][1]}</button>`).join('')}</div>`;
+    const idle = () => {
+      root.innerHTML = `${head()}
+        ${AI.hasKey() ? '' : `<div class="warn-box rise"><b>🔑 ${tr('تحتاج مفتاح Gemini مجاني', 'Il faut une clé Gemini gratuite')}</b><p>${tr('هذه الميزة تستعمل الذكاء الاصطناعي. أضف مفتاحك المجاني مرة واحدة من الإعدادات.', 'Cette fonction utilise l’IA. Ajoutez votre clé gratuite une fois dans les réglages.')}</p><a class="btn btn-primary btn-sm" href="#/settings">${tr('أضف المفتاح', 'Ajouter la clé')}</a></div>`}
+        <section class="snap-drop rise" style="--i:1">
+          <div class="snap-ico">📷</div>
+          <h2>${tr('وجّه الكاميرا نحو أي شيء', 'Visez n’importe quel objet')}</h2>
+          <p class="muted">${tr('تفاحة، كرسي، حافلة، كتاب… سنخبرك باسمه بالـ', 'Pomme, chaise, bus, livre… nous vous dirons son nom en ')}${lang() === 'ar' ? LANG_NAME[l][0] : LANG_NAME[l][1].toLowerCase()}.</p>
+          <div class="row-btns"><label class="btn btn-gold snap-btn">${ic('image', 18)} ${tr('التقط صورة', 'Prendre une photo')}<input type="file" accept="image/*" capture="environment" data-file hidden></label>
+            <label class="btn btn-ghost">${tr('من المعرض', 'Depuis la galerie')}<input type="file" accept="image/*" data-file hidden></label></div>
+          <p class="hint">${tr(`🪙 كل صورة = ${CONFIG.COST_AI} دورو. الصورة تُصغَّر وتُرسل إلى Google فقط ولا تُحفظ إلا صغيرة في قاموسك.`, `🪙 ${CONFIG.COST_AI} Douros par photo. L’image est réduite, envoyée seulement à Google et gardée en miniature dans votre dictionnaire.`)}</p>
+        </section>
+        ${Words.all().length ? `<a class="support-cta rise" href="#/words" style="--i:2">📒<div><b>${tr(`قاموسي: ${Words.all().length} كلمة`, `Mon dictionnaire : ${Words.all().length} mots`)}</b><span>${tr(`${Words.due().length} للمراجعة اليوم`, `${Words.due().length} à réviser aujourd’hui`)}</span></div>${ic('chev', 18, 'class="flip"')}</a>` : ''}`;
+    };
+    const result = (img, j, item, isNew) => {
+      const full = (j.article ? j.article + ' ' : '') + j.word;
+      root.innerHTML = `${head()}
+        <section class="snap-res rise">
+          <img class="snap-img" src="${img}" alt="">
+          <div class="snap-body">
+            <div class="snap-w" lang="${l}" dir="ltr">${Words.label(item)}</div>
+            ${j.plural ? `<div class="muted sm">${tr('الجمع', 'Pluriel')}: <span lang="${l}" dir="ltr">${esc(j.plural)}</span></div>` : ''}
+            <div class="snap-ar">${esc(j.ar || '')}${j.fr && l !== 'fr' && lang() !== 'ar' ? ` · ${esc(j.fr)}` : ''}</div>
+            <button type="button" class="btn btn-primary" data-s="sayw">${ic('headphones', 18)} ${tr('استمع للنطق', 'Écouter')}</button>
+            ${j.sentence ? `<div class="snap-sent"><p lang="${l}" dir="ltr">${esc(j.sentence)}</p><p class="muted">${esc(j.sentence_ar || '')}</p><button type="button" class="btn btn-ghost btn-sm" data-s="says">${ic('headphones', 16)} ${tr('استمع للجملة', 'Écouter la phrase')}</button></div>` : ''}
+            ${j.tip_ar ? `<p class="snap-tip">💡 ${esc(j.tip_ar)}</p>` : ''}
+            <p class="good sm">✓ ${isNew ? tr('أُضيفت إلى قاموسك', 'Ajouté à votre dictionnaire') : tr('موجودة في قاموسك، حدّثناها', 'Déjà dans votre dictionnaire (mis à jour)')}</p>
+            ${(j.others || []).length ? `<div class="snap-others"><b>${tr('أشياء أخرى في الصورة', 'Autres objets')}</b>${j.others.slice(0, 3).map((o, k) => `<button type="button" class="chip" data-o="${k}"><span lang="${l}" dir="ltr">${esc(o.word)}</span> · ${esc(o.ar)} ${ic('plus', 14)}</button>`).join('')}</div>` : ''}
+          </div>
+        </section>
+        <div class="row-btns"><label class="btn btn-gold">${ic('image', 18)} ${tr('صوّر شيئاً آخر', 'Autre photo')}<input type="file" accept="image/*" capture="environment" data-file hidden></label><a class="btn btn-ghost" href="#/words">📒 ${tr('قاموسي', 'Mon dictionnaire')}</a></div>`;
+      setTimeout(() => sayIn(full, l), 300);
+      root.onclickExtra = (e) => {
+        const s = e.target.closest('[data-s]'); if (s) { sayIn(s.dataset.s === 'sayw' ? full : j.sentence, l); return true; }
+        const o = e.target.closest('[data-o]'); if (o) {
+          const x = j.others[+o.dataset.o]; let w = String(x.word || '').trim(), art = '';
+          const m = w.match(/^(der|die|das|le|la|les|l['’])\s*(.+)$/i); if (m) { art = m[1]; w = m[2]; }
+          const r = Words.add({ lang: l, word: w, article: art, ar: x.ar, src: 'snap' });
+          o.disabled = true; o.innerHTML += ' ✓'; sayIn((art ? art + ' ' : '') + w, l);
+          UI.toast(r.isNew ? tr('أُضيفت ✓', 'Ajouté ✓') : tr('موجودة من قبل', 'Déjà là')); return true;
+        }
+        return false;
+      };
+    };
+    const run = async (file) => {
+      if (busy || !file) return;
+      if (!AI.hasKey()) { UI.toast(tr('أضف مفتاح Gemini أولاً من الإعدادات', 'Ajoutez d’abord votre clé Gemini'), 'error'); return; }
+      busy = true; ctrl = new AbortController();
+      let img; try { img = await this.shrink(file, 896); } catch (e) { busy = false; UI.toast(tr('تعذرت قراءة الصورة', 'Image illisible'), 'error'); return; }
+      root.innerHTML = `${head()}<section class="snap-res rise"><img class="snap-img" src="${img}" alt=""><div class="snap-body"><div class="snap-load"><span class="spin"></span> ${tr('الذكاء الاصطناعي ينظر إلى صورتك…', 'L’IA regarde votre photo…')}</div></div></section>`;
+      try {
+        const txt = await AI.generate({ tool: 'snap-learn', system: this.prompt(l), json: true, signal: ctrl.signal,
+          messages: [{ role: 'user', text: `Identify the main object and teach it in ${LANG_NAME[l][2]}.`, image: { mime: 'image/jpeg', data: img.split(',')[1] } }] });
+        let j; try { j = JSON.parse(txt.replace(/^```(?:json)?|```$/g, '').trim()); } catch (e) { throw AI.error('parse'); }
+        if (!j || j.found === false || !j.word) {
+          root.innerHTML = `${head()}<section class="snap-res rise"><img class="snap-img" src="${img}" alt=""><div class="snap-body"><p>🤔 ${esc(j?.reason_ar || tr('لم أتعرف على شيء واضح في الصورة. جرّب صورة أقرب وأوضح.', 'Aucun objet clair. Essayez une photo plus nette.'))}</p></div></section>
+            <div class="row-btns"><label class="btn btn-gold">${ic('image', 18)} ${tr('جرّب مرة أخرى', 'Réessayer')}<input type="file" accept="image/*" capture="environment" data-file hidden></label></div>`;
+        } else {
+          const thumb = await this.square(img).catch(() => '');
+          const { item, isNew } = Words.add({ lang: l, word: String(j.word).trim(), article: String(j.article || '').trim(), plural: j.plural || '', ar: j.ar || '', sentence: j.sentence || '', sentence_ar: j.sentence_ar || '', thumb, src: 'snap' });
+          result(img, j, item, isNew);
+        }
+      } catch (e) {
+        if (e.name === 'AbortError') return;
+        root.innerHTML = `${head()}<div class="card pad rise"><p class="bad">${esc(e.message || '')}</p>${e.kind === 'quota' ? `<a class="link-more" href="#/aiplan">🚀 ${tr('كيف أرفع حد الذكاء الاصطناعي؟', 'Comment augmenter la limite ?')}</a>` : ''}</div>
+          <div class="row-btns"><label class="btn btn-gold">${ic('image', 18)} ${tr('جرّب مرة أخرى', 'Réessayer')}<input type="file" accept="image/*" capture="environment" data-file hidden></label></div>`;
+      } finally { busy = false; }
+    };
+    root.onchange = (e) => { const inp = e.target.closest('[data-file]'); if (inp && inp.files[0]) { run(inp.files[0]); inp.value = ''; } };
+    root.onclick = (e) => {
+      if (root.onclickExtra && root.onclickExtra(e)) return;
+      const b = e.target.closest('[data-sl]'); if (b && !busy) { l = b.dataset.sl; this.setLang(l); root.onclickExtra = null; idle(); }
+    };
+    idle();
+  }
+};
+
+/* صفحة: كيف أرفع حد الذكاء الاصطناعي (الخطة المدفوعة لدى Google مباشرة) */
+const AIPlan = {
+  view() {
+    return `${pageHead(tr('🚀 رفع حد الذكاء الاصطناعي', '🚀 Augmenter la limite IA'), tr('مجاني افتراضياً، وإذا احتجت أكثر تدفع لـ Google مباشرة', 'Gratuit par défaut ; pour plus, vous payez Google directement'), '#/settings')}
+    <div class="support-wrap">
+      <article class="card pad rise"><h3>${tr('🆓 الخطة المجانية (الافتراضية)', '🆓 Plan gratuit (par défaut)')}</h3>
+        <ul class="support-list"><li>${tr('مفتاح Gemini المجاني يكفي أغلب الطلبة للاستعمال اليومي.', 'La clé gratuite suffit pour un usage quotidien.')}</li>
+        <li>${tr('له حد لعدد الطلبات في الدقيقة واليوم. إذا وصلت إليه تظهر رسالة «وصلت إلى حد الخطة المجانية»، ولا تُدفع أي فلوس.', 'Elle a une limite de requêtes par minute et par jour. Une fois atteinte, un message s’affiche ; aucun frais.')}</li>
+        <li>${tr('حسب شروط Google، قد تُستعمل محتويات الخطة المجانية لتحسين خدماتها.', 'Selon Google, les contenus du plan gratuit peuvent servir à améliorer ses services.')}</li></ul></article>
+      <article class="card pad rise" style="--i:1"><h3>${tr('💳 الخطة المدفوعة (حدود أعلى بكثير)', '💳 Plan payant (limites bien plus hautes)')}</h3>
+        <p class="muted">${tr('Polycop DZ لا يبيع أي اشتراك ولا يرى مفتاحك. التفعيل يتم في حسابك لدى Google مباشرة، ثم تلصق مفتاحك هنا كالعادة.', 'Polycop DZ ne vend aucun abonnement et ne voit pas votre clé. L’activation se fait chez Google, puis vous collez votre clé ici.')}</p>
+        <ol class="support-steps">
+          <li>${tr('افتح <b>Google AI Studio</b> بنفس حساب Google الذي أنشأت به المفتاح.', 'Ouvrez <b>Google AI Studio</b> avec le compte de votre clé.')}</li>
+          <li>${tr('في صفحة المفاتيح (API Keys) أو المشاريع، اضغط <b>Set up billing</b> بجانب مشروعك.', 'Dans la page des clés ou des projets, cliquez sur <b>Set up billing</b> à côté de votre projet.')}</li>
+          <li>${tr('أنشئ أو اربط حساب فوترة (Cloud Billing) ببطاقة دفع دولية. في نظام الدفع المسبق تبدأ بشحن رصيد صغير (حوالي 5 دولارات).', 'Créez ou liez un compte Cloud Billing avec une carte internationale. En prépaiement, on commence avec un petit crédit (environ 5 $).')}</li>
+          <li>${tr('مشروعك يترقّى تلقائياً إلى خطة أعلى بحدود أكبر. <b>نفس المفتاح</b> يبقى يعمل، فلا تحتاج تغييره في التطبيق.', 'Votre projet passe automatiquement à un niveau supérieur. <b>La même clé</b> continue de fonctionner.')}</li>
+        </ol>
+        <div class="warn-box"><b>⚠️ ${tr('مهم قبل أن تدفع', 'Important avant de payer')}</b><ul>
+          <li>${tr('الدفع <b>حسب الاستعمال</b> (Pay-as-you-go)، وليس اشتراكاً شهرياً بسعر ثابت. كل طلب له تكلفة صغيرة حسب حجمه.', 'Facturation <b>à l’usage</b> (pay-as-you-go), pas un forfait mensuel fixe.')}</li>
+          <li>${tr('حتى في الخطة المدفوعة، Google تضع سقفاً للإنفاق حسب مستوى حسابك، فلا يوجد «غير محدود» حرفياً.', 'Même en payant, Google applique un plafond de dépenses selon votre niveau : rien n’est littéralement illimité.')}</li>
+          <li>${tr('ننصحك بوضع تنبيه ميزانية (Budget alert) في حساب الفوترة حتى لا تتفاجأ.', 'Configurez une alerte de budget dans votre compte de facturation.')}</li>
+          <li>${tr('لا تعطِ مفتاحك لأي شخص، ولا تنشره. من يملكه يستطيع الاستهلاك على حسابك.', 'Ne partagez jamais votre clé : quiconque la possède peut consommer à vos frais.')}</li></ul></div>
+        <div class="row-btns"><a class="btn btn-primary" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">${tr('افتح Google AI Studio', 'Ouvrir Google AI Studio')}</a><a class="btn btn-ghost" href="https://ai.google.dev/gemini-api/docs/billing" target="_blank" rel="noopener noreferrer">${tr('شروط الفوترة الرسمية', 'Conditions officielles')}</a></div>
+      </article>
+    </div>`;
+  }
+};
+
+/* ===================================================================
+   📖 حفظ القرآن الكريم — خطة منظمة: حفظ جديد + مراجعة القريب + مراجعة البعيد
+   النص: api.alquran.cloud (الرسم العثماني) · التلاوة: cdn.islamic.network
+   لا دورو ولا نقاط هنا: فقط التتبع والتذكير.
+   =================================================================== */
+const Q = {
+  LS: 'polycopdz:quran',
+  META: 'الفاتحة,7,m;البقرة,286,d;آل عمران,200,d;النساء,176,d;المائدة,120,d;الأنعام,165,m;الأعراف,206,m;الأنفال,75,d;التوبة,129,d;يونس,109,m;هود,123,m;يوسف,111,m;الرعد,43,d;إبراهيم,52,m;الحجر,99,m;النحل,128,m;الإسراء,111,m;الكهف,110,m;مريم,98,m;طه,135,m;الأنبياء,112,m;الحج,78,d;المؤمنون,118,m;النور,64,d;الفرقان,77,m;الشعراء,227,m;النمل,93,m;القصص,88,m;العنكبوت,69,m;الروم,60,m;لقمان,34,m;السجدة,30,m;الأحزاب,73,d;سبأ,54,m;فاطر,45,m;يس,83,m;الصافات,182,m;ص,88,m;الزمر,75,m;غافر,85,m;فصلت,54,m;الشورى,53,m;الزخرف,89,m;الدخان,59,m;الجاثية,37,m;الأحقاف,35,m;محمد,38,d;الفتح,29,d;الحجرات,18,d;ق,45,m;الذاريات,60,m;الطور,49,m;النجم,62,m;القمر,55,m;الرحمن,78,d;الواقعة,96,m;الحديد,29,d;المجادلة,22,d;الحشر,24,d;الممتحنة,13,d;الصف,14,d;الجمعة,11,d;المنافقون,11,d;التغابن,18,d;الطلاق,12,d;التحريم,12,d;الملك,30,m;القلم,52,m;الحاقة,52,m;المعارج,44,m;نوح,28,m;الجن,28,m;المزمل,20,m;المدثر,56,m;القيامة,40,m;الإنسان,31,d;المرسلات,50,m;النبأ,40,m;النازعات,46,m;عبس,42,m;التكوير,29,m;الانفطار,19,m;المطففين,36,m;الانشقاق,25,m;البروج,22,m;الطارق,17,m;الأعلى,19,m;الغاشية,26,m;الفجر,30,m;البلد,20,m;الشمس,15,m;الليل,21,m;الضحى,11,m;الشرح,8,m;التين,8,m;العلق,19,m;القدر,5,m;البينة,8,d;الزلزلة,8,d;العاديات,11,m;القارعة,11,m;التكاثر,8,m;العصر,3,m;الهمزة,9,m;الفيل,5,m;قريش,4,m;الماعون,7,m;الكوثر,3,m;الكافرون,6,m;النصر,3,d;المسد,5,m;الإخلاص,4,m;الفلق,5,m;الناس,6,m'.split(';').map((x) => { const [n, c, t] = x.split(','); return { n, c: +c, t }; }),
+  JUZ: [[1, 1], [2, 142], [2, 253], [3, 93], [4, 24], [4, 148], [5, 82], [6, 111], [7, 88], [8, 41], [9, 93], [11, 6], [12, 53], [15, 1], [17, 1], [18, 75], [21, 1], [23, 1], [25, 21], [27, 56], [29, 46], [33, 31], [36, 28], [39, 32], [41, 47], [46, 1], [51, 31], [58, 1], [67, 1], [78, 1]],
+  RECITERS: [['ar.husary', 'محمود خليل الحصري (مرتّل)'], ['ar.alafasy', 'مشاري راشد العفاسي'], ['ar.minshawi', 'محمد صديق المنشاوي (مرتّل)'], ['ar.mahermuaiqly', 'ماهر المعيقلي'], ['ar.husarymujawwad', 'محمود خليل الحصري (مجوّد)']],
+  TOTAL: 6236, NEAR_DAYS: 7,
+  _off: null, P: null, audio: null,
+  off(s) { if (!this._off) { this._off = [0]; this.META.forEach((m, i) => this._off.push(this._off[i] + m.c)); } return this._off[s - 1]; },
+  gnum(s, a) { return this.off(s) + a; },
+  name(s) { return this.META[s - 1].n; },
+  ar: (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]),
+  juzOf(s, a) { let j = 1; this.JUZ.forEach(([js, ja], i) => { if (s > js || (s === js && a >= ja)) j = i + 1; }); return j; },
+  defaults: () => ({ v: 1, plan: null, cur: null, mem: {}, log: [], rev: {}, far: { i: 0, d: '', ids: [] }, days: {} }),
+  load() { if (this.P) return this.P; try { this.P = Object.assign(this.defaults(), JSON.parse(localStorage.getItem(this.LS) || '{}')); } catch (e) { this.P = this.defaults(); } return this.P; },
+  save() { try { localStorage.setItem(this.LS, JSON.stringify(this.load())); } catch (e) { UI.toast(t('storage_err'), 'error'); } },
+  reset() { this.P = null; try { localStorage.removeItem(this.LS); } catch (e) {} },
+
+  /* ---------- النص (يُخزَّن محلياً بعد أول تحميل) ---------- */
+  BASMALA: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+  async text(s) {
+    const k = 'pdzq:' + s;
+    try { const c = JSON.parse(localStorage.getItem(k) || 'null'); if (Array.isArray(c) && c.length === this.META[s - 1].c) return c; } catch (e) {}
+    const r = await fetch(`https://api.alquran.cloud/v1/surah/${s}/quran-uthmani`);
+    if (!r.ok) throw new Error('net');
+    const j = await r.json();
+    const out = j.data.ayahs.map((x) => String(x.text).replace(/^﻿/, '').trim());
+    if (s !== 1 && s !== 9 && out[0].startsWith(this.BASMALA)) out[0] = out[0].slice(this.BASMALA.length).trim();
+    try { localStorage.setItem(k, JSON.stringify(out)); } catch (e) { /* مساحة ممتلئة: نعرض بلا تخزين */ }
+    return out;
+  },
+  audioUrl(s, a) { const r = this.load().plan?.reciter || 'ar.husary'; return `https://cdn.islamic.network/quran/audio/128/${r}/${this.gnum(s, a)}.mp3`; },
+
+  /* ---------- الخطة والتسلسل ---------- */
+  nextSurah(s, dir) { let n = s; for (let k = 0; k < 114; k++) { n = dir === 'back' ? (n === 1 ? 114 : n - 1) : (n === 114 ? 1 : n + 1); if ((this.load().mem[n] || 0) < this.META[n - 1].c) return n; } return null; },
+  normCur() {
+    const P = this.load(); if (!P.plan) return null;
+    let c = P.cur;
+    if (!c) return null;
+    if ((P.mem[c.s] || 0) >= this.META[c.s - 1].c) { const n = this.nextSurah(c.s, P.plan.dir); P.cur = c = n ? { s: n, a: (P.mem[n] || 0) + 1 } : null; }
+    else if (c.a <= (P.mem[c.s] || 0)) c.a = (P.mem[c.s] || 0) + 1;
+    return c;
+  },
+  chunk() { const P = this.load(), c = this.normCur(); if (!c) return null; return { s: c.s, a1: c.a, a2: Math.min(this.META[c.s - 1].c, c.a + (P.plan.daily || 5) - 1) }; },
+  memCount() { return Object.entries(this.load().mem).reduce((a, [, k]) => a + k, 0); },
+  memorize(s, a1, a2) {
+    const P = this.load(), d = dayKey();
+    P.mem[s] = Math.max(P.mem[s] || 0, a2);
+    P.log.push({ id: uid(), d, s, a1, a2 });
+    P.days[d] = true;
+    if (P.cur && P.cur.s === s) P.cur.a = a2 + 1;
+    this.normCur(); this.save();
+  },
+  /* سورة محفوظة من قبل: تدخل مباشرة في مراجعة البعيد */
+  markKnown(s, on) {
+    const P = this.load(), c = this.META[s - 1].c;
+    if (on) { P.mem[s] = c; P.log = P.log.filter((x) => x.s !== s); P.log.push({ id: uid(), d: '2000-01-01', s, a1: 1, a2: c, pre: 1 }); }
+    else { delete P.mem[s]; P.log = P.log.filter((x) => x.s !== s); }
+    P.far = { i: 0, d: '', ids: [] }; this.normCur(); this.save();
+  },
+  daysAgo(d) { return Math.round((new Date(dayKey()) - new Date(d)) / 864e5); },
+  near() { const t = dayKey(); return this.load().log.filter((x) => x.d !== t && this.daysAgo(x.d) <= this.NEAR_DAYS).sort((a, b) => b.d.localeCompare(a.d)); },
+  /* البعيد: كل المحفوظ الأقدم من 7 أيام يُقسَّم ليُراجَع كاملاً خلال 7 أيام تقريباً */
+  far() {
+    const P = this.load(), t = dayKey();
+    const old = P.log.filter((x) => this.daysAgo(x.d) > this.NEAR_DAYS).sort((a, b) => (a.s - b.s) || (a.a1 - b.a1));
+    if (!old.length) return [];
+    if (P.far.d === t) return P.far.ids.map((id) => old.find((x) => x.id === id)).filter(Boolean);
+    const total = old.reduce((a, x) => a + (x.a2 - x.a1 + 1), 0), quota = Math.max(10, Math.ceil(total / 7));
+    const ids = []; let sum = 0, i = P.far.i % old.length;
+    for (let k = 0; k < old.length && sum < quota; k++) { const x = old[(i + k) % old.length]; ids.push(x.id); sum += x.a2 - x.a1 + 1; }
+    P.far = { i: (i + ids.length) % old.length, d: t, ids }; this.save();
+    return ids.map((id) => old.find((x) => x.id === id));
+  },
+  reviewed(id) { return (this.load().rev[dayKey()] || []).includes(id); },
+  markReviewed(id, again) {
+    const P = this.load(), t = dayKey();
+    Object.keys(P.rev).forEach((d) => { if (d < t) delete P.rev[d]; });
+    (P.rev[t] = P.rev[t] || []).includes(id) || P.rev[t].push(id);
+    if (again) { const x = P.log.find((y) => y.id === id); if (x && !x.pre) x.d = t; } // أخطأت كثيراً: تعود للقريب
+    this.save();
+  },
+  streak() { const P = this.load(); let n = 0; const d = new Date(); if (!P.days[dayKey(d)]) d.setDate(d.getDate() - 1); while (P.days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); } return n; },
+  rng: (x) => `${x.a1 === 1 && x.a2 === Q.META[x.s - 1].c ? 'كاملة' : `${Q.ar(x.a1)}${x.a2 > x.a1 ? '–' + Q.ar(x.a2) : ''}`}`,
+
+  /* ---------- الواجهة ---------- */
+  view() { return `<div id="qRoot"></div>`; },
+  mount(arg) {
+    const root = $('#qRoot'); if (!root) return;
+    this.stop(); onLeave(() => this.stop());
+    const a = String(arg || '');
+    if (a === 'setup' || !this.load().plan) return this.setup(root);
+    if (a === 'progress') return this.progress(root);
+    if (a.startsWith('r.')) { const [, s, a1, a2, k, id] = a.split('.'); return this.reader(root, +s, +a1, +a2, k || 'n', id); }
+    this.home(root);
+  },
+  setup(root) {
+    const P = this.load(), p = P.plan || { dir: 'back', daily: 5, reciter: 'ar.husary', reps: 3 }, st = P.cur?.s || 114;
+    root.innerHTML = `${pageHead('📖 ' + tr('حفظ القرآن الكريم', 'Mémoriser le Coran'), tr('خطة منظمة: حفظ جديد كل يوم، ومراجعة لا تترك شيئاً يُنسى', 'Un plan : du nouveau chaque jour et une révision qui n’oublie rien'), P.plan ? '#/quran' : '#/home')}
+      <article class="card pad rise q-method"><h3>${tr('كيف تعمل الخطة؟', 'Comment ça marche ?')}</h3>
+        <ol class="support-steps"><li><b>${tr('الحفظ الجديد', 'Nouveau')}</b>: ${tr('مقدار ثابت كل يوم بخطوات واضحة: استماع، قراءة نظراً، تسميع غيباً، ثم ربط بما قبله.', 'une quantité fixe par jour : écoute, lecture, récitation de mémoire, liaison.')}</li>
+        <li><b>${tr('مراجعة القريب', 'Révision proche')}</b>: ${tr('ما حفظته في آخر 7 أيام يُراجَع يومياً حتى يثبت.', 'ce que vous avez appris ces 7 derniers jours, chaque jour.')}</li>
+        <li><b>${tr('مراجعة البعيد', 'Révision lointaine')}</b>: ${tr('كل محفوظك القديم يُقسَّم ويُراجَع كاملاً كل أسبوع تقريباً.', 'tout l’ancien est réparti pour être revu environ chaque semaine.')}</li></ol>
+        <p class="muted sm">${tr('نصيحة: احفظ في وقت ثابت (بعد الفجر مثلاً)، وصلِّ بما حفظت، واقرأ على شيخ أو معلّم متقن ليصحح لك التلاوة.', 'Conseil : un horaire fixe, réciter dans la prière, et faire vérifier sa récitation par un enseignant.')}</p></article>
+      <form class="card pad rise" id="qSet" style="--i:1">
+        <div class="field"><label>${tr('أبدأ (أو أكمل) من سورة', 'Commencer par la sourate')}</label><select class="input" name="s">${this.META.map((m, i) => `<option value="${i + 1}" ${i + 1 === st ? 'selected' : ''}>${this.ar(i + 1)}. ${m.n} (${this.ar(m.c)} ${tr('آية', 'v.')})</option>`).join('')}</select></div>
+        <div class="field"><label>${tr('الاتجاه بعد إتمام السورة', 'Ensuite')}</label><div class="chips" id="qDir">
+          <button type="button" class="chip" data-v="back" aria-pressed="${p.dir === 'back'}">${tr('نحو الأقصر (الناس ← البقرة)', 'Vers les courtes → longues')}</button>
+          <button type="button" class="chip" data-v="fwd" aria-pressed="${p.dir === 'fwd'}">${tr('بترتيب المصحف (الفاتحة ← الناس)', 'Ordre du Mushaf')}</button></div></div>
+        <div class="field"><label>${tr('مقدار الحفظ اليومي', 'Quantité par jour')}</label><div class="chips" id="qDaily">${[3, 5, 7, 10, 15].map((n) => `<button type="button" class="chip" data-v="${n}" aria-pressed="${p.daily === n}">${this.ar(n)} ${tr('آيات', 'versets')}</button>`).join('')}</div>
+          <span class="hint">${tr('ابدأ بمقدار صغير تستطيع الالتزام به يومياً؛ الاستمرار أهم من الكثرة.', 'Mieux vaut peu mais chaque jour.')}</span></div>
+        <div class="field"><label>${tr('القارئ', 'Récitateur')}</label><select class="input" name="r">${this.RECITERS.map(([k, n]) => `<option value="${k}" ${p.reciter === k ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="hint">${tr('الحصري المرتّل مناسب جداً للحفظ لوضوحه وتأنّيه.', 'Al-Husary (murattal) est idéal pour mémoriser.')}</span></div>
+        <div class="field"><label>${tr('تكرار كل آية عند الاستماع', 'Répétitions par verset')}</label><div class="chips" id="qReps">${[1, 3, 5, 7].map((n) => `<button type="button" class="chip" data-v="${n}" aria-pressed="${p.reps === n}">${this.ar(n)}×</button>`).join('')}</div></div>
+        <button class="btn btn-primary btn-block" type="submit">${ic('check', 18)} ${P.plan ? t('save') : tr('ابدأ الخطة', 'Commencer')}</button>
+        <p class="hint" style="margin-top:10px">${tr('هل تحفظ سوراً من قبل؟ بعد البدء افتح «تقدّمي» واضغط على السورة لتضيفها إلى المراجعة.', 'Vous connaissez déjà des sourates ? Ajoutez-les dans « Progression ».')}</p>
+      </form>`;
+    const pick = (id) => root.querySelector(`#${id} [aria-pressed="true"]`)?.dataset.v;
+    root.onclick = (e) => { const b = e.target.closest('.chips [data-v]'); if (b) b.parentElement.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', x === b)); };
+    root.onsubmit = (e) => {
+      e.preventDefault(); const f = new FormData(e.target), s = +f.get('s');
+      P.plan = { dir: pick('qDir') || 'back', daily: +(pick('qDaily') || 5), reciter: String(f.get('r')), reps: +(pick('qReps') || 3), at: P.plan?.at || Date.now() };
+      P.cur = { s, a: (P.mem[s] || 0) + 1 }; this.normCur(); this.save();
+      UI.toast(tr('بارك الله فيك، الخطة جاهزة 🤍', 'Plan prêt 🤍')); if (location.hash === '#/quran') { root.onsubmit = null; this.home(root); scrollTo(0, 0); } else location.hash = '#/quran';
+    };
+  },
+  item(x, kind) {
+    const done = this.reviewed(x.id);
+    return `<a class="q-item ${done ? 'done' : ''}" href="#/quran/r.${x.s}.${x.a1}.${x.a2}.${kind}.${x.id}"><span class="q-sn">${this.ar(x.s)}</span><div><b>${this.name(x.s)}</b><span>${tr('الآيات', 'v.')} ${this.rng(x)}</span></div>${done ? '<span class="good">✓</span>' : ic('chev', 18, 'class="flip"')}</a>`;
+  },
+  home(root) {
+    const P = this.load(), c = this.chunk(), todayDone = !!P.days[dayKey()], near = this.near(), far = this.far(), mc = this.memCount();
+    const pct = Math.round(1000 * mc / this.TOTAL) / 10;
+    root.innerHTML = `${pageHead('📖 ' + tr('حفظ القرآن الكريم', 'Mémoriser le Coran'), tr('وِردك لليوم: حفظ ومراجعة', 'Votre programme du jour'), '#/home')}
+      <section class="q-hero rise"><div><b class="num">${this.ar(mc)}</b><span>${tr('آية محفوظة', 'versets')}</span></div><div><b class="num">${this.ar(pct)}٪</b><span>${tr('من القرآن', 'du Coran')}</span></div><div><b class="num">🔥 ${this.ar(this.streak())}</b><span>${tr('أيام متتالية', 'jours')}</span></div></section>
+      <section class="q-card rise" style="--i:1"><div class="q-ch"><span class="q-tag new">${tr('١ · الحفظ الجديد', '1 · Nouveau')}</span></div>
+        ${!c ? `<p>${tr('ما شاء الله! أتممت حفظ الخطة كاملة. 🤍 واصل المراجعة.', 'Plan terminé ! Continuez la révision.')}</p>`
+          : todayDone ? `<p class="good">✓ ${tr('أتممت حفظ اليوم. بارك الله فيك! غداً:', 'Fait pour aujourd’hui. Demain :')} <b>${this.name(c.s)}</b> ${this.ar(c.a1)}${c.a2 > c.a1 ? '–' + this.ar(c.a2) : ''}</p><a class="btn btn-ghost btn-sm" href="#/quran/r.${c.s}.${c.a1}.${c.a2}.n">${tr('أريد أن أحفظ أكثر اليوم', 'Continuer aujourd’hui')}</a>`
+          : `<h2 class="q-big">${tr('سورة', 'Sourate')} ${this.name(c.s)}</h2><p class="muted">${tr('الآيات', 'Versets')} ${this.ar(c.a1)}${c.a2 > c.a1 ? ' – ' + this.ar(c.a2) : ''} · ${tr('الجزء', 'Juz')} ${this.ar(this.juzOf(c.s, c.a1))}</p><a class="btn btn-gold btn-block" href="#/quran/r.${c.s}.${c.a1}.${c.a2}.n">${ic('play', 17)} ${tr('ابدأ الحفظ', 'Commencer')}</a>`}
+      </section>
+      <section class="q-card rise" style="--i:2"><div class="q-ch"><span class="q-tag near">${tr('٢ · مراجعة القريب', '2 · Révision proche')}</span><small class="muted">${tr('آخر ٧ أيام', '7 derniers jours')}</small></div>
+        ${near.length ? `<div class="q-list">${near.map((x) => this.item(x, 'v')).join('')}</div>` : `<p class="muted sm">${tr('لا يوجد بعد. ما تحفظه اليوم سيظهر هنا من الغد.', 'Rien pour l’instant.')}</p>`}</section>
+      <section class="q-card rise" style="--i:3"><div class="q-ch"><span class="q-tag far">${tr('٣ · مراجعة البعيد', '3 · Révision lointaine')}</span><small class="muted">${tr('دورة أسبوعية', 'cycle hebdo')}</small></div>
+        ${far.length ? `<div class="q-list">${far.map((x) => this.item(x, 'v')).join('')}</div>` : `<p class="muted sm">${tr('محفوظك الأقدم من أسبوع سيدخل هنا تلقائياً.', 'Vos acquis de plus d’une semaine apparaîtront ici.')}</p>`}</section>
+      <div class="row-btns rise" style="--i:4"><a class="btn btn-ghost" href="#/quran/progress">📊 ${tr('تقدّمي', 'Progression')}</a><a class="btn btn-ghost" href="#/quran/setup">⚙️ ${tr('تعديل الخطة', 'Modifier le plan')}</a></div>`;
+  },
+  progress(root) {
+    const P = this.load(), mc = this.memCount();
+    const juzDone = this.JUZ.map(([s, a], i) => { const [s2, a2] = this.JUZ[i + 1] || [115, 1]; let tot = 0, m = 0; for (let k = s; k <= Math.min(114, s2); k++) { const from = k === s ? a : 1, to = k === s2 ? a2 - 1 : this.META[k - 1].c; if (to < from) continue; tot += to - from + 1; m += Math.max(0, Math.min(to, P.mem[k] || 0) - from + 1); } return tot ? m / tot : 0; });
+    root.innerHTML = `${pageHead('📊 ' + tr('تقدّمي في الحفظ', 'Ma progression'), tr('اضغط على أي سورة تحفظها من قبل لإضافتها إلى المراجعة', 'Touchez une sourate déjà connue pour l’ajouter'), '#/quran')}
+      <section class="q-hero rise"><div><b class="num">${this.ar(mc)}</b><span>${tr('آية', 'versets')}</span></div><div><b class="num">${this.ar(juzDone.filter((x) => x >= 1).length)}</b><span>${tr('جزء كامل', 'juz complets')}</span></div><div><b class="num">${this.ar(Object.keys(P.days).length)}</b><span>${tr('يوم حفظ', 'jours')}</span></div></section>
+      <h3 class="q-h3">${tr('الأجزاء', 'Les juz')}</h3>
+      <div class="q-juz rise">${juzDone.map((x, i) => `<div class="q-j" style="--p:${Math.round(x * 100)}%"><b>${this.ar(i + 1)}</b></div>`).join('')}</div>
+      <h3 class="q-h3">${tr('السور', 'Les sourates')}</h3>
+      <div class="q-grid rise">${this.META.map((m, i) => { const k = P.mem[i + 1] || 0, p = Math.round(100 * k / m.c); return `<button type="button" class="q-s ${p >= 100 ? 'full' : p ? 'part' : ''}" data-s="${i + 1}" style="--p:${p}%"><span class="num">${this.ar(i + 1)}</span><b>${m.n}</b><small>${p ? this.ar(p) + '٪' : this.ar(m.c) + ' ' + tr('آية', 'v.')}</small></button>`; }).join('')}</div>`;
+    root.onclick = (e) => {
+      const b = e.target.closest('[data-s]'); if (!b) return; const s = +b.dataset.s, full = (P.mem[s] || 0) >= this.META[s - 1].c;
+      UI.modal({ title: `${tr('سورة', 'Sourate')} ${this.name(s)}`, body: `<p>${full ? tr('هذه السورة محفوظة. هل تريد إزالتها من محفوظك؟', 'Sourate mémorisée. La retirer ?') : tr('هل تحفظ هذه السورة كاملة من قبل؟ ستُضاف إلى مراجعة البعيد.', 'Vous la connaissez déjà ? Elle sera ajoutée à la révision.')}</p>`,
+        actions: [{ label: tr('افتح السورة', 'Ouvrir'), cls: 'btn-ghost', onClick: () => { location.hash = `#/quran/r.${s}.1.${this.META[s - 1].c}.v`; } },
+          { label: full ? tr('إزالة', 'Retirer') : tr('نعم، أحفظها', 'Oui, je la connais'), cls: full ? 'btn-ghost' : 'btn-primary', onClick: () => { this.markKnown(s, !full); this.progress(root); UI.toast(full ? tr('أُزيلت', 'Retirée') : tr('أُضيفت إلى المراجعة ✓', 'Ajoutée ✓')); } }] });
+    };
+  },
+
+  /* ---------- القارئ: حفظ أو مراجعة ---------- */
+  stop() { if (this.audio) { this.audio.pause(); this.audio.src = ''; } this._q = null; $$('.q-ay.playing').forEach((x) => x.classList.remove('playing')); },
+  play(list, reps, onEnd) {
+    this.stop(); const a = this.audio || (this.audio = new Audio()); let i = 0, r = 0; this._q = list;
+    const step = () => {
+      if (this._q !== list) return;
+      if (i >= list.length) { onEnd?.(); return; }
+      const [s, ay] = list[i]; $$('.q-ay').forEach((x) => x.classList.toggle('playing', +x.dataset.a === ay));
+      a.src = this.audioUrl(s, ay); a.play().catch(() => { UI.toast(tr('تعذّر تشغيل التلاوة. تحقق من الاتصال.', 'Lecture impossible. Vérifiez la connexion.'), 'error'); this.stop(); onEnd?.(); });
+    };
+    a.onended = () => { r++; if (r >= reps) { r = 0; i++; } step(); };
+    step();
+  },
+  async reader(root, s, a1, a2, kind, id) {
+    const P = this.load(), isNew = kind === 'n';
+    root.innerHTML = `${pageHead(`${tr('سورة', 'Sourate')} ${this.name(s)}`, `${tr('الآيات', 'Versets')} ${this.ar(a1)}${a2 > a1 ? ' – ' + this.ar(a2) : ''} · ${isNew ? tr('حفظ جديد', 'nouveau') : tr('مراجعة', 'révision')}`, '#/quran')}<div class="en-loading"><span class="spin"></span></div>`;
+    let tx; try { tx = await this.text(s); } catch (e) { root.querySelector('.en-loading').outerHTML = `<div class="card pad"><p>${tr('تعذّر تحميل نص السورة. تحتاج اتصالاً بالإنترنت أول مرة فقط.', 'Impossible de charger le texte (connexion requise la première fois).')}</p></div>`; return; }
+    if (!$('#qRoot')) return;
+    let hide = isNew ? 0 : 2, reps = P.plan?.reps || 3; // 0 ظاهر · 1 أول كلمة · 2 مخفي
+    const steps = [[tr('استمع', 'Écouter'), 3], [tr('اقرأ نظراً', 'Lire'), 5], [tr('سمّع غيباً', 'Réciter'), 3], [tr('اربط بما قبلها', 'Relier'), 1]];
+    const cnt = [0, 0, 0, 0];
+    const ayahs = []; for (let k = a1; k <= a2; k++) ayahs.push(k);
+    const prev = isNew && a1 > 1 ? a1 - 1 : null;
+    const draw = () => {
+      root.innerHTML = `${pageHead(`${tr('سورة', 'Sourate')} ${this.name(s)}`, `${tr('الآيات', 'Versets')} ${this.ar(a1)}${a2 > a1 ? ' – ' + this.ar(a2) : ''} · ${isNew ? tr('حفظ جديد', 'nouveau') : tr('مراجعة', 'révision')}`, '#/quran')}
+        ${isNew ? `<div class="q-steps rise">${steps.map(([l, n], i) => `<button type="button" class="q-step ${cnt[i] >= n ? 'ok' : ''}" data-st="${i}"><span>${this.ar(i + 1)}</span><b>${l}</b><small class="num">${this.ar(cnt[i])}/${this.ar(n)}</small></button>`).join('')}</div>
+          <p class="hint">${tr('اضغط على الخطوة بعد كل مرة تنجزها. في خطوة «سمّع غيباً» استعمل زر الإخفاء.', 'Touchez une étape à chaque répétition. Pour « Réciter », masquez le texte.')}</p>` : `<p class="hint">${tr('النص مخفي: سمّع من حفظك، واضغط على أي آية لتكشفها وتتأكد.', 'Texte masqué : récitez, puis touchez un verset pour vérifier.')}</p>`}
+        <div class="q-tools rise"><button type="button" class="btn btn-primary btn-sm" data-q="play">${ic('play', 16)} ${tr('استمع للمقطع', 'Écouter')}</button><button type="button" class="btn btn-ghost btn-sm" data-q="stop">■</button>
+          <button type="button" class="chip sm" data-q="reps">${tr('تكرار', 'Répéter')} ${this.ar(reps)}×</button>
+          <button type="button" class="chip sm" data-q="hide">${[tr('👁 ظاهر', '👁 Visible'), tr('◐ أول كلمة', '◐ 1er mot'), tr('🙈 مخفي', '🙈 Masqué')][hide]}</button></div>
+        ${s !== 1 && s !== 9 && a1 === 1 ? `<div class="q-basmala">${this.BASMALA}</div>` : ''}
+        <div class="q-text" data-hide="${hide}">
+          ${prev ? `<p class="q-ay prev" data-a="${prev}"><span class="q-w">${esc(tx[prev - 1])}</span> <span class="q-n">﴿${this.ar(prev)}﴾</span></p>` : ''}
+          ${ayahs.map((k) => { const w = tx[k - 1].split(/\s+/); return `<p class="q-ay" data-a="${k}"><span class="q-first">${esc(w[0])}</span><span class="q-w"> ${esc(w.slice(1).join(' '))}</span> <span class="q-n">﴿${this.ar(k)}﴾</span></p>`; }).join('')}
+        </div>
+        <div class="row-btns q-end">${isNew ? `<button type="button" class="btn btn-gold" data-q="done">✓ ${tr('حفظتُها بإذن الله', 'Mémorisé')}</button>` : `<button type="button" class="btn btn-gold" data-q="rev">✓ ${tr('راجعتُها جيداً', 'Bien révisé')}</button><button type="button" class="btn btn-ghost" data-q="again">${tr('أخطأت كثيراً، أعدها للقريب', 'Beaucoup d’erreurs')}</button>`}</div>`;
+    };
+    root.onclick = (e) => {
+      const st = e.target.closest('[data-st]'); if (st) { const i = +st.dataset.st; cnt[i]++; if (i === 0 && cnt[0] === 1) this.play(ayahs.map((k) => [s, k]), reps); if (i === 2 && hide === 0) hide = 2; draw(); return; }
+      const ay = e.target.closest('.q-ay'); if (ay && !e.target.closest('[data-q]')) { if (+root.querySelector('.q-text').dataset.hide) ay.classList.toggle('show'); this.play([[s, +ay.dataset.a]], 1); return; }
+      const b = e.target.closest('[data-q]'); if (!b) return;
+      switch (b.dataset.q) {
+        case 'play': this.play(ayahs.map((k) => [s, k]), reps); break;
+        case 'stop': this.stop(); break;
+        case 'reps': reps = [1, 3, 5, 7][([1, 3, 5, 7].indexOf(reps) + 1) % 4]; this.stop(); draw(); break;
+        case 'hide': hide = (hide + 1) % 3; draw(); break;
+        case 'done': this.memorize(s, a1, a2); this.stop(); UI.confetti(.5); UI.toast(tr('بارك الله في حفظك 🤍 سيظهر في مراجعة القريب غداً', 'Bravo 🤍 À réviser dès demain')); location.hash = '#/quran'; break;
+        case 'rev': case 'again': if (id) this.markReviewed(id, b.dataset.q === 'again'); this.stop(); UI.toast(b.dataset.q === 'again' ? tr('ستعود في مراجعة القريب', 'Elle reviendra en révision proche') : tr('أحسنت 🤍', 'Bravo 🤍')); location.hash = '#/quran'; break;
+      }
+    };
+    draw();
+  }
+};
+
 const Router = {
   current() {
     const [name, arg] = location.hash.replace(/^#\/?/, '').split('/');
@@ -8449,7 +9072,7 @@ const Router = {
     view.classList.remove('view-enter'); void view.offsetWidth; view.classList.add('view-enter');
     if (!keepScroll) window.scrollTo(0, 0);
     // تفعيل تبويب التنقل
-    const navId = name === 'en' || name === 'fr' ? 'tools' : name === 'tool' ? (toolById(arg)?.cat === 'ai' ? 'ai' : 'tools') : ['wallet', 'about', 'privacy', 'support'].includes(name) ? 'settings' : name;
+    const navId = ['en', 'fr', 'de', 'snap', 'words', 'quran'].includes(name) ? 'tools' : name === 'tool' ? (toolById(arg)?.cat === 'ai' ? 'ai' : 'tools') : ['wallet', 'about', 'privacy', 'support', 'aiplan'].includes(name) ? 'settings' : name;
     $$('[data-nav]').forEach((a) => { const on = a.dataset.nav === navId; a.classList.toggle('active', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     // تشغيل الأداة
     if (name === 'tool') {
@@ -8468,6 +9091,10 @@ const Router = {
     if (name === 'settings') App.bindSettings();
     if (name === 'en') { document.title = 'English Academy · Polycop DZ'; EN.mount(arg); }
     if (name === 'fr') { document.title = 'Académie de français · Polycop DZ'; FR.mount(arg); }
+    if (name === 'de') { document.title = 'Deutsch-Akademie · Polycop DZ'; DE.mount(arg); }
+    if (name === 'snap') { document.title = (lang() === 'ar' ? 'صوّر وتعلّم' : 'Photo & mot') + ' · Polycop DZ'; Snap.mount(); }
+    if (name === 'quran') { document.title = (lang() === 'ar' ? 'حفظ القرآن الكريم' : 'Mémoriser le Coran') + ' · Polycop DZ'; Q.mount(arg); }
+    if (name === 'words') { document.title = (lang() === 'ar' ? 'قاموسي' : 'Mon dictionnaire') + ' · Polycop DZ'; Words.mount(); }
   }
 };
 
@@ -8548,7 +9175,7 @@ const App = {
   /* نسخة احتياطية: تصدير */
   exportData() {
     try {
-      const payload = { ...S, enProgress: EN.load(), frProgress: FR.load(), exportedAt: new Date().toISOString(), appVersion: CONFIG.VERSION };
+      const payload = { ...S, enProgress: EN.load(), frProgress: FR.load(), deProgress: DE.load(), words: Words.all(), quran: Q.load(), exportedAt: new Date().toISOString(), appVersion: CONFIG.VERSION };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = `polycop-dz-backup-${dayKey()}.json`;
@@ -8567,7 +9194,8 @@ const App = {
     if (!ok) return;
     if (data.enProgress) { EN.P = Object.assign(EN.defaults(), data.enProgress); EN.save(); }
     if (data.frProgress) { FR.P = Object.assign(FR.defaults(), data.frProgress); FR.save(); }
-    delete data.exportedAt; delete data.appVersion; delete data.enProgress; delete data.frProgress;
+    if (data.deProgress) { DE.P = Object.assign(DE.defaults(), data.deProgress); DE.save(); }
+    delete data.exportedAt; delete data.appVersion; delete data.enProgress; delete data.frProgress; delete data.deProgress; if (Array.isArray(data.words)) { Words._all = data.words; Words.save(); } delete data.words; if (data.quran && typeof data.quran === 'object') { Q.P = Object.assign(Q.defaults(), data.quran); Q.save(); } delete data.quran;
     S = deepMerge(DEFAULT_STATE(), data);
     S.onboarded = true;
     Store.save();
@@ -8577,7 +9205,7 @@ const App = {
   async wipeData() {
     const ok = await UI.confirm({ title: t('wipe_q'), body: t('wipe_desc'), okLabel: t('wipe_btn'), danger: true });
     if (!ok) return;
-    Store.wipe(); AI.clear(); EN.reset(); FR.reset(); try { localStorage.removeItem(EN.LS_CONTENT); localStorage.removeItem(FR.LS_CONTENT); } catch (e) {} location.hash = '#/home'; location.reload();
+    Store.wipe(); AI.clear(); EN.reset(); FR.reset(); DE.reset(); Words.reset(); Q.reset(); try { localStorage.removeItem(EN.LS_CONTENT); localStorage.removeItem(FR.LS_CONTENT); localStorage.removeItem(DE.LS_CONTENT); } catch (e) {} location.hash = '#/home'; location.reload();
   }
 };
 
