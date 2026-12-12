@@ -1332,6 +1332,59 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 .sahbi-full .modes{margin-bottom:6px}
 .md a.md-app{display:inline-flex;align-items:center;gap:4px;padding:1px 10px;border-radius:99px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-weight:700;text-decoration:none;white-space:nowrap}
 .md a.md-app::after{content:"↗";font-size:11px}
+
+.tw.unh{color:#15803D;text-decoration:underline dotted rgba(180,83,9,.6);text-underline-offset:6px}
+[data-theme="dark"] .tw.unh{color:#4ADE80}
+.ts-text[data-show="0"] .m-n{opacity:.9}
+
+/* ===== 📖 المصحف: إطار يحاكي الصفحة ===== */
+.m-paper,.m-page{position:relative;background:linear-gradient(180deg,#FFFDF6,#FBF5E4);color:#1B1A16;border:2px solid #C9A227;border-radius:8px;
+  box-shadow:inset 0 0 0 4px #FFFBEF,inset 0 0 0 5.5px #1F6F5C,inset 0 0 0 8px #FFFBEF,inset 0 0 0 9px #C9A227,0 10px 28px -14px rgba(60,40,0,.35);padding:22px 20px}
+.q-text.m-paper{border-radius:8px;padding:22px 20px}
+.m-paper .q-ay{display:inline;margin:0;padding:0 2px;border-radius:6px}
+.m-paper .q-ay.prev{font-size:1em}
+.m-n{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;padding:0 .1em;margin:0 .12em;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23B8860B'%3E%3Ccircle cx='20' cy='20' r='14.5' stroke-width='1.7'/%3E%3Ccircle cx='20' cy='20' r='11' stroke-width='.8'/%3E%3C/g%3E%3Cg fill='%23B8860B'%3E%3Ccircle cx='20' cy='3' r='2'/%3E%3Ccircle cx='20' cy='37' r='2'/%3E%3Ccircle cx='3' cy='20' r='2'/%3E%3Ccircle cx='37' cy='20' r='2'/%3E%3Ccircle cx='8' cy='8' r='1.4'/%3E%3Ccircle cx='32' cy='8' r='1.4'/%3E%3Ccircle cx='8' cy='32' r='1.4'/%3E%3Ccircle cx='32' cy='32' r='1.4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  color:#7A5800;font-family:Amiri,'Amiri Quran',serif;font-weight:700;font-size:.6em;line-height:1;user-select:none}
+.m-modes{display:flex;flex-wrap:nowrap;gap:6px;justify-content:safe center;overflow-x:auto;scrollbar-width:none;margin:2px -4px 10px;padding:2px 4px}.m-modes::-webkit-scrollbar{display:none}.m-modes .chip{flex:none}
+.m-modes .chip[aria-pressed="true"],.m-tools .chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:transparent}
+.m-nav{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.m-nav .icon-btn{width:46px;height:46px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.m-nav .icon-btn[disabled],.m-bottom .btn[disabled]{opacity:.35}
+.m-where{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.m-where b{font-size:15px}.m-where small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.m-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
+.m-stage{transition:opacity .2s}.m-stage.loading{opacity:.45}
+.m-stage.in-next .m-page{animation:mInN .28s var(--ease,ease)}.m-stage.in-prev .m-page{animation:mInP .28s var(--ease,ease)}
+@keyframes mInN{from{opacity:0;transform:translateX(-24px)}}@keyframes mInP{from{opacity:0;transform:translateX(24px)}}
+[dir="ltr"] .m-stage.in-next .m-page{animation-name:mInP}[dir="ltr"] .m-stage.in-prev .m-page{animation-name:mInN}
+.m-page{max-width:640px;margin:0 auto 16px;padding:18px 20px 12px}
+.m-ph{display:flex;justify-content:space-between;gap:10px;font-family:Amiri,serif;font-size:14px;color:#7A5800;border-bottom:1px solid rgba(201,162,39,.55);padding:0 4px 6px;margin-bottom:6px}
+.m-body{font-family:'Amiri Quran',Amiri,'Traditional Arabic',serif;font-size:calc(clamp(21px,5.6vw,27px) * var(--mfs,1));line-height:2.3;text-align:justify;direction:rtl;word-spacing:.04em}
+.m-ay{cursor:pointer;border-radius:6px;transition:background .2s;-webkit-tap-highlight-color:transparent}
+.m-ay.playing{background:rgba(212,160,23,.24)}.m-ay.sel{background:rgba(31,111,92,.14);box-shadow:0 0 0 2px rgba(31,111,92,.25)}
+.m-sh{display:flex;flex-direction:column;align-items:center;margin:12px 0 4px;padding:6px 10px 4px;border:1.5px solid #C9A227;border-radius:12px;line-height:1.5;
+  background:linear-gradient(90deg,#F1E3B8,#FBF3DA 25%,#FBF3DA 75%,#F1E3B8);box-shadow:inset 0 0 0 3px #FBF3DA,inset 0 0 0 4px rgba(31,111,92,.5)}
+.m-sh span{font-family:Amiri,serif;font-weight:700;font-size:.82em;color:#1F4E43}.m-sh small{font-family:Amiri,serif;font-size:.5em;color:#7A5800}
+.m-bas{text-align:center;margin:2px 0 4px;font-size:.95em}
+.m-rub{color:#B8860B;font-size:.9em}
+.m-pf{display:flex;justify-content:center;margin-top:6px}
+.m-pf span{display:inline-grid;place-items:center;min-width:42px;height:42px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23B8860B'%3E%3Ccircle cx='20' cy='20' r='14.5' stroke-width='1.7'/%3E%3Ccircle cx='20' cy='20' r='11' stroke-width='.8'/%3E%3C/g%3E%3Cg fill='%23B8860B'%3E%3Ccircle cx='20' cy='3' r='2'/%3E%3Ccircle cx='20' cy='37' r='2'/%3E%3Ccircle cx='3' cy='20' r='2'/%3E%3Ccircle cx='37' cy='20' r='2'/%3E%3Ccircle cx='8' cy='8' r='1.4'/%3E%3Ccircle cx='32' cy='8' r='1.4'/%3E%3Ccircle cx='8' cy='32' r='1.4'/%3E%3Ccircle cx='32' cy='32' r='1.4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;color:#7A5800;font-family:Amiri,serif;font-weight:700;font-size:14px}
+@media (min-width:880px){.m-stage.spread{display:grid;grid-template-columns:1fr 1fr;gap:0;direction:rtl;max-width:1180px;margin:0 auto}
+  .m-stage.spread .m-page{max-width:none;margin:0 0 16px;border-radius:0}
+  .m-stage.spread .m-page:nth-child(odd){border-radius:10px 0 0 10px;border-inline-end-width:1px}
+  .m-stage.spread .m-page:nth-child(even){border-radius:0 10px 10px 0;border-inline-start-width:1px}
+  .m-stage.spread .m-page:only-child{border-radius:10px}}
+.m-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px}
+.m-sel{position:fixed;inset-inline:12px;bottom:calc(var(--nav-h,64px) + 12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow-lg,0 12px 30px -10px rgba(0,0,0,.3));max-width:640px;margin:0 auto}
+.m-sel[hidden]{display:none}.m-sel div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.m-open{display:inline-flex;margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--brand)}
+.m-entry{margin-top:12px}
+[data-theme="dark"] .m-paper,[data-theme="dark"] .m-page{background:linear-gradient(180deg,#1C1A12,#17150E);color:#EFE8D4;border-color:#A8861F;
+  box-shadow:inset 0 0 0 4px #1C1A12,inset 0 0 0 5.5px #2C8C73,inset 0 0 0 8px #1C1A12,inset 0 0 0 9px #A8861F,0 10px 28px -14px rgba(0,0,0,.6)}
+[data-theme="dark"] .m-sh{background:linear-gradient(90deg,#3A3017,#2A2412 25%,#2A2412 75%,#3A3017);box-shadow:inset 0 0 0 3px #2A2412,inset 0 0 0 4px rgba(44,140,115,.6)}
+[data-theme="dark"] .m-sh span{color:#9FE3CF}[data-theme="dark"] .m-ph,[data-theme="dark"] .m-n,[data-theme="dark"] .m-pf span,[data-theme="dark"] .m-sh small{color:#E2C46A}
+[data-theme="dark"] .tw.ok{color:#4ADE80}
 </style>
 </head>
 <body>
@@ -1411,7 +1464,7 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 
 /* ===== 1. الإعدادات العامة ===== */
 const CONFIG = {
-  VERSION: '4.3.0',
+  VERSION: '4.4.0',
   // رقم RIP (بريد الجزائر / بريدي موب) لصفحة «ادعم المشروع»: 20 رقماً بالضبط، وإلا لن يظهر قسم التحويل
   SUPPORT_RIP: '00799999004265664640',
   /* 🔔 رابط خادم الإشعارات (Cloudflare Worker المجاني — انظر push-worker.js و PUSH-SETUP.md).
@@ -4975,6 +5028,7 @@ const Q = {
     this.stop(); onLeave(() => this.stop());
     const a = String(arg || '');
     if (['page', 'rub'].includes(this.load().plan?.unit) && !this.refs) { root.innerHTML = '<div class="en-loading"><span class="spin"></span></div>'; await this.ensureRefs(); if (!$('#qRoot')) return; }
+    if (a === 'm' || a.startsWith('m.')) return this.mushaf(root, a);
     if (a === 'setup' || !this.load().plan) return this.setup(root);
     if (a === 'progress') return this.progress(root);
     if (a.startsWith('r.')) { const [, s, a1, a2, k, id] = a.split('.'); return this.reader(root, +s, +a1, +a2, k || 'n', id); }
@@ -5011,6 +5065,7 @@ const Q = {
           <span class="hint">${tr('آية بآية: تكرّر كل آية ثم تنتقل · المقطع كاملاً: تكرّر كل ما حدّدته · تراكمي: آية ثم تربطها بما قبلها (١، ٢، ١–٢، ٣، ١–٣…)', 'Verset par verset · Passage entier · Cumulatif (1, 2, 1–2, 3, 1–3…)')}</span></div>
         <div class="field"><label>${tr('عدد مرات التكرار', 'Nombre de répétitions')}</label><div class="chips" id="qReps">${[1, 3, 5, 7, 10].map((n) => `<button type="button" class="chip" data-v="${n}" aria-pressed="${p.reps === n}">${this.ar(n)}×</button>`).join('')}</div></div>
         <button class="btn btn-primary btn-block" type="submit">${ic('check', 18)} ${P.plan ? t('save') : tr('ابدأ الخطة', 'Commencer')}</button>
+        <a class="q-sheikh m-entry" href="#/quran/m"><span>📖</span><div><b>${tr('تصفّح المصحف', 'Parcourir le Mushaf')}</b><small>${tr('صفحة، صفحتان، حزب، جزء أو سورة', 'Page, double page, hizb, juz…')}</small></div>${ic('chev', 18, 'class="flip"')}</a>
         <p class="hint" style="margin-top:10px">${tr('هل تحفظ سوراً من قبل؟ بعد البدء افتح «تقدّمي» واضغط على السورة لتضيفها إلى المراجعة.', 'Vous connaissez déjà des sourates ? Ajoutez-les dans « Progression ».')}</p>
       </form>`;
     const hint = () => { const u = root.querySelector('#qUnit [aria-pressed="true"]')?.dataset.v; root.querySelector('#qUnitHint').textContent = u === 'surah' ? tr('مناسب للسور القصيرة. للسور الطويلة (كالبقرة) اختر صفحة أو ربع حزب.', 'Idéal pour les courtes sourates ; pour les longues, choisissez page ou quart.') : u === 'page' || u === 'rub' ? tr('حسب تقسيم مصحف المدينة (604 صفحة، 240 ربعاً). لا يتجاوز المقطع نهاية السورة.', 'Selon le Mushaf de Médine (604 pages, 240 quarts), sans dépasser la sourate.') : tr('ابدأ بمقدار صغير تستطيع الالتزام به يومياً؛ الاستمرار أهم من الكثرة.', 'Mieux vaut peu mais chaque jour.'); };
@@ -5055,6 +5110,7 @@ const Q = {
         ${up.length ? `<p class="muted sm q-up">${tr('القادم', 'À venir')}: ${up.map((y) => `${this.name(y.x.s)} ${this.ar(y.x.a1)}${y.x.a2 > y.x.a1 ? '–' + this.ar(y.x.a2) : ''} (${y.in === 1 ? tr('غداً', 'demain') : tr(`بعد ${this.ar(y.in)} أيام`, `dans ${y.in} j`)})`).join(' · ')}</p>` : ''}</section>
       <section class="q-card rise" style="--i:3"><div class="q-ch"><span class="q-tag far">${tr('٣ · مراجعة البعيد', '3 · Révision lointaine')}</span><small class="muted">${tr('دورة أسبوعية', 'cycle hebdo')}</small></div>
         ${far.length ? `<div class="q-list">${far.map((x) => this.item(x, 'v')).join('')}</div>` : `<p class="muted sm">${tr('محفوظك الأقدم من أسبوع سيدخل هنا تلقائياً.', 'Vos acquis de plus d’une semaine apparaîtront ici.')}</p>`}</section>
+      <a class="q-sheikh m-entry rise" style="--i:4" href="#/quran/m"><span>📖</span><div><b>${tr('المصحف الشريف', 'Le Mushaf')}</b><small>${(() => { const v = this.vstate(), pg = this.pageOf(v.s, v.a); return localStorage.getItem('pdzq:view') ? tr(`أكمل من ${this.name(v.s)}${pg ? ' · صفحة ' + this.ar(pg) : ''}`, `Reprendre : ${this.name(v.s)}${pg ? ' · p. ' + pg : ''}`) : tr('تصفّح بالصفحة أو الصفحتين أو الحزب أو الجزء', 'Par page, double page, hizb, juz…'); })()}</small></div>${ic('chev', 18, 'class="flip"')}</a>
       <div class="row-btns rise" style="--i:4"><a class="btn btn-ghost" href="#/quran/progress">📊 ${tr('تقدّمي', 'Progression')}</a><a class="btn btn-ghost" href="#/quran/setup">⚙️ ${tr('تعديل الخطة', 'Modifier le plan')}</a></div>`;
   },
   progress(root) {
@@ -5075,7 +5131,7 @@ const Q = {
   },
 
   /* ---------- القارئ: حفظ أو مراجعة ---------- */
-  stop() { clearTimeout(this._t); if (this.audio) { this.audio.pause(); this.audio.src = ''; } this._q = null; $$('.q-ay.playing').forEach((x) => x.classList.remove('playing')); const n = $('#qNow'); if (n) { n.textContent = ''; n.hidden = true; } },
+  stop() { clearTimeout(this._t); if (this.audio) { this.audio.pause(); this.audio.src = ''; } this._q = null; $$('.q-ay.playing,.m-ay.playing').forEach((x) => x.classList.remove('playing')); const n = $('#qNow'); if (n) { n.textContent = ''; n.hidden = true; } },
   /* تسلسل التشغيل حسب طريقة التكرار */
   seq(list, reps, mode) {
     const out = [], A = (x) => this.ar(x[1]), R = (arr, lbl) => { for (let r = 1; r <= reps; r++) arr.forEach((x) => out.push({ x, lbl: `${lbl} · ${this.ar(r)}/${this.ar(reps)}` })); };
@@ -5089,8 +5145,9 @@ const Q = {
     const now = (t) => { const n = $('#qNow'); if (n) { n.textContent = t; n.hidden = !t; } };
     const step = () => {
       if (this._q !== seq) return;
-      if (i >= seq.length) { now(''); $$('.q-ay.playing').forEach((x) => x.classList.remove('playing')); onEnd?.(); return; }
+      if (i >= seq.length) { now(''); $$('.q-ay.playing,.m-ay.playing').forEach((x) => x.classList.remove('playing')); onEnd?.(); return; }
       const { x: [s, ay], lbl } = seq[i]; $$('.q-ay').forEach((x) => x.classList.toggle('playing', +x.dataset.a === ay));
+      $$('.m-ay').forEach((x) => { const on = +x.dataset.s === s && +x.dataset.a === ay; x.classList.toggle('playing', on); if (on) x.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
       if (seq.length > 1) now('🔁 ' + lbl);
       a.src = this.audioUrl(s, ay); a.play().catch(() => { UI.toast(tr('تعذّر تشغيل التلاوة. تحقق من الاتصال.', 'Lecture impossible. Vérifiez la connexion.'), 'error'); this.stop(); onEnd?.(); });
     };
@@ -5105,7 +5162,8 @@ const Q = {
   },
   /* =====================================================================
      🎙 التسميع على الشيخ: يستمع لتلاوتك من الحفظ ويقارنها بنص المصحف كلمة بكلمة
-     - التعرّف الصوتي من المتصفح (Chrome/Edge/Safari) مباشرة، أو Gemini كبديل (تسجيل ثم تصحيح)
+     - يتقدّم مع النتائج المؤقتة فوراً (لا ينتظر نهاية الجملة) فيواكب سرعتك
+     - إذا سبقته أو فات المتعرّف كلمات، يلحق بك ولا يحسبها خطأ (الوضع المرن)
      ===================================================================== */
   norm(w) {
     return String(w || '')
@@ -5119,47 +5177,51 @@ const Q = {
     for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
     return prev[n];
   },
-  same(a, b) {
+  same(a, b, loose) {
     if (!a || !b) return false; if (a === b) return true;
     const d = this.lev(a, b), L = Math.max(a.length, b.length);
-    return L <= 3 ? d <= 1 && Math.min(a.length, b.length) >= 2 : d / L <= 0.34;
+    if (L <= 3) return d <= 1 && Math.min(a.length, b.length) >= 2;
+    return d / L <= (loose ? 0.38 : 0.34);
   },
-  /* يطابق كلمات مسموعة جديدة مع النص المتوقع؛ يُرجع حالة جديدة (بدون تعديل القديمة) */
+  /* marks: 0 لم يُقرأ · 1 صحيح · 2 خطأ · 3 أسقطها · 4 صُحّح بعد خطأ · 5 لم تُسمع بوضوح (لا تُحسب خطأ) */
   match(st0, heard, E, opt = {}) {
-    const st = { pos: st0.pos, marks: st0.marks.slice(), tries: st0.tries, errs: st0.errs.slice(), events: [] };
+    const st = { pos: st0.pos, marks: st0.marks.slice(), tries: st0.tries, miss: st0.miss || 0, missW: st0.missW || '', errs: st0.errs.slice(), events: [] };
+    const strict = !!opt.strict, soft = !!opt.soft, loose = !strict;
     const OPEN = this._open || (this._open = new Set('أعوذ بالله من الشيطان الرجيم بسم الله الرحمن الرحيم'.split(' ').map((x) => this.norm(x))));
+    const ok = (p, n = 1) => { for (let q = p; q < p + n; q++) st.marks[q] = st.marks[q] === 2 ? 4 : 1; st.pos = p + n; st.tries = 0; st.miss = 0; st.missW = ''; };
+    const passOver = (p, j) => {
+      // قلتَ كلمة مختلفة مكان كلمة واحدة ثم أكملت: هذا خطأ حقيقي (وليس كلمة فاتت الميكروفون)
+      if (!strict && !soft && st.miss > 0 && j === 1 && st.missW.length >= 3) { st.marks[p] = 2; st.errs.push({ i: p, t: 'wrong', h: st.missW }); st.events.push({ t: 'open', i: p }); return; }
+      for (let q = p; q < p + j; q++) { if (strict) { st.marks[q] = 3; st.errs.push({ i: q, t: 'skip' }); } else if (!st.marks[q]) st.marks[q] = 5; } if (strict && !soft) st.events.push({ t: 'skip', i: p }); };
     for (let k = 0; k < heard.length && st.pos < E.length; k++) {
       const w = heard[k]; if (!w) continue;
-      const p = st.pos, e0 = E[p].n;
-      // الاستعاذة والبسملة قبل أول كلمة
-      if (p === 0 && OPEN.has(w) && !this.same(w, e0)) continue;
-      if (this.same(w, e0)) { st.marks[p] = st.marks[p] === 2 ? 4 : 1; st.pos++; st.tries = 0; continue; }
-      // التعرّف دمج كلمتين أو فصل كلمة
-      if (p + 1 < E.length && this.same(w, e0 + E[p + 1].n)) { st.marks[p] = st.marks[p + 1] = 1; st.pos += 2; st.tries = 0; continue; }
-      if (k + 1 < heard.length && this.same(w + heard[k + 1], e0)) { st.marks[p] = 1; st.pos++; st.tries = 0; k++; continue; }
-      // تكرار كلمة سابقة (يعيد الحافظ) → نتجاهل
-      if (p > 0 && (this.same(w, E[p - 1].n) || (p > 1 && this.same(w, E[p - 2].n)))) continue;
-      // الاستعاذة والبسملة في البداية
-      if (p === 0 && OPEN.has(w)) continue;
-      // أسقط كلمة أو كلمتين
+      const p = st.pos, e0 = E[p].n, nx = heard[k + 1];
+      if (p === 0 && OPEN.has(w) && w !== e0) continue;
+      if (this.same(w, e0, loose)) { ok(p); continue; }
+      // دمج أو فصل كلمتين
+      if (p + 1 < E.length && this.same(w, e0 + E[p + 1].n, loose)) { ok(p, 2); continue; }
+      if (nx && this.same(w + nx, e0, loose)) { ok(p); k++; continue; }
+      // إعادة كلمات سابقة → نتجاهل
+      if ([1, 2, 3].some((b) => p - b >= 0 && this.same(w, E[p - b].n, loose))) continue;
+      // سبقتَ المتعرّف أو فاتته كلمات: نبحث عن موضعك في الكلمات القادمة
       let jumped = false;
-      for (let j = 1; j <= 2 && p + j < E.length; j++) {
-        if (this.same(w, E[p + j].n) && (j === 1 || E[p + j].n.length > 2)) {
-          for (let q = p; q < p + j; q++) { st.marks[q] = 3; st.errs.push({ i: q, t: 'skip' }); }
-          st.marks[p + j] = 1; st.pos = p + j + 1; st.tries = 0; st.events.push({ t: 'skip', i: p }); jumped = true; break;
-        }
-      }
-      // تجاوز عدة كلمات: نتأكد بكلمتين متتاليتين
-      for (let j = 3; !jumped && j <= 6 && p + j + 1 < E.length; j++) {
-        if (k + 1 < heard.length && this.same(w, E[p + j].n) && this.same(heard[k + 1], E[p + j + 1].n)) {
-          for (let q = p; q < p + j; q++) { st.marks[q] = 3; st.errs.push({ i: q, t: 'skip' }); }
-          st.marks[p + j] = st.marks[p + j + 1] = 1; st.pos = p + j + 2; st.tries = 0; st.events.push({ t: 'skip', i: p }); jumped = true; k++;
+      const maxJ = strict ? 6 : 12;
+      for (let j = 1; j <= maxJ && p + j < E.length; j++) {
+        if (!this.same(w, E[p + j].n, loose)) continue;
+        const confirmed = nx && p + j + 1 < E.length && this.same(nx, E[p + j + 1].n, loose);
+        const unique = w.length >= 4 && !E.slice(p, p + j).some((x) => this.same(w, x.n, loose));
+        if (j <= 2 || confirmed || (unique && j <= 6)) {
+          passOver(p, j);
+          if (confirmed) { ok(p + j, 2); k++; } else ok(p + j);
+          jumped = true; break;
         }
       }
       if (jumped) continue;
-      // كلمة خاطئة: الشيخ يوقفك. المحاولة الثانية الخاطئة → يفتح عليك ويكمل
-      st.tries++;
-      if (st.tries >= 2 || opt.lenient) { st.marks[p] = 2; st.errs.push({ i: p, t: 'wrong', h: w }); st.pos++; st.tries = 0; st.events.push({ t: 'open', i: p }); }
+      if (soft) continue; // النتائج المؤقتة لا تُسجّل أخطاء أبداً
+      // كلمة غير مطابقة
+      if (!strict) { st.miss++; st.missW = w; if (st.miss < 3) continue; } // في الوضع المرن: نتحمّل كلمتين غير مفهومتين
+      st.miss = 0; st.missW = ''; st.tries++;
+      if (st.tries >= 2) { st.marks[p] = 2; st.errs.push({ i: p, t: 'wrong', h: w }); st.pos++; st.tries = 0; st.events.push({ t: 'open', i: p }); }
       else { st.marks[p] = 2; st.events.push({ t: 'wrong', i: p }); }
     }
     return st;
@@ -5171,65 +5233,90 @@ const Q = {
     if (!$('#qRoot')) return;
     const E = []; for (let a = a1; a <= a2; a++) tx[a - 1].split(/\s+/).filter(Boolean).forEach((w, j, arr) => { const n = this.norm(w); if (n) E.push({ w, n, a, last: j === arr.length - 1 }); else if (E.length) E[E.length - 1].w += ' ' + w; });
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, canAI = AI.hasKey() && !!window.MediaRecorder;
-    const fresh = () => ({ pos: 0, marks: E.map(() => 0), tries: 0, errs: [], events: [] });
-    let st = fresh(), view = st, rec = null, on = false, show = false, interim = '', mr = null, chunks = [], aiBusy = false, startedAt = 0;
+    const fresh = () => ({ pos: 0, marks: E.map(() => 0), tries: 0, miss: 0, errs: [], events: [] });
+    let st = fresh(), view = st, rec = null, on = false, show = false, interim = '', mr = null, chunks = [], aiBusy = false, doneTxt = {}, lastPos = -1;
+    let strict = localStorage.getItem('pdzq:strict') === '1';
     onLeave(() => { on = false; try { rec?.abort(); } catch (e) {} try { mr?.stop(); } catch (e) {} });
     const beep = () => { try { navigator.vibrate?.([120, 60, 120]); const C = this._ac || (this._ac = new (window.AudioContext || window.webkitAudioContext)()); const o = C.createOscillator(), g = C.createGain(); o.frequency.value = 330; g.gain.setValueAtTime(.18, C.currentTime); g.gain.exponentialRampToValueAtTime(.001, C.currentTime + .35); o.connect(g).connect(C.destination); o.start(); o.stop(C.currentTime + .36); } catch (e) {} };
     const msg = (t, cls = '') => { const m = root.querySelector('#tsMsg'); if (m) { m.className = 'ts-msg ' + cls; m.innerHTML = t; } };
-    const words = () => { let html = '', lastA = 0; E.forEach((x, i) => { const mk = view.marks[i], cls = ['p', 'ok', 'err', 'skip', 'fix'][mk] + (i === view.pos && on ? ' cur' : ''); html += `<span class="tw ${cls}" data-i="${i}">${esc(x.w)}</span> `; if (x.last) html += `<span class="q-n">﴿${this.ar(x.a)}﴾</span> `; lastA = x.a; }); return html; };
-    const paint = () => { const t = root.querySelector('#tsText'); if (t) { t.innerHTML = words(); t.dataset.show = show ? 1 : 0; root.querySelector('.tw.cur')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } const pr = root.querySelector('#tsProg'); if (pr) pr.style.setProperty('--p', Math.round(100 * view.pos / E.length) + '%'); const h = root.querySelector('#tsHeard'); if (h) h.textContent = interim; };
+    const CLS = ['p', 'ok', 'err', 'skip', 'fix', 'unh'];
+    const words = () => { let html = ''; E.forEach((x, i) => { html += `<span class="tw p" data-i="${i}">${esc(x.w)}</span> `; if (x.last) html += `<span class="m-n">${this.ar(x.a)}</span> `; }); return html; };
+    let spans = [];
+    /* تحديث خفيف: نغيّر فقط الكلمات التي تبدّلت حالتها (سريع حتى في المقاطع الطويلة) */
+    const paint = () => {
+      const t = root.querySelector('#tsText'); if (!t) return;
+      if (spans.length !== E.length) spans = [...t.querySelectorAll('.tw')];
+      t.dataset.show = show ? 1 : 0;
+      for (let i = 0; i < E.length; i++) { const c = 'tw ' + CLS[view.marks[i]] + (i === view.pos && on ? ' cur' : ''); if (spans[i].className !== c) spans[i].className = c; }
+      if (view.pos !== lastPos) { lastPos = view.pos; spans[Math.min(view.pos, E.length - 1)]?.scrollIntoView({ block: 'nearest' }); const pr = root.querySelector('#tsProg'); if (pr) pr.style.setProperty('--p', Math.round(100 * view.pos / E.length) + '%'); }
+      const h = root.querySelector('#tsHeard'); if (h) h.textContent = interim;
+    };
     const draw = () => {
+      spans = []; lastPos = -1;
       root.innerHTML = `${head()}
         <div class="ts-card card rise">
           <div class="ts-top"><div class="ts-prog" id="tsProg"><i></i></div>
-            <button type="button" class="chip sm" data-ts="show" aria-pressed="${show}">${show ? tr('👁 النص ظاهر', '👁 Texte visible') : tr('🙈 النص مخفي', '🙈 Texte masqué')}</button></div>
-          <div class="ts-text q-text" id="tsText" data-show="${show ? 1 : 0}"></div>
-          <div class="ts-msg" id="tsMsg">${SR ? tr('اضغط على الميكروفون، ثم اقرأ من حفظك بتمهّل ووضوح. ستظهر كل كلمة صحيحة باللون الأخضر.', 'Touchez le micro puis récitez lentement. Chaque mot juste apparaît en vert.') : canAI ? tr('متصفحك لا يدعم التعرّف المباشر — سنسجّل تلاوتك ثم يصحّحها الذكاء الاصطناعي.', 'Reconnaissance directe indisponible : enregistrement puis correction par l’IA.') : tr('متصفحك لا يدعم التعرّف على الصوت. استعمل Chrome أو Safari، أو أضف مفتاح Gemini في صاحبي.', 'Navigateur non compatible : utilisez Chrome/Safari ou ajoutez une clé Gemini.')}</div>
+            <button type="button" class="chip sm" data-ts="strict" aria-pressed="${strict}" title="${tr('المرن يتجاهل الكلمات التي لم يلتقطها الميكروفون', 'Souple : ignore les mots non captés')}">${strict ? tr('🎯 دقيق', '🎯 Strict') : tr('🌿 مرن', '🌿 Souple')}</button>
+            <button type="button" class="chip sm" data-ts="show" aria-pressed="${show}">${show ? tr('👁 ظاهر', '👁 Visible') : tr('🙈 مخفي', '🙈 Masqué')}</button></div>
+          <div class="ts-text m-paper" id="tsText" data-show="${show ? 1 : 0}">${words()}</div>
+          <div class="ts-msg" id="tsMsg">${SR ? tr('اضغط على الميكروفون واقرأ من حفظك بسرعتك العادية. كل كلمة صحيحة تظهر بالأخضر.', 'Touchez le micro et récitez à votre rythme. Chaque mot juste apparaît en vert.') : canAI ? tr('متصفحك لا يدعم التعرّف المباشر — سنسجّل تلاوتك ثم يصحّحها الذكاء الاصطناعي.', 'Reconnaissance directe indisponible : enregistrement puis correction par l’IA.') : tr('متصفحك لا يدعم التعرّف على الصوت. استعمل Chrome أو Safari، أو أضف مفتاح Gemini في صاحبي.', 'Navigateur non compatible : utilisez Chrome/Safari ou ajoutez une clé Gemini.')}</div>
           <div class="ts-heard" id="tsHeard" dir="rtl"></div>
           <div class="ts-ctrl">
             <button type="button" class="btn btn-ghost btn-sm" data-ts="hint" ${on ? '' : 'disabled'}>💡 ${tr('افتح عليّ', 'Souffle-moi')}</button>
             <button type="button" class="ts-mic ${on ? 'on' : ''}" data-ts="mic" aria-label="${tr('ابدأ/أوقف', 'Démarrer/arrêter')}" ${!SR && !canAI ? 'disabled' : ''}>${aiBusy ? '<span class="spin"></span>' : ic('mic', 30)}</button>
             <button type="button" class="btn btn-ghost btn-sm" data-ts="reset">↺ ${tr('من البداية', 'Recommencer')}</button></div>
         </div>
-        <p class="hint ts-tip">${tr('نصيحة: اقرأ بصوت واضح في مكان هادئ، وتوقّف قليلاً بين الآيات. التعرّف الآلي ليس معصوماً؛ فإن نبّهك على كلمة قرأتها صحيحة أعدها بوضوح.', 'Astuce : lieu calme, voix claire, petite pause entre les versets. La reconnaissance n’est pas infaillible.')}</p>`;
+        <p class="hint ts-tip">${strict ? tr('الوضع الدقيق: كل كلمة لم يسمعها يحسبها إسقاطاً. مناسب للتسميع الهادئ المتمهّل.', 'Mode strict : tout mot non entendu compte comme oubli.') : tr('الوضع المرن: إذا سبقتَ الميكروفون أو لم يلتقط كلمة، يلحق بك ولا يحسبها خطأ. ينبّهك فقط عند كلمة مختلفة فعلاً.', 'Mode souple : si vous allez plus vite que le micro, il vous suit sans compter d’erreur.')}</p>`;
       paint();
     };
     const finish = () => {
       on = false; try { rec?.stop(); } catch (e) {}
-      const ok = view.marks.filter((m) => m === 1).length, pct = Math.round(100 * ok / E.length), errs = view.errs.filter((x, i, a) => a.findIndex((y) => y.i === x.i) === i);
+      const ok = view.marks.filter((m) => m === 1).length, unh = view.marks.filter((m) => m === 5).length, pct = Math.round(100 * (ok + unh) / E.length), errs = view.errs.filter((x, i, a) => a.findIndex((y) => y.i === x.i) === i);
       const P = this.load(); P.tasmee = P.tasmee || []; P.tasmee.unshift({ s, a1, a2, pct, e: errs.length, at: Date.now() }); P.tasmee = P.tasmee.slice(0, 60); this.save();
-      if (pct >= 90) UI.confetti(.6);
-      const grade = pct >= 97 ? tr('ممتاز، حفظ متقن 🌟', 'Excellent 🌟') : pct >= 85 ? tr('جيد جداً، ثبّت مواضع الخطأ', 'Très bien') : pct >= 70 ? tr('جيد، يحتاج مراجعة', 'Bien, à revoir') : tr('يحتاج إعادة حفظ لهذا المقطع', 'À remémoriser');
+      if (pct >= 90 && errs.length <= 1) UI.confetti(.6);
+      const grade = errs.length === 0 && pct >= 95 ? tr('ممتاز، حفظ متقن 🌟', 'Excellent 🌟') : errs.length <= 2 ? tr('جيد جداً، ثبّت مواضع الخطأ', 'Très bien') : errs.length <= 5 ? tr('جيد، يحتاج مراجعة', 'Bien, à revoir') : tr('يحتاج إعادة حفظ لهذا المقطع', 'À remémoriser');
       root.innerHTML = `${head()}
         <section class="card pad rise ts-res"><div class="ts-score" style="--p:${pct}%"><b class="num">${this.ar(pct)}٪</b></div><h2>${grade}</h2>
-          <p class="muted">${tr(`${this.ar(ok)} كلمة صحيحة من ${this.ar(E.length)} · ${this.ar(errs.length)} موضع خطأ`, `${ok}/${E.length} mots justes · ${errs.length} erreur(s)`)}</p></section>
+          <p class="muted">${tr(`${this.ar(ok)} كلمة صحيحة من ${this.ar(E.length)} · ${this.ar(errs.length)} موضع خطأ${unh ? ` · ${this.ar(unh)} لم تُسمع بوضوح` : ''}`, `${ok}/${E.length} mots justes · ${errs.length} erreur(s)${unh ? ` · ${unh} non captés` : ''}`)}</p></section>
         ${errs.length ? `<h3 class="q-h3">${tr('مواضع الخطأ', 'Erreurs')}</h3><div class="card list rise ts-errs">${errs.map((x) => { const e = E[x.i]; return `<div class="row"><span class="ri">${x.t === 'skip' ? '⤼' : x.t === 'hint' ? '💡' : '✗'}</span><div class="rt"><b class="ts-w">${esc(e.w)}</b><span>${tr('آية', 'v.')} ${this.ar(e.a)} · ${x.t === 'skip' ? tr('أسقطتها', 'oublié') : x.t === 'hint' ? tr('فُتح عليك', 'soufflé') : x.h ? tr('سُمعت', 'entendu') + ' «' + esc(x.h) + '»' : tr('خطأ', 'erreur')}</span></div><button type="button" class="icon-btn" data-ts="hear" data-a="${e.a}">🔊</button></div>`; }).join('')}</div>` : ''}
+        ${unh ? `<p class="hint" style="margin-top:10px">${tr('الكلمات التي لم تُسمع بوضوح تظهر بخط منقّط في النص، ولا تُحسب أخطاء. إن أردت تدقيقها اختر الوضع «دقيق».', 'Les mots non captés sont soulignés en pointillé et ne comptent pas comme erreurs.')}</p>` : ''}
         <div class="row-btns q-end"><button type="button" class="btn btn-gold" data-ts="again">↺ ${tr('سمّع مرة أخرى', 'Recommencer')}</button><a class="btn btn-ghost" href="#/quran/r.${s}.${a1}.${a2}.v">${tr('راجع المقطع', 'Revoir le passage')}</a></div>`;
     };
-    const apply = (heardText, final) => {
-      const hw = String(heardText).split(/\s+/).map((w) => this.norm(w)).filter(Boolean);
-      const ns = this.match(st, hw, E);
-      if (final) {
-        const ev = ns.events.pop(); st = ns; st.events = [];
-        if (ev?.t === 'wrong') { beep(); msg(`⚠️ ${tr('توقّف! هناك خطأ — أعد قراءة الكلمة', 'Stop ! Erreur — relisez le mot')}`, 'bad'); }
-        else if (ev?.t === 'open') { beep(); msg(`💡 ${tr('الصواب:', 'Correct :')} <b class="ts-w">${esc(E[ev.i].w)}</b>`, 'bad'); }
-        else if (ev?.t === 'skip') { beep(); msg(`⤼ ${tr('أسقطت:', 'Oublié :')} <b class="ts-w">${esc(E[ev.i].w)}</b>`, 'warn'); }
-        else if (hw.length) msg(`✓ ${tr('أحسنت، واصل', 'Bien, continuez')}`, 'good');
-      }
-      view = ns; paint();
-      if (st.pos >= E.length) setTimeout(finish, 500);
+    const say = (ev) => {
+      if (!ev) return;
+      if (ev.t === 'wrong') { beep(); msg(`⚠️ ${tr('توقّف! هناك خطأ — أعد قراءة الكلمة', 'Stop ! Erreur — relisez le mot')}`, 'bad'); }
+      else if (ev.t === 'open') { beep(); msg(`💡 ${tr('الصواب:', 'Correct :')} <b class="ts-w">${esc(E[ev.i].w)}</b>`, 'bad'); }
+      else if (ev.t === 'skip') { beep(); msg(`⤼ ${tr('أسقطت:', 'Oublié :')} <b class="ts-w">${esc(E[ev.i].w)}</b>`, 'warn'); }
     };
+    const toW = (t) => String(t).split(/\s+/).map((w) => this.norm(w)).filter(Boolean);
     const startSR = () => {
       rec = new SR(); rec.lang = 'ar-SA'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+      rec.onstart = () => { doneTxt = {}; };
       rec.onresult = (ev) => {
         let fin = '', inter = '';
-        for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) fin += ' ' + r[0].transcript; else inter += ' ' + r[0].transcript; }
-        interim = (fin + inter).trim().split(/\s+/).slice(-8).join(' ');
-        if (fin.trim()) apply(fin, true);
-        if (inter.trim()) apply(inter, false); else paint();
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const r = ev.results[i];
+          if (r.isFinal) {
+            // بعض هواتف Android تعيد النتيجة النهائية في نفس الموضع: نعالج فقط الجزء الجديد
+            const t = r[0].transcript.trim(), old = doneTxt[i];
+            if (old !== t) { fin += ' ' + (old && t.startsWith(old) ? t.slice(old.length) : t); doneTxt[i] = t; }
+          }
+          else inter += ' ' + r[0].transcript;
+        }
+        interim = (fin + ' ' + inter).trim().split(/\s+/).slice(-8).join(' ');
+        if (fin.trim()) {
+          const ns = this.match(st, toW(fin), E, { strict }), ev2 = ns.events.pop();
+          const moved = ns.pos > st.pos; st = ns; st.events = [];
+          if (ev2) say(ev2); else if (moved) msg(`✓ ${tr('أحسنت، واصل', 'Bien, continuez')}`, 'good');
+        }
+        // النتائج المؤقتة: نتقدّم معك فوراً دون انتظار نهاية الجملة
+        view = inter.trim() ? this.match(st, toW(inter), E, { strict, soft: true }) : st;
+        paint();
+        if (st.pos >= E.length || view.pos >= E.length) { if (view.pos > st.pos) st = view; setTimeout(finish, 400); }
       };
       rec.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { on = false; UI.toast(tr('اسمح باستعمال الميكروفون من إعدادات المتصفح', 'Autorisez le micro'), 'error'); draw(); } else if (e.error === 'network') { on = false; UI.toast(tr('التعرّف الصوتي يحتاج اتصالاً بالإنترنت', 'Connexion requise'), 'error'); draw(); } };
-      rec.onend = () => { if (on && st.pos < E.length) { try { rec.start(); } catch (e) { setTimeout(() => { try { on && rec.start(); } catch (e) {} }, 300); } } };
+      // عند انقطاع الاستماع (يحدث في Android بعد كل جملة) نثبّت ما تقدّمتَ فيه ونعيد التشغيل فوراً
+      rec.onend = () => { if (view.pos > st.pos) { st = { ...view, events: [] }; } if (on && st.pos < E.length) { try { rec.start(); } catch (e) { setTimeout(() => { try { on && rec.start(); } catch (e) {} }, 150); } } };
       try { rec.start(); } catch (e) {}
     };
     const startAI = async () => {
@@ -5243,7 +5330,7 @@ const Q = {
           try {
             const data = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
             const out = await AI.generate({ tool: 'sahbi', system: 'You are a precise Arabic speech-to-text engine for Quran recitation. Transcribe EXACTLY the words the reciter actually said, in Arabic script without diacritics, in order, including mistakes, repetitions and omissions. Do NOT correct to the Mushaf text. Output only the transcript.', messages: [{ role: 'user', text: 'Transcribe this recitation verbatim.', image: { mime: (blob.type || 'audio/webm').split(';')[0], data } }] });
-            aiBusy = false; st = this.match(fresh(), out.split(/\s+/).map((w) => this.norm(w)).filter(Boolean), E, { lenient: true }); view = st;
+            aiBusy = false; st = this.match(fresh(), toW(out), E, { strict: true }); view = st;
             for (let i = st.pos; i < E.length; i++) if (!st.marks[i]) { st.marks[i] = 3; st.errs.push({ i, t: 'skip' }); }
             finish();
           } catch (e) { aiBusy = false; draw(); if (e.kind !== 'douro') UI.toast(e.message || 'Error', 'error'); }
@@ -5256,17 +5343,148 @@ const Q = {
       switch (b.dataset.ts) {
         case 'mic':
           if (aiBusy) return;
-          if (on) { on = false; if (mr && mr.state === 'recording') { mr.stop(); return; } try { rec?.stop(); } catch (e) {} draw(); if (st.pos > 0) msg(tr('توقّف مؤقتاً — اضغط للمتابعة من حيث وقفت', 'En pause — touchez pour reprendre')); return; }
-          if (SR) { on = true; startedAt = startedAt || Date.now(); draw(); startSR(); msg(`🎧 ${tr('أستمع إليك… ابدأ القراءة', 'Je vous écoute…')}`); } else startAI();
+          if (on) { on = false; if (mr && mr.state === 'recording') { mr.stop(); return; } if (view.pos > st.pos) st = { ...view, events: [] }; view = st; try { rec?.stop(); } catch (e) {} draw(); if (st.pos > 0) msg(tr('توقّف مؤقتاً — اضغط للمتابعة من حيث وقفت', 'En pause — touchez pour reprendre')); return; }
+          if (SR) { on = true; draw(); startSR(); msg(`🎧 ${tr('أستمع إليك… ابدأ القراءة', 'Je vous écoute…')}`); } else startAI();
           break;
-        case 'show': show = !show; b.setAttribute('aria-pressed', show); b.textContent = show ? tr('👁 النص ظاهر', '👁 Texte visible') : tr('🙈 النص مخفي', '🙈 Texte masqué'); paint(); break;
-        case 'hint': if (st.pos < E.length) { st.marks[st.pos] = 2; st.errs.push({ i: st.pos, t: 'hint' }); msg(`💡 <b class="ts-w">${esc(E[st.pos].w)}</b>`, 'warn'); st.pos++; st.tries = 0; view = st; paint(); if (st.pos >= E.length) finish(); } break;
+        case 'strict': strict = !strict; try { localStorage.setItem('pdzq:strict', strict ? '1' : '0'); } catch (e) {} b.setAttribute('aria-pressed', strict); b.textContent = strict ? tr('🎯 دقيق', '🎯 Strict') : tr('🌿 مرن', '🌿 Souple'); { const tip = root.querySelector('.ts-tip'); if (tip) tip.textContent = strict ? tr('الوضع الدقيق: كل كلمة لم يسمعها يحسبها إسقاطاً. مناسب للتسميع الهادئ المتمهّل.', 'Mode strict : tout mot non entendu compte comme oubli.') : tr('الوضع المرن: إذا سبقتَ الميكروفون أو لم يلتقط كلمة، يلحق بك ولا يحسبها خطأ. ينبّهك فقط عند كلمة مختلفة فعلاً.', 'Mode souple : il vous suit sans compter d’erreur.'); } break;
+        case 'show': show = !show; b.setAttribute('aria-pressed', show); b.textContent = show ? tr('👁 ظاهر', '👁 Visible') : tr('🙈 مخفي', '🙈 Masqué'); paint(); break;
+        case 'hint': { if (view.pos > st.pos) st = { ...view, events: [] }; if (st.pos < E.length) { st.marks[st.pos] = 2; st.errs.push({ i: st.pos, t: 'hint' }); msg(`💡 <b class="ts-w">${esc(E[st.pos].w)}</b>`, 'warn'); st.pos++; st.tries = 0; st.miss = 0; view = st; paint(); if (st.pos >= E.length) finish(); } break; }
         case 'reset': on = false; try { rec?.abort(); } catch (e) {} st = view = fresh(); interim = ''; draw(); break;
         case 'again': st = view = fresh(); interim = ''; draw(); break;
         case 'hear': this.play([[s, +b.dataset.a]], 1); break;
       }
     };
     draw();
+  },
+  /* =====================================================================
+     📖 المصحف: تصفّح بإطار يحاكي صفحات المصحف، مع اختيار طريقة العرض
+     صفحة · صفحتان · ربع حزب · حزب · جزء · سورة — ويحفظ آخر موضع قراءة
+     ===================================================================== */
+  VIEWS: [['page', 'صفحة', 'Page'], ['spread', 'صفحتان', '2 pages'], ['rub', 'ربع حزب', 'Quart'], ['hizb', 'حزب', 'Hizb'], ['juz', 'جزء', 'Juz'], ['surah', 'سورة', 'Sourate']],
+  vstate() { try { return Object.assign({ mode: 'page', s: 1, a: 1, size: 0 }, JSON.parse(localStorage.getItem('pdzq:view') || '{}')); } catch (e) { return { mode: 'page', s: 1, a: 1, size: 0 }; } },
+  vsave(v) { try { localStorage.setItem('pdzq:view', JSON.stringify(v)); } catch (e) {} },
+  prevAy(s, a) { return a > 1 ? [s, a - 1] : s > 1 ? [s - 1, this.META[s - 2].c] : [1, 1]; },
+  unitList(mode) {
+    const R = this.refs;
+    if (mode === 'page' || mode === 'spread') return R?.page || null;
+    if (mode === 'rub') return R?.rub || null;
+    if (mode === 'hizb') return R ? R.rub.filter((_, i) => i % 4 === 0) : null;
+    if (mode === 'juz') return this.JUZ;
+    return this.META.map((_, i) => [i + 1, 1]);
+  },
+  vIndex(mode, s, a) { const L = this.unitList(mode); let i = this.unitIdx(L, s, a); if (mode === 'spread') i -= i % 2; return i; },
+  vRange(mode, i) {
+    const L = this.unitList(mode), st = L[i], nx = L[i + (mode === 'spread' ? 2 : 1)];
+    const end = nx ? this.prevAy(nx[0], nx[1]) : [114, 6];
+    return { s1: st[0], a1: st[1], s2: end[0], a2: end[1] };
+  },
+  vLabel(mode, i) {
+    const A = (n) => this.ar(n);
+    switch (mode) {
+      case 'page': return `${tr('صفحة', 'Page')} ${A(i + 1)}`;
+      case 'spread': return `${tr('الصفحتان', 'Pages')} ${A(i + 1)}–${A(Math.min(604, i + 2))}`;
+      case 'rub': return `${tr('الحزب', 'Hizb')} ${A(Math.floor(i / 4) + 1)} · ${[tr('بدايته', 'début'), tr('الربع', '¼'), tr('النصف', '½'), tr('ثلاثة أرباع', '¾')][i % 4]}`;
+      case 'hizb': return `${tr('الحزب', 'Hizb')} ${A(i + 1)}`;
+      case 'juz': return `${tr('الجزء', 'Juz')} ${A(i + 1)}`;
+      default: return `${tr('سورة', 'Sourate')} ${this.name(i + 1)}`;
+    }
+  },
+  async mushaf(root, arg) {
+    const v = this.vstate(), parts = String(arg || '').split('.');
+    if (parts[1]) { v.s = Math.min(114, Math.max(1, +parts[1] || 1)); v.a = Math.max(1, +parts[2] || 1); }
+    root.innerHTML = `<div class="en-loading"><span class="spin"></span></div>`;
+    await this.ensureRefs(); if (!$('#qRoot')) return;
+    if (!this.unitList(v.mode)) { v.mode = 'surah'; UI.toast(tr('عرض الصفحات يحتاج اتصالاً بالإنترنت أول مرة. نعرض بالسورة الآن.', 'Connexion requise une fois pour les pages.')); }
+    const rubSet = new Set((this.refs?.rub || []).map(([s, a]) => s + ':' + a));
+    let busy = false, sel = null;
+    const total = () => this.unitList(v.mode).length, step = () => (v.mode === 'spread' ? 2 : 1);
+    const go = (d) => {
+      let i = this.vIndex(v.mode, v.s, v.a) + d * step();
+      if (i < 0 || i >= total()) return;
+      const st = this.unitList(v.mode)[i]; v.s = st[0]; v.a = st[1]; this.vsave(v); this.stop(); render(d);
+    };
+    const pageHtml = (pg, ays) => {
+      const [s0, a0] = ays[0];
+      return `<article class="m-page" data-p="${pg}">
+        <header class="m-ph"><span>${this.name(s0)}</span><span>${tr('الجزء', 'Juz')} ${this.ar(this.juzOf(s0, a0))}</span></header>
+        <div class="m-body">${ays.map(([s, a, t]) => `${a === 1 ? `<div class="m-sh"><span>${tr('سورة', 'Sourate')} ${this.name(s)}</span><small>${this.ar(this.META[s - 1].c)} ${tr('آية', 'v.')} · ${this.META[s - 1].t === 'm' ? tr('مكية', 'mecquoise') : tr('مدنية', 'médinoise')}</small></div>${s !== 1 && s !== 9 ? `<div class="m-bas">${this.BASMALA}</div>` : ''}` : ''}${rubSet.has(s + ':' + a) && !(s === 1 && a === 1) ? '<span class="m-rub" title="ربع الحزب">۞</span> ' : ''}<span class="m-ay" data-s="${s}" data-a="${a}">${esc(t)}</span><span class="m-n">${this.ar(a)}</span> `).join('')}</div>
+        ${pg ? `<footer class="m-pf"><span class="num">${this.ar(pg)}</span></footer>` : ''}
+      </article>`;
+    };
+    const render = async (dir = 0) => {
+      if (busy) return; busy = true;
+      const i = this.vIndex(v.mode, v.s, v.a), r = this.vRange(v.mode, i);
+      const surahs = []; for (let s = r.s1; s <= r.s2; s++) surahs.push(s);
+      const bar = root.querySelector('.m-stage'); if (bar) bar.classList.add('loading');
+      let texts; try { texts = await Promise.all(surahs.map((s) => this.text(s))); } catch (e) { busy = false; root.innerHTML = `${pageHead('📖 ' + tr('المصحف', 'Le Mushaf'), '', '#/quran')}<div class="card pad"><p>${tr('تعذّر تحميل النص. تحتاج اتصالاً بالإنترنت أول مرة فقط لكل سورة.', 'Impossible de charger le texte (connexion requise la première fois).')}</p><button type="button" class="btn btn-primary" id="mRetry">${tr('أعد المحاولة', 'Réessayer')}</button></div>`; root.querySelector('#mRetry').onclick = () => render(); return; }
+      if (!$('#qRoot')) { busy = false; return; }
+      const ays = []; surahs.forEach((s, k) => { const from = s === r.s1 ? r.a1 : 1, to = s === r.s2 ? r.a2 : this.META[s - 1].c; for (let a = from; a <= to; a++) ays.push([s, a, texts[k][a - 1]]); });
+      const pages = []; ays.forEach((x) => { const pg = this.pageOf(x[0], x[1]) || 0; let c = pages[pages.length - 1]; if (!c || c.p !== pg) { c = { p: pg, ays: [] }; pages.push(c); } c.ays.push(x); });
+      const n = total(), idx = i;
+      root.innerHTML = `${pageHead('📖 ' + tr('المصحف الشريف', 'Le Noble Coran'), `${lang() === 'ar' ? this.RIWAYAT[this.riw()].ar : this.RIWAYAT[this.riw()].fr}`, '#/quran')}
+        <div class="m-modes rise" role="tablist">${this.VIEWS.filter(([k]) => this.unitList(k)).map(([k, a, f]) => `<button type="button" class="chip sm" data-mv="${k}" aria-pressed="${v.mode === k}">${tr(a, f)}</button>`).join('')}</div>
+        <div class="m-nav rise">
+          <button type="button" class="icon-btn" data-m="prev" ${idx <= 0 ? 'disabled' : ''} aria-label="${tr('السابق', 'Précédent')}">${ic('chev', 22, lang() === 'ar' ? '' : 'class="flip"')}</button>
+          <button type="button" class="m-where" data-m="jump"><b>${this.vLabel(v.mode, idx)}</b><small>${this.name(r.s1)}${r.s2 !== r.s1 ? ' – ' + this.name(r.s2) : ''} · ${tr('الجزء', 'Juz')} ${this.ar(this.juzOf(r.s1, r.a1))}</small></button>
+          <button type="button" class="icon-btn" data-m="next" ${idx + step() >= n ? 'disabled' : ''} aria-label="${tr('التالي', 'Suivant')}">${ic('chev', 22, lang() === 'ar' ? 'class="flip"' : '')}</button>
+        </div>
+        <div class="m-tools rise"><button type="button" class="chip sm" data-m="play">▶ ${tr('استمع', 'Écouter')}</button><button type="button" class="chip sm" data-m="stopa">■</button><button type="button" class="chip sm" data-m="smaller">A−</button><button type="button" class="chip sm" data-m="bigger">A+</button>
+          ${r.s1 === r.s2 ? `<a class="chip sm" href="#/quran/t.${r.s1}.${r.a1}.${r.a2}">🎙 ${tr('سمّع هذا', 'Réciter')}</a>` : ''}</div>
+        <div class="q-now" id="qNow" hidden></div>
+        <div class="m-stage ${v.mode === 'spread' ? 'spread' : ''} ${dir > 0 ? 'in-next' : dir < 0 ? 'in-prev' : ''}" style="--mfs:${[1, 1.12, 1.25, 1.4, .9][v.size] || 1}">${pages.map((x) => pageHtml(x.p, x.ays)).join('')}</div>
+        <div class="m-bottom"><button type="button" class="btn btn-ghost btn-sm" data-m="prev" ${idx <= 0 ? 'disabled' : ''}>${tr('→ السابق', '← Précédent')}</button><span class="muted num">${this.ar(idx + 1)} / ${this.ar(n)}</span><button type="button" class="btn btn-ghost btn-sm" data-m="next" ${idx + step() >= n ? 'disabled' : ''}>${tr('التالي ←', 'Suivant →')}</button></div>
+        <div class="m-sel" id="mSel" hidden></div>`;
+      if (dir) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+      busy = false;
+    };
+    const jump = () => {
+      const close = UI.modal({
+        title: tr('اذهب إلى', 'Aller à'),
+        body: `<div class="field"><label>${tr('السورة', 'Sourate')}</label><select class="input" id="mjS">${this.META.map((m, i) => `<option value="${i + 1}" ${i + 1 === v.s ? 'selected' : ''}>${this.ar(i + 1)}. ${m.n}</option>`).join('')}</select></div>
+          ${this.refs ? `<div class="field"><label>${tr('رقم الصفحة (١–٦٠٤)', 'Page (1–604)')}</label><input class="input num" id="mjP" type="number" min="1" max="604" inputmode="numeric" placeholder="${this.pageOf(v.s, v.a) || ''}"></div>` : ''}
+          <div class="field"><label>${tr('الجزء', 'Juz')}</label><select class="input" id="mjJ"><option value="">—</option>${this.JUZ.map((_, i) => `<option value="${i}">${tr('الجزء', 'Juz')} ${this.ar(i + 1)}</option>`).join('')}</select></div>`,
+        actions: [{ label: tr('اذهب', 'Aller'), cls: 'btn-primary', onClick: () => {
+          const p = +($('#mjP')?.value || 0), j = $('#mjJ').value, s = +$('#mjS').value;
+          if (p >= 1 && p <= 604 && this.refs) [v.s, v.a] = this.refs.page[p - 1];
+          else if (j !== '') [v.s, v.a] = this.JUZ[+j];
+          else { v.s = s; v.a = 1; }
+          this.vsave(v); render();
+        } }]
+      });
+    };
+    const showSel = (el) => {
+      const s = +el.dataset.s, a = +el.dataset.a, box = root.querySelector('#mSel');
+      $$('.m-ay.sel', root).forEach((x) => x.classList.remove('sel')); el.classList.add('sel'); sel = [s, a];
+      v.s = s; v.a = a; this.vsave(v); // آخر موضع قراءة
+      box.hidden = false;
+      box.innerHTML = `<b>${this.name(s)} · ${tr('آية', 'v.')} ${this.ar(a)}</b><div><button type="button" class="chip sm" data-m="one">▶ ${tr('استمع', 'Écouter')}</button><button type="button" class="chip sm" data-m="from">⏩ ${tr('من هنا', 'Depuis ici')}</button><a class="chip sm" href="#/quran/t.${s}.${a}.${Math.min(this.META[s - 1].c, a + 9)}">🎙 ${tr('سمّع', 'Réciter')}</a><button type="button" class="icon-btn" data-m="x">✕</button></div>`;
+    };
+    root.onclick = (e) => {
+      const mv = e.target.closest('[data-mv]');
+      if (mv) { v.mode = mv.dataset.mv; this.vsave(v); this.stop(); render(); return; }
+      const ay = e.target.closest('.m-ay'); if (ay) { showSel(ay); return; }
+      const b = e.target.closest('[data-m]'); if (!b || b.disabled) return;
+      const cur = () => { const i = this.vIndex(v.mode, v.s, v.a), r = this.vRange(v.mode, i), out = []; for (let s = r.s1; s <= r.s2; s++) { const f = s === r.s1 ? r.a1 : 1, t = s === r.s2 ? r.a2 : this.META[s - 1].c; for (let a = f; a <= t; a++) out.push([s, a]); } return out; };
+      switch (b.dataset.m) {
+        case 'prev': go(-1); break;
+        case 'next': go(1); break;
+        case 'jump': jump(); break;
+        case 'play': this.play(cur(), 1); break;
+        case 'stopa': this.stop(); break;
+        case 'bigger': case 'smaller': { const order = [4, 0, 1, 2, 3], k = order.indexOf(v.size || 0); v.size = order[Math.max(0, Math.min(4, k + (b.dataset.m === 'bigger' ? 1 : -1)))]; this.vsave(v); root.querySelector('.m-stage').style.setProperty('--mfs', [1, 1.12, 1.25, 1.4, .9][v.size]); break; }
+        case 'one': if (sel) this.play([sel], 1); break;
+        case 'from': if (sel) { const all = cur(), k = all.findIndex(([s, a]) => s === sel[0] && a === sel[1]); this.play(all.slice(Math.max(0, k)), 1); } break;
+        case 'x': root.querySelector('#mSel').hidden = true; $$('.m-ay.sel', root).forEach((x) => x.classList.remove('sel')); break;
+      }
+    };
+    // سحب الصفحة بالإصبع: إلى اليمين = الصفحة التالية (كتقليب المصحف)
+    let tx0 = null, ty0 = 0;
+    root.ontouchstart = (e) => { if (e.target.closest('.m-stage')) { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; } };
+    root.ontouchend = (e) => { if (tx0 === null) return; const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; tx0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) go(dx > 0 === (lang() === 'ar') ? 1 : -1); };
+    const onKey = (e) => { if (!$('.m-stage') || e.target.matches('input,select,textarea')) return; if (e.key === 'ArrowLeft') go(lang() === 'ar' ? 1 : -1); if (e.key === 'ArrowRight') go(lang() === 'ar' ? -1 : 1); };
+    document.addEventListener('keydown', onKey); onLeave(() => document.removeEventListener('keydown', onKey));
+    this.vsave(v);
+    render();
   },
   async reader(root, s, a1, a2, kind, id) {
     const P = this.load(), isNew = kind === 'n';
@@ -5292,11 +5510,12 @@ const Q = {
           <button type="button" class="chip sm" data-q="echo" aria-pressed="${echo}">🗣 ${tr('مهلة للترديد', 'Pause pour répéter')}</button>
           <button type="button" class="chip sm" data-q="hide">${[tr('👁 ظاهر', '👁 Visible'), tr('◐ أول كلمة', '◐ 1er mot'), tr('🙈 مخفي', '🙈 Masqué')][hide]}</button></div>
         <div class="q-now" id="qNow" hidden></div>
+        <a class="m-open" href="#/quran/m.${s}.${a1}">📖 ${tr('اعرضها في المصحف', 'Voir dans le Mushaf')}</a>
         <a class="q-sheikh rise" href="#/quran/t.${s}.${a1}.${a2}"><span>🎙</span><div><b>${tr('سمّع على الشيخ', 'Réciter au cheikh')}</b><small>${tr('اقرأ بصوتك من حفظك، وينبّهك عند كل خطأ', 'Récitez de mémoire, il vous signale chaque erreur')}</small></div>${ic('chev', 18, 'class="flip"')}</a>
         ${s !== 1 && s !== 9 && a1 === 1 ? `<div class="q-basmala">${this.BASMALA}</div>` : ''}
-        <div class="q-text" data-hide="${hide}">
-          ${prev ? `<p class="q-ay prev" data-a="${prev}"><span class="q-w">${esc(tx[prev - 1])}</span> <span class="q-n">﴿${this.ar(prev)}﴾</span></p>` : ''}
-          ${ayahs.map((k) => { const w = tx[k - 1].split(/\s+/); return `<p class="q-ay" data-a="${k}"><span class="q-first">${esc(w[0])}</span><span class="q-w"> ${esc(w.slice(1).join(' '))}</span> <span class="q-n">﴿${this.ar(k)}﴾</span></p>`; }).join('')}
+        <div class="q-text m-paper" data-hide="${hide}">
+          ${prev ? `<p class="q-ay prev" data-a="${prev}"><span class="q-w">${esc(tx[prev - 1])}</span> <span class="m-n">${this.ar(prev)}</span></p>` : ''}
+          ${ayahs.map((k) => { const w = tx[k - 1].split(/\s+/); return `<p class="q-ay" data-a="${k}"><span class="q-first">${esc(w[0])}</span><span class="q-w"> ${esc(w.slice(1).join(' '))}</span> <span class="m-n">${this.ar(k)}</span></p>`; }).join('')}
         </div>
         <div class="row-btns q-end">${isNew ? `<button type="button" class="btn btn-gold" data-q="done">✓ ${tr('حفظتُها بإذن الله', 'Mémorisé')}</button>` : `<button type="button" class="btn btn-gold" data-q="rev">✓ ${tr('راجعتُها جيداً', 'Bien révisé')}</button><button type="button" class="btn btn-ghost" data-q="again">${tr('أخطأت كثيراً، أعدها للقريب', 'Beaucoup d’erreurs')}</button>`}</div>`;
     };

@@ -10,7 +10,7 @@
    مهم: غيّر VERSION عند كل نشر جديد حتى يحصل المستخدمون على التحديث.
    ===================================================================== */
 
-const VERSION = 'pdz-v4.3.0';
+const VERSION = 'pdz-v4.4.0';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const REMIND_CACHE = 'irtaqi-remind'; // حالة التذكير اليومي (تكتبها الصفحة)
