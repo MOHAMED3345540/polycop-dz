@@ -10,23 +10,25 @@
    مهم: غيّر VERSION عند كل نشر جديد حتى يحصل المستخدمون على التحديث.
    ===================================================================== */
 
-const VERSION = 'pdz-v4.5.0';
+const APPV = '4.8.0';
+const VERSION = `pdz-v${APPV}`;
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const REMIND_CACHE = 'irtaqi-remind'; // حالة التذكير اليومي (تكتبها الصفحة)
+/* محتوى الدروس والبيانات (JSON) ومكتبة PDF: لا تُنزَّل مسبقاً؛ تُحفظ عند أول استعمال
+   أو عند تنزيلها يدوياً من الإعدادات، وتبقى بين الإصدارات (تتحدّث في الخلفية). */
+const CONTENT_CACHE = 'irtaqi-content-v1';
 const CDN_CACHE = 'pdz-cdn-v1'; // يبقى بين الإصدارات لأن محتوى CDN ثابت
 
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './english.json',
-  './english-practice.json',
-  './french.json',
-  './french-practice.json',
-  './german.json',
-  './german-practice.json',
-  './sira.json',
+  // شيفرة الأكاديميات (تُحمَّل في الصفحة عند الطلب فقط، وتُخزَّن هنا ليعمل كل قسم دون إنترنت)
+  `./mod-quran.js?v=${APPV}`,
+  `./mod-sira.js?v=${APPV}`,
+  `./mod-read.js?v=${APPV}`,
+  `./mod-lang.js?v=${APPV}`,
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
@@ -56,7 +58,7 @@ self.addEventListener('activate', (event) => {
     const keys = await caches.keys();
     await Promise.all(
       keys
-        .filter((k) => k !== SHELL_CACHE && k !== RUNTIME_CACHE && k !== CDN_CACHE && k !== REMIND_CACHE)
+        .filter((k) => k !== SHELL_CACHE && k !== RUNTIME_CACHE && k !== CDN_CACHE && k !== REMIND_CACHE && k !== CONTENT_CACHE && !k.startsWith('pdzq-'))
         .map((k) => caches.delete(k))
     );
     await self.clients.claim();
@@ -90,7 +92,8 @@ self.addEventListener('fetch', (event) => {
 
   // 3) ملفات الموقع نفسه
   if (url.origin === self.location.origin) {
-    event.respondWith(staleWhileRevalidate(req));
+    const content = /\.json$/.test(url.pathname) && !url.pathname.endsWith('manifest.json') || /pdf(\.worker)?\.min\.js$/.test(url.pathname);
+    event.respondWith(staleWhileRevalidate(req, content ? CONTENT_CACHE : RUNTIME_CACHE));
   }
 });
 
@@ -120,8 +123,8 @@ async function cacheFirst(req, cacheName) {
   }
 }
 
-async function staleWhileRevalidate(req) {
-  const cache = await caches.open(RUNTIME_CACHE);
+async function staleWhileRevalidate(req, cacheName = RUNTIME_CACHE) {
+  const cache = await caches.open(cacheName);
   const hit = (await cache.match(req)) || (await caches.match(req));
   const network = fetch(req)
     .then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; })
