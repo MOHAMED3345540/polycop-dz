@@ -10,7 +10,7 @@
    مهم: غيّر VERSION عند كل نشر جديد حتى يحصل المستخدمون على التحديث.
    ===================================================================== */
 
-const APPV = '4.8.0';
+const APPV = '4.10.0';
 const VERSION = `pdz-v${APPV}`;
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
@@ -29,6 +29,7 @@ const SHELL = [
   `./mod-sira.js?v=${APPV}`,
   `./mod-read.js?v=${APPV}`,
   `./mod-lang.js?v=${APPV}`,
+  `./mod-nahw.js?v=${APPV}`,
   './icon.svg',
   './icon-192.png',
   './icon-512.png',

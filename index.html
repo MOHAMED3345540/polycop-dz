@@ -965,6 +965,10 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 .qa-warn{padding:8px 12px;border-radius:12px;background:#FEF2F2;color:#991B1B;font-size:13px;font-weight:700;margin-bottom:10px}
 [hidden]{display:none!important}
 .rc-ai{position:absolute;inset-inline-end:12px;bottom:60px;padding:8px 12px;border-radius:99px;background:linear-gradient(160deg,#2E7D68,#17483D);color:#fff;font:inherit;font-size:13px;font-weight:700;border:none;box-shadow:0 8px 18px -8px rgba(23,72,61,.7);cursor:pointer;opacity:.92}
+
+.priv-in{display:flex;gap:6px;align-items:center}.priv-in .input{flex:1}
+.priv-msg.bad{color:var(--danger)}.priv-ok{color:var(--ok)}
+.input.is-bad{border-color:var(--danger)}
 </style>
 </head>
 <body>
@@ -1044,7 +1048,7 @@ button.row:hover,a.row:hover{background:var(--surface-2)}
 
 /* ===== 1. الإعدادات العامة ===== */
 const CONFIG = {
-  VERSION: '4.8.0',
+  VERSION: '4.10.0',
   // رقم RIP (بريد الجزائر / بريدي موب) لصفحة «ادعم المشروع»: 20 رقماً بالضبط، وإلا لن يظهر قسم التحويل
   SUPPORT_RIP: '00799999004265664640',
   /* 🔔 رابط خادم الإشعارات (Cloudflare Worker المجاني — انظر push-worker.js و PUSH-SETUP.md).
@@ -1785,6 +1789,7 @@ const Views = {
     <section class="section rise" style="--i:3">
       <div class="sec-head"><h2><span class="bar"></span>${tr('القرآن والسيرة والقراءة وتطوير الذات', 'Coran, Sîra, lecture et développement')}</h2><a class="link-more" href="#/self">${t('see_all')} ${ic('chev', 16, 'class="flip"')}</a></div>
 <a class="q-promo rise rc-promo" href="#/read"><span class="snap-pico">📚</span><div><b>${tr('نادي القارئ', 'Le Club de lecture')}</b><span>${(() => { try { const c = RC.current(); return c ? tr(`تقرأ: ${esc(c.t)} · ${Q.ar(Math.round(100 * RC.pct(c)))}٪`, `En cours : ${esc(c.t)}`) : tr('عادة قراءة لطيفة ودفتر معرفة يبقى', 'Une habitude de lecture'); } catch (e) { return ''; } })()}</span></div>${ic('chev', 18, 'class="flip"')}</a>
+<a class="q-promo rise" href="#/nahw"><span class="snap-pico">✍️</span><div><b>${tr('أكاديمية النحو العربي', 'Grammaire arabe')}</b><span>${(() => { try { const n = NAHW.stats(), d = NAHW.dueCount(); return d ? tr(`${Q.ar(d)} سؤالاً للمراجعة اليوم`, `${d} à réviser`) : n.done ? tr(`${Q.ar(n.done)} درساً مدروساً · ${Q.ar(n.mastered)} متقناً`, `${n.done} leçons`) : tr('من الصفر إلى الإعراب، بدروس محقّقة من مصادرها', 'Du zéro à l’analyse, leçons vérifiées'); } catch (e) { return ''; } })()}</span></div>${ic('chev', 18, 'class="flip"')}</a>
       <a class="q-promo rise" href="#/sira"><span class="snap-pico">🕌</span><div><b>${tr('السيرة النبوية الشريفة', 'La Sîra du Prophète ﷺ')}</b><span>${tr('تعلّمها واحفظها ثم ارْوِها بنفسك', 'Apprendre, retenir, puis raconter')}</span></div>${ic('chev', 18, 'class="flip"')}</a>
       <a class="q-promo rise" href="#/quran"><span class="snap-pico">📖</span><div><b>${tr('حفظ القرآن الكريم', 'Mémoriser le Coran')}</b><span>${(() => { const P = Q.load(); if (!P.plan) return tr('خطة منظمة بمراجعة مدروسة، بروايتي حفص وورش', 'Plan structuré, Hafs ou Warsh'); return tr(`${Q.ar(Q.memCount())} آية محفوظة · 🔥 ${Q.ar(Q.streak())}`, `${Q.memCount()} versets · 🔥 ${Q.streak()}`); })()}</span></div>${ic('chev', 20, 'class="flip"')}</a>
       <div class="pt-promos"><a class="pt-promo rise" href="#/path/self"><span>🌱</span><div><b>${tr('تطوير الشخصية', 'Développement perso')}</b><small>${PATHS.pct('self')}%</small></div></a><a class="pt-promo rel rise" href="#/path/rel"><span>🤝</span><div><b>${tr('بناء العلاقات', 'Relations')}</b><small>${PATHS.pct('rel')}%</small></div></a></div>
@@ -1874,7 +1879,7 @@ const Views = {
         <div class="group-title">${t('profile')}</div>
         <form class="card pad rise" id="profileForm" autocomplete="off">
           <div class="field"><label for="pName">${t('name')}</label><input class="input" id="pName" name="name" value="${esc(p.name)}" maxlength="40" required></div>
-          <div class="field"><label>${tr('أهدافي', 'Mes objectifs')}</label><div class="chips" data-multi="goals">${[['en', '🇬🇧', 'الإنجليزية', 'Anglais'], ['fr', '🇫🇷', 'الفرنسية', 'Français'], ['de', '🇩🇪', 'الألمانية', 'Allemand'], ['quran', '📖', 'القرآن', 'Coran'], ['sira', '🕌', 'السيرة', 'Sîra'], ['read', '📚', 'القراءة', 'Lecture'], ['self', '🌱', 'تطوير الذات', 'Dév. perso'], ['rel', '🤝', 'العلاقات', 'Relations']].map(([k, e, a, f]) => `<button type="button" class="chip" aria-pressed="${Hub.goals().includes(k)}" data-val="${k}">${e} ${tr(a, f)}</button>`).join('')}</div>
+          <div class="field"><label>${tr('أهدافي', 'Mes objectifs')}</label><div class="chips" data-multi="goals">${[['en', '🇬🇧', 'الإنجليزية', 'Anglais'], ['fr', '🇫🇷', 'الفرنسية', 'Français'], ['de', '🇩🇪', 'الألمانية', 'Allemand'], ['quran', '📖', 'القرآن', 'Coran'], ['sira', '🕌', 'السيرة', 'Sîra'], ['nahw', '✍️', 'النحو', 'Grammaire'], ['read', '📚', 'القراءة', 'Lecture'], ['self', '🌱', 'تطوير الذات', 'Dév. perso'], ['rel', '🤝', 'العلاقات', 'Relations']].map(([k, e, a, f]) => `<button type="button" class="chip" aria-pressed="${Hub.goals().includes(k)}" data-val="${k}">${e} ${tr(a, f)}</button>`).join('')}</div>
             <span class="hint">${tr('تُرتّب «خطتك اليوم» في الرئيسية حسبها، ويستعملها صاحبي في خططه.', 'Elles ordonnent votre plan du jour et guident Sahbi.')}</span></div>
           <div class="field"><label>${tr('وقتي اليومي للتعلّم', 'Mon temps quotidien')}</label><div class="chips" data-group="daily">${[10, 15, 30, 45, 60].map((m) => `<button type="button" class="chip num" aria-pressed="${(DE.goals().day || 15) === m}" data-val="${m}">${m} ${tr('دقيقة', 'min')}</button>`).join('')}</div></div>
           <button class="btn btn-primary" type="submit">${ic('check', 18)} ${t('save')}</button>
@@ -1912,6 +1917,7 @@ const Views = {
           <a class="row" href="#/about"><span class="ri">${ic('info', 20)}</span><div class="rt"><b>${t('about')}</b><span>${t('about_d')}</span></div>${ic('chev', 18, 'class="flip muted"')}</a>
           <a class="row" href="#/privacy"><span class="ri">${ic('shield', 20)}</span><div class="rt"><b>${t('privacy')}</b><span>${t('privacy_d')}</span></div>${ic('chev', 18, 'class="flip muted"')}</a>
         </div>
+        ${CYBER.block()}
         <p class="hint num" style="text-align:center;margin-top:16px">Irtaqi · ${t('version', { v: CONFIG.VERSION })}</p>
       </div>
     </div>`;
@@ -2498,6 +2504,7 @@ const AI = {
     } catch (e) {}
     try { const RS = RC.load(), lv = RC.level(), cur = RC.current(); L.push(`READING CLUB (#/read): level «${lv.name}» (${lv.p} pts); books done ${RS.books.filter((b) => b.st === 'done').length}, reading now ${RS.books.filter((b) => b.st === 'reading').length}${cur ? ` (current «${cur.t}», #/read/b.${cur.id})` : ''}; daily goal ${RS.goal.v} ${RS.goal.mode}; today ${Math.round(RC.day().min)} min/${RC.day().pg} pages; knowledge notes ${RS.notes.length}, ideas due for recall ${RC.due().length} (#/read/rev). Never invent book quotes.`); } catch (e) {}
     try { const qs = QA.stats(); L.push(`QURAN MASTERY ACADEMY: memorized ${qs.mem} ayahs = new ${qs.newA} / recited-by-heart ${qs.recA} / consolidated ${qs.stabA} / mastered ${qs.mastA}; stability ${qs.stab}%; weak segments ${qs.weak.length}; daily Quran time ${QA.minutes()} min. Tools: guided session (#/quran/g.S.A1.A2 for today's portion), challenges #/quran/ch, similar verses #/quran/mt, notebook #/quran/nb.`); } catch (e) {}
+    try { const NS = NAHW.stats(); L.push(`ARABIC GRAMMAR academy (link #/nahw): ${NS.done} verified lessons studied, ${NS.mastered} mastered, ${NAHW.dueCount()} review questions due (#/nahw/rev). Grammar rulings must come only from the academy's verified lessons; anything else needs scholarly verification.`); } catch (e) {}
     try { const SS = SIRA.load(); L.push(`PROPHET'S BIOGRAPHY (Sira academy, 33 lessons, link #/sira): ${Object.keys(SS.done).length} lessons completed; ${SIRA.dueCount()} spaced-review cards due; units narrated successfully ${Object.values(SS.narr).filter((x) => x.pass).length}/13${SS.last ? `; last lesson «${SS.last.t}» (#/sira/l.${SS.last.id})` : ''}. Sections: #/sira/review, #/sira/narrate, #/sira/test, #/sira/notes.`); } catch (e) {}
     try { L.push(`TODAY'S HOME PLAN: ${Hub.todayItems().map((x) => `${x.done ? '[x]' : '[ ]'} ${x.t}`).join(' | ')}.`); } catch (e) {}
     try { const r = Remind.load(); L.push(`Daily reminder: ${r.on ? 'on at ' + r.time : 'off'}. Douro balance: ${S.douro.balance}.`); } catch (e) {}
@@ -2861,7 +2868,7 @@ const Onboarding = {
         <div class="field"><label for="oName">${t('onb_name')}</label><input class="input" id="oName" value="${esc(d.name)}" placeholder="${t('onb_name_ph')}" maxlength="40" autocomplete="given-name"></div>
         <div class="seg" style="margin-top:4px"><button type="button" class="${d.lang === 'ar' ? 'on' : ''}" data-ol="ar">العربية</button><button type="button" class="${d.lang === 'fr' ? 'on' : ''}" data-ol="fr">Français</button></div>
       </div>`;
-    const GO = [['en', '🇬🇧', 'الإنجليزية', 'Anglais'], ['fr', '🇫🇷', 'الفرنسية', 'Français'], ['de', '🇩🇪', 'الألمانية', 'Allemand'], ['quran', '📖', 'حفظ القرآن', 'Le Coran'], ['sira', '🕌', 'السيرة النبوية', 'La Sîra'], ['read', '📚', 'القراءة', 'La lecture'], ['self', '🌱', 'تطوير الشخصية', 'Développement perso'], ['rel', '🤝', 'بناء العلاقات', 'Relations']];
+    const GO = [['en', '🇬🇧', 'الإنجليزية', 'Anglais'], ['fr', '🇫🇷', 'الفرنسية', 'Français'], ['de', '🇩🇪', 'الألمانية', 'Allemand'], ['quran', '📖', 'حفظ القرآن', 'Le Coran'], ['sira', '🕌', 'السيرة النبوية', 'La Sîra'], ['nahw', '✍️', 'النحو العربي', 'Grammaire arabe'], ['read', '📚', 'القراءة', 'La lecture'], ['self', '🌱', 'تطوير الشخصية', 'Développement perso'], ['rel', '🤝', 'بناء العلاقات', 'Relations']];
     if (!Array.isArray(d.goals)) d.goals = ['en', 'quran', 'self'];
     if (s === 1) body = `
       <div class="onb-step">
@@ -3005,6 +3012,8 @@ Views.words = () => Words.view();
 Views.aiplan = () => AIPlan.view();
 Views.quran = () => Q.view();
 Views.sira = () => SIRA.view();
+Views.nahw = () => NAHW.view();
+Views.cyber = () => (CYBER.isOn() && Mod.done.cyber ? CYBER.view() : Views.notFound());
 Views.read = () => RC.view();
 Views.path = () => PATHS.view();
 Views.langs = () => HUBVIEWS.langs();
@@ -3797,6 +3806,12 @@ const Hub = {
       const RS = RC.load(), cur = RC.current();
       if (g.includes('read') || RS.books.length) { const gp = RC.goalPct(); out.push({ k: 'read', ico: '📚', t: cur ? tr(`اقرأ ${Q.ar(RS.goal.v)} ${RS.goal.mode === 'pages' ? 'صفحات' : 'دقائق'}: ${cur.t}`, `Lire ${RS.goal.v} ${RS.goal.mode === 'pages' ? 'pages' : 'min'} : ${cur.t}`) : tr('اختر كتاباً تقرؤه', 'Choisir un livre'), d: RC.due().length ? tr(`و${Q.ar(RC.due().length)} فكرة للتذكّر`, `+ ${RC.due().length} idée(s)`) : RC.where(cur || {}).replace(/<[^>]+>/g, ''), href: cur ? (cur.type === 'paper' ? `#/read/b.${cur.id}` : `#/read/r.${cur.id}`) : '#/read', done: gp >= 1 }); }
     } catch (e) {}
+    // ✍️ النحو
+    try {
+      const NS = NAHW.load(), nDue = NAHW.dueCount(), nDone = Object.keys(NS.fin).length, nToday = NS.log.some((x) => dayKey(new Date(x.at)) === today);
+      if (g.includes('nahw') || nDone || NS.last) out.push({ k: 'nahw', ico: '✍️', t: nDue ? tr(`راجع ${Q.ar(nDue)} سؤالاً في النحو`, `Réviser ${nDue} question(s) de grammaire`) : NS.last ? tr(`تابع: ${NS.last.t}`, `Reprendre : ${NS.last.t}`) : tr('درس نحو جديد', 'Nouvelle leçon de grammaire'),
+        d: tr(`${Q.ar(nDone)} درساً مدروساً`, `${nDone} leçon(s)`), href: nDue ? '#/nahw/rev' : NS.last ? `#/nahw/l.${NS.last.id}` : '#/nahw', done: !nDue && nToday });
+    } catch (e) {}
     // 🕌 السيرة
     try {
       const SS = SIRA.load(), sDue = SIRA.dueCount(), sDone = Object.keys(SS.done).length, sToday = Object.values(SS.done).some((ts) => dayKey(new Date(ts)) === today) || SS.log.some((x) => x.t === 'review' && dayKey(new Date(x.at)) === today);
@@ -3850,6 +3865,7 @@ const HUBVIEWS = {
     return `${pageHead('🌱 ' + tr('تطوير الذات', 'Développement de soi'), tr('مسارات فيديو مختارة بالعربية من القنوات الرسمية، مع تمرين عملي لكل وحدة', 'Parcours vidéo en arabe, avec un exercice par module'), '#/home')}
       ${card('self')}${card('rel')}
 <a class="q-promo rise rc-promo" href="#/read"><span class="snap-pico">📚</span><div><b>${tr('نادي القارئ', 'Le Club de lecture')}</b><span>${(() => { try { const c = RC.current(); return c ? tr(`تقرأ: ${esc(c.t)} · ${Q.ar(Math.round(100 * RC.pct(c)))}٪`, `En cours : ${esc(c.t)}`) : tr('عادة قراءة لطيفة ودفتر معرفة يبقى', 'Une habitude de lecture'); } catch (e) { return ''; } })()}</span></div>${ic('chev', 18, 'class="flip"')}</a>
+<a class="q-promo rise" href="#/nahw"><span class="snap-pico">✍️</span><div><b>${tr('أكاديمية النحو العربي', 'Grammaire arabe')}</b><span>${(() => { try { const n = NAHW.stats(), d = NAHW.dueCount(); return d ? tr(`${Q.ar(d)} سؤالاً للمراجعة اليوم`, `${d} à réviser`) : n.done ? tr(`${Q.ar(n.done)} درساً مدروساً · ${Q.ar(n.mastered)} متقناً`, `${n.done} leçons`) : tr('من الصفر إلى الإعراب، بدروس محقّقة من مصادرها', 'Du zéro à l’analyse, leçons vérifiées'); } catch (e) { return ''; } })()}</span></div>${ic('chev', 18, 'class="flip"')}</a>
       <a class="q-promo rise" href="#/sira"><span class="snap-pico">🕌</span><div><b>${tr('السيرة النبوية الشريفة', 'La Sîra du Prophète ﷺ')}</b><span>${tr('تعلّمها واحفظها ثم ارْوِها بنفسك', 'Apprendre, retenir, puis raconter')}</span></div>${ic('chev', 18, 'class="flip"')}</a>
       <a class="q-promo rise" href="#/quran"><span class="snap-pico">📖</span><div><b>${tr('حفظ القرآن الكريم', 'Mémoriser le Coran')}</b><span>${tr('أعظم ما تبني به نفسك', 'Le meilleur des investissements')}</span></div>${ic('chev', 20, 'class="flip"')}</a>
       <p class="muted sm">${tr('نصيحة: فيديو واحد في اليوم مع تطبيق التمرين أنفع من مشاهدة كثيرة بلا عمل.', 'Une vidéo par jour, appliquée, vaut mieux que beaucoup sans action.')}</p>`;
@@ -3884,6 +3900,7 @@ const Remind = {
     } catch {}
     try { const RS = RC.load(); if (c.quran && RS.books.length && RC.goalPct() < 1) { const cur = RC.current(); if (cur) parts.push(tr(`📚 ${RS.goal.v} ${RS.goal.mode === 'pages' ? 'صفحات' : 'دقائق'} من «${cur.t}»`, `📚 ${RS.goal.v} ${RS.goal.mode === 'pages' ? 'pages' : 'min'} de lecture`)); } } catch {}
     let pendingS = 0;
+    try { if (c.quran) { const nd = NAHW.dueCount(); if (nd) parts.push(tr(`✍️ ${nd} سؤالاً في النحو للمراجعة`, `✍️ ${nd} question(s) de grammaire`)); } } catch {}
     try { if (c.quran) { pendingS = SIRA.dueCount(); if (pendingS) parts.push(tr(`🕌 ${pendingS} معلومة من السيرة للمراجعة`, `🕌 ${pendingS} carte(s) de Sîra`)); } } catch {}
     try {
       if (c.words) { pendingW = Words.due().length; if (pendingW) parts.push(tr(`📒 ${pendingW} كلمة تنتظر المراجعة`, `📒 ${pendingW} mot(s) à réviser`)); }
@@ -4141,6 +4158,7 @@ const Offline = {
     ['fr', '🇫🇷', 'دروس الفرنسية وتمارينها', 'Cours de français', ['french.json', 'french-practice.json']],
     ['de', '🇩🇪', 'دروس الألمانية وتمارينها', 'Cours d’allemand', ['german.json', 'german-practice.json']],
     ['sira', '🕌', 'أكاديمية السيرة', 'Académie de la Sîra', ['sira.json']],
+    ['nahw', '✍️', 'أكاديمية النحو', 'Grammaire arabe', ['nahw.json', 'nahw-s1.json']],
     ['mut', '🔁', 'المتشابهات في القرآن', 'Versets similaires', ['quran-mutashabihat.json']],
     ['pdf', '📄', 'قارئ PDF (نادي القارئ)', 'Lecteur PDF', ['pdf.min.js', 'pdf.worker.min.js']]
   ],
@@ -4198,6 +4216,86 @@ const Offline = {
 };
 
 /* =====================================================================
+   ✍️ NAHW — أكاديمية النحو العربي (النواة: الحالة فقط؛ الواجهة والمحتوى في mod-nahw.js و nahw*.json)
+   --------------------------------------------------------------------- */
+const NAHW = {
+  KEY: 'polycopdz:nahw', R: '#/nahw', st: null,
+  load() {
+    if (this.st) return this.st;
+    let s; try { s = JSON.parse(localStorage.getItem(this.KEY) || '{}'); } catch (e) { s = {}; }
+    if (!s || typeof s !== 'object') s = {};
+    return this.st = Object.assign({ v: 1, lv: {}, fin: {}, quiz: {}, act: {}, srs: {}, notes: {}, seen: {}, last: null, log: [], tests: [] }, s);
+  },
+  save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.st)); } catch (e) { UI.toast(tr('تعذّر الحفظ: مساحة التخزين ممتلئة', 'Stockage plein'), 'error'); } },
+  reset() { this.st = null; try { localStorage.removeItem(this.KEY); } catch (e) {} },
+  dueCount() { const t = dayKey(); return Object.values(this.load().srs).filter((x) => x && x.due <= t).length; },
+  stats() { const S2 = this.load(); return { done: Object.keys(S2.fin).length, mastered: Object.values(S2.lv).filter((v) => v >= 3).length }; }
+};
+
+/* =====================================================================
+   🛡 CYBER — أكاديمية الأمن السيبراني (قسم خاص يُفعَّل برمز من الإعدادات)
+   تنبيه صريح: التطبيق بلا خادم، فالتفعيل يتم على الجهاز. الرمز محفوظ كبصمة SHA-256 فقط
+   (لا يظهر نصه في الواجهة ولا في الكود)، لكن هذا إخفاء لا حماية: من يقرأ الكود أو يعدّل
+   التخزين المحلي يستطيع تجاوزه، وملفات الموقع على GitHub عمومية.
+   --------------------------------------------------------------------- */
+const CYBER = {
+  KEY: 'polycopdz:cyber', R: '#/cyber', st: null,
+  H: 'bd412d0b6f4f8f46084458f5d41399d8e0bff253679c8b77a066f2a7d007e00d',
+  WA: 'https://wa.me/213672590263', IG: 'https://www.instagram.com/bn_moh_14/',
+  load() {
+    if (this.st) return this.st;
+    let s; try { s = JSON.parse(localStorage.getItem(this.KEY) || '{}'); } catch (e) { s = {}; }
+    if (!s || typeof s !== 'object') s = {};
+    return this.st = Object.assign({ v: 1, on: false, at: 0, prog: {}, log: [], notes: [], srs: {} }, s);
+  },
+  save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.st)); } catch (e) { UI.toast(tr('تعذّر الحفظ: مساحة التخزين ممتلئة', 'Stockage plein'), 'error'); } },
+  reset() { this.st = null; try { localStorage.removeItem(this.KEY); } catch (e) {} },
+  isOn() { return !!this.load().on; },
+  async check(raw) {
+    const n = String(raw || '').normalize('NFKC').replace(/\s+/g, '').toLowerCase();
+    if (!n) return null;
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('pdzc:' + n));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('') === this.H;
+  },
+  /* بطاقة «الأقسام الخاصة» في الإعدادات */
+  block() {
+    const on = this.isOn();
+    return `<div class="group-title" style="margin-top:22px">${tr('الأقسام الخاصة', 'Sections privées')}</div>
+      <div class="card pad rise" id="privBox" style="--i:3">
+        ${on ? `<div class="row" style="padding:0 0 10px"><span class="ri">${ic('shield', 20)}</span><div class="rt"><b>${tr('أكاديمية الأمن السيبراني', 'Académie de cybersécurité')}</b><span class="priv-ok">✓ ${tr('مفعّلة على هذا الجهاز', 'Activée sur cet appareil')}</span></div></div>
+          <div class="row-btns"><a class="btn btn-primary btn-sm" href="${this.R}">${tr('افتح الأكاديمية', 'Ouvrir')}</a><button type="button" class="btn btn-ghost btn-sm" data-priv="hide">${ic('eyeoff', 16)} ${tr('إخفاء الأكاديمية', 'Masquer')}</button></div>
+          <p class="hint">${tr('الإخفاء لا يحذف تقدّمك؛ يكفي إدخال الرمز من جديد لإظهارها.', 'Masquer ne supprime pas votre progression.')}</p>`
+        : `<form id="privForm" autocomplete="off"><div class="field"><label for="privCode">${tr('رمز الدخول', 'Code d’accès')}</label>
+            <div class="priv-in"><input class="input" id="privCode" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"><button type="button" class="icon-btn" data-priv="show" aria-label="${tr('إظهار الرمز', 'Afficher')}">${ic('eye', 18)}</button></div>
+            <span class="hint priv-msg" id="privMsg" role="status"></span></div>
+            <button class="btn btn-primary btn-sm" type="submit">${ic('lock', 16)} ${tr('تفعيل', 'Activer')}</button></form>`}
+        <div class="card list" style="margin-top:12px">
+          <a class="row" href="${this.WA}" target="_blank" rel="noopener"><span class="ri">💬</span><div class="rt"><b>${tr('تواصل عبر واتساب للحصول على رمز الدخول', 'Contacter via WhatsApp pour obtenir le code')}</b></div>${ic('chev', 18, 'class="flip muted"')}</a>
+          <a class="row" href="${this.IG}" target="_blank" rel="noopener"><span class="ri">📷</span><div class="rt"><b>${tr('تواصل عبر إنستغرام للحصول على رمز الدخول', 'Contacter via Instagram pour obtenir le code')}</b></div>${ic('chev', 18, 'class="flip muted"')}</a>
+        </div>
+      </div>`;
+  },
+  bind() {
+    const box = $('#privBox'); if (!box) return;
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-priv]'); if (!b) return;
+      if (b.dataset.priv === 'show') { const i = $('#privCode'), show = i.type === 'password'; i.type = show ? 'text' : 'password'; b.innerHTML = ic(show ? 'eyeoff' : 'eye', 18); b.setAttribute('aria-label', show ? tr('إخفاء الرمز', 'Masquer') : tr('إظهار الرمز', 'Afficher')); }
+      if (b.dataset.priv === 'hide') { const S2 = this.load(); S2.on = false; this.save(); UI.toast(tr('أُخفيت الأكاديمية، وتقدّمك محفوظ', 'Académie masquée, progression conservée')); Router.render(true); }
+    });
+    const f = $('#privForm'); if (!f) return;
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); const i = $('#privCode'), m = $('#privMsg'); let ok = null;
+      try { ok = await this.check(i.value); } catch (er) { m.textContent = tr('المتصفح لا يدعم التحقق هنا', 'Vérification impossible ici'); m.className = 'hint priv-msg bad'; return; }
+      if (ok === null) { m.textContent = tr('اكتب الرمز أولاً', 'Saisissez le code'); m.className = 'hint priv-msg bad'; i.focus(); return; }
+      if (!ok) { m.textContent = tr('الرمز غير صحيح', 'Code incorrect'); m.className = 'hint priv-msg bad'; i.classList.add('is-bad'); i.select(); return; }
+      const S2 = this.load(); S2.on = true; S2.at = S2.at || Date.now(); this.save(); i.value = '';
+      UI.toast(tr('✓ فُعّلت أكاديمية الأمن السيبراني', '✓ Académie activée')); Router.render(true);
+    });
+    $('#privCode').addEventListener('input', () => { $('#privCode').classList.remove('is-bad'); $('#privMsg').textContent = ''; });
+  }
+};
+
+/* =====================================================================
    🧩 Mod — تحميل الأكاديميات عند الطلب
    النواة (هذا الملف) تحوي الواجهة المشتركة والبيانات الخفيفة التي تحتاجها
    الرئيسية وخطة اليوم والتذكير وصاحبي والنسخ الاحتياطي. أما واجهات
@@ -4205,9 +4303,9 @@ const Offline = {
    الواجهة بين النواة والوحدة: الوحدة تنفّذ Object.assign(<Obj>, {...}) ثم Mod.ready(name).
    --------------------------------------------------------------------- */
 const Mod = {
-  ROUTES: { quran: 'quran', sira: 'sira', read: 'read', en: 'lang', fr: 'lang', de: 'lang' },
+  ROUTES: { quran: 'quran', sira: 'sira', read: 'read', nahw: 'nahw', cyber: 'cyber', en: 'lang', fr: 'lang', de: 'lang' },
   done: {}, _p: {},
-  need(route) { const m = this.ROUTES[route]; return m && !this.done[m] ? m : null; },
+  need(route) { const m = this.ROUTES[route]; if (m === 'cyber' && !CYBER.isOn()) return null; return m && !this.done[m] ? m : null; },
   ready(m) { this.done[m] = true; },
   load(m) {
     if (this.done[m]) return Promise.resolve();
@@ -4261,7 +4359,7 @@ const Router = {
     view.classList.remove('view-enter'); void view.offsetWidth; view.classList.add('view-enter');
     if (!keepScroll) window.scrollTo(0, 0);
     // تفعيل تبويب التنقل
-    const navId = ['en', 'fr', 'de', 'snap', 'words'].includes(name) ? 'langs' : name === 'path' || name === 'read' ? 'self' : name === 'tools' || name === 'favs' ? 'home' : ['quran', 'sira'].includes(name) ? 'quran' : name === 'tool' ? (toolById(arg)?.cat === 'ai' ? 'ai' : 'tools') : ['wallet', 'about', 'privacy', 'support', 'aiplan'].includes(name) ? 'settings' : name;
+    const navId = ['en', 'fr', 'de', 'snap', 'words'].includes(name) ? 'langs' : name === 'path' || name === 'read' || name === 'nahw' ? 'self' : name === 'cyber' ? 'settings' : name === 'tools' || name === 'favs' ? 'home' : ['quran', 'sira'].includes(name) ? 'quran' : name === 'tool' ? (toolById(arg)?.cat === 'ai' ? 'ai' : 'tools') : ['wallet', 'about', 'privacy', 'support', 'aiplan'].includes(name) ? 'settings' : name;
     $$('[data-nav]').forEach((a) => { const on = a.dataset.nav === navId; a.classList.toggle('active', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     // تشغيل الأداة
     if (name === 'tool') {
@@ -4277,7 +4375,7 @@ const Router = {
     if (name === 'tools') App.bindToolFilter();
     Ads.fill();
     if (name === 'ai') { const sr = $('#sahbiRoot'); if (sr) { const tool = toolById('sahbi'); App.trackUse('sahbi'); tool.render(sr, tool); } else { AI.bindSettings($('#view'), () => Router.render(true)); $('[data-ai-cta]')?.addEventListener('click', () => AI.showGuide()); } }
-    if (name === 'settings') App.bindSettings();
+    if (name === 'settings') { App.bindSettings(); CYBER.bind(); }
     try {
     if (name === 'en') { document.title = 'English Academy · Irtaqi'; EN.mount(arg); }
     if (name === 'fr') { document.title = 'Académie de français · Irtaqi'; FR.mount(arg); }
@@ -4286,6 +4384,8 @@ const Router = {
     if (name === 'path') { document.title = (Router.current().arg.startsWith('rel') ? (lang() === 'ar' ? 'بناء العلاقات' : 'Relations') : (lang() === 'ar' ? 'تطوير الشخصية' : 'Développement personnel')) + ' · ارتقِ'; PATHS.mount(arg); }
     if (name === 'quran') { document.title = (lang() === 'ar' ? 'حفظ القرآن الكريم' : 'Mémoriser le Coran') + ' · ارتقِ'; Q.mount(arg); }
     if (name === 'read') { document.title = (lang() === 'ar' ? 'نادي القارئ' : 'Club de lecture') + ' · ارتقِ'; RC.mount(arg); }
+    if (name === 'cyber' && CYBER.isOn() && Mod.done.cyber) { document.title = (lang() === 'ar' ? 'أكاديمية الأمن السيبراني' : 'Cybersécurité') + ' · ارتقِ'; CYBER.mount(arg); }
+    if (name === 'nahw') { document.title = (lang() === 'ar' ? 'أكاديمية النحو العربي' : 'Grammaire arabe') + ' · ارتقِ'; NAHW.mount(arg); }
     if (name === 'sira') { document.title = (lang() === 'ar' ? 'السيرة النبوية الشريفة' : 'La Sîra') + ' · ارتقِ'; SIRA.mount(arg); }
     if (name === 'words') { document.title = (lang() === 'ar' ? 'قاموسي' : 'Mon dictionnaire') + ' · ارتقِ'; Words.mount(); }
     } catch (e) { console.error(e); view.innerHTML = this._crash(); }
@@ -4376,7 +4476,7 @@ const App = {
   /* نسخة احتياطية: تصدير */
   exportData() {
     try {
-      const payload = { ...S, enProgress: EN.load(), frProgress: FR.load(), deProgress: DE.load(), words: Words.all(), quran: Q.load(), qacad: QA.load(), reading: RC.load(), paths: PATHS.load(), sira: SIRA.load(), exportedAt: new Date().toISOString(), appVersion: CONFIG.VERSION };
+      const payload = { ...S, enProgress: EN.load(), frProgress: FR.load(), deProgress: DE.load(), words: Words.all(), quran: Q.load(), qacad: QA.load(), reading: RC.load(), paths: PATHS.load(), sira: SIRA.load(), nahw: NAHW.load(), cyber: CYBER.load(), exportedAt: new Date().toISOString(), appVersion: CONFIG.VERSION };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = `polycop-dz-backup-${dayKey()}.json`;
@@ -4396,7 +4496,7 @@ const App = {
     if (data.enProgress) { EN.P = Object.assign(EN.defaults(), data.enProgress); EN.save(); }
     if (data.frProgress) { FR.P = Object.assign(FR.defaults(), data.frProgress); FR.save(); }
     if (data.deProgress) { DE.P = Object.assign(DE.defaults(), data.deProgress); DE.save(); }
-    delete data.exportedAt; delete data.appVersion; delete data.enProgress; delete data.frProgress; delete data.deProgress; if (Array.isArray(data.words)) { Words._all = data.words; Words.save(); } delete data.words; if (data.quran && typeof data.quran === 'object') { Q.P = Object.assign(Q.defaults(), data.quran); Q.save(); } delete data.quran; if (data.paths && typeof data.paths === 'object') { PATHS.P = data.paths; PATHS.save(); PATHS.P = null; } delete data.paths; if (data.sira && typeof data.sira === 'object') { try { localStorage.setItem(SIRA.KEY, JSON.stringify(data.sira)); SIRA.st = null; } catch (e) {} } delete data.sira; if (data.qacad && typeof data.qacad === 'object') { try { localStorage.setItem(QA.KEY, JSON.stringify(data.qacad)); QA.st = null; } catch (e) {} } delete data.qacad; if (data.reading && typeof data.reading === 'object') { try { localStorage.setItem(RC.KEY, JSON.stringify(data.reading)); RC.st = null; } catch (e) {} } delete data.reading;
+    delete data.exportedAt; delete data.appVersion; delete data.enProgress; delete data.frProgress; delete data.deProgress; if (Array.isArray(data.words)) { Words._all = data.words; Words.save(); } delete data.words; if (data.quran && typeof data.quran === 'object') { Q.P = Object.assign(Q.defaults(), data.quran); Q.save(); } delete data.quran; if (data.paths && typeof data.paths === 'object') { PATHS.P = data.paths; PATHS.save(); PATHS.P = null; } delete data.paths; if (data.sira && typeof data.sira === 'object') { try { localStorage.setItem(SIRA.KEY, JSON.stringify(data.sira)); SIRA.st = null; } catch (e) {} } delete data.sira; if (data.nahw && typeof data.nahw === 'object') { try { localStorage.setItem(NAHW.KEY, JSON.stringify(data.nahw)); NAHW.st = null; } catch (e) {} } delete data.nahw; if (data.cyber && typeof data.cyber === 'object') { try { localStorage.setItem(CYBER.KEY, JSON.stringify(data.cyber)); CYBER.st = null; } catch (e) {} } delete data.cyber; if (data.qacad && typeof data.qacad === 'object') { try { localStorage.setItem(QA.KEY, JSON.stringify(data.qacad)); QA.st = null; } catch (e) {} } delete data.qacad; if (data.reading && typeof data.reading === 'object') { try { localStorage.setItem(RC.KEY, JSON.stringify(data.reading)); RC.st = null; } catch (e) {} } delete data.reading;
     S = deepMerge(DEFAULT_STATE(), data);
     S.onboarded = true;
     Store.save();
@@ -4406,7 +4506,7 @@ const App = {
   async wipeData() {
     const ok = await UI.confirm({ title: t('wipe_q'), body: t('wipe_desc'), okLabel: t('wipe_btn'), danger: true });
     if (!ok) return;
-    Store.wipe(); AI.clear(); EN.reset(); FR.reset(); DE.reset(); Words.reset(); Q.reset(); QA.reset(); RC.reset(); try { caches.delete(QA.AC); } catch (e) {} PATHS.reset(); try { localStorage.removeItem(SIRA.KEY); Object.keys(localStorage).filter((k) => k.startsWith('pdzs:')).forEach((k) => localStorage.removeItem(k)); SIRA.st = null; } catch (e) {} try { localStorage.removeItem(EN.LS_CONTENT); localStorage.removeItem(FR.LS_CONTENT); localStorage.removeItem(DE.LS_CONTENT); } catch (e) {} location.hash = '#/home'; location.reload();
+    Store.wipe(); AI.clear(); EN.reset(); FR.reset(); DE.reset(); Words.reset(); Q.reset(); QA.reset(); RC.reset(); NAHW.reset(); CYBER.reset(); try { caches.delete(QA.AC); } catch (e) {} PATHS.reset(); try { localStorage.removeItem(SIRA.KEY); Object.keys(localStorage).filter((k) => k.startsWith('pdzs:')).forEach((k) => localStorage.removeItem(k)); SIRA.st = null; } catch (e) {} try { localStorage.removeItem(EN.LS_CONTENT); localStorage.removeItem(FR.LS_CONTENT); localStorage.removeItem(DE.LS_CONTENT); } catch (e) {} location.hash = '#/home'; location.reload();
   }
 };
 
