@@ -1077,7 +1077,7 @@ Object.assign(QA, {
           if (!hist.length) chat.innerHTML = '';
           hist.push({ role: 'user', text }); chat.insertAdjacentHTML('beforeend', `<div class="sr-m user">${esc(text)}</div>`);
           const box = document.createElement('div'); box.className = 'sr-m model'; box.innerHTML = '<span class="spin"></span>'; chat.appendChild(box); chat.scrollTop = chat.scrollHeight; inp.value = ''; btn.disabled = true;
-          try { let acc = ''; const out = await AI.generate({ tool: 'quran', system: sys, messages: hist.slice(-10).map((x) => ({ role: x.role, text: x.text })), onDelta: (d) => { acc += d; box.innerHTML = `<div class="md">${MD.render(acc)}</div>`; chat.scrollTop = chat.scrollHeight; } }); const txt = out || acc; hist.push({ role: 'model', text: txt }); box.innerHTML = `<div class="md">${MD.render(txt)}</div>`; }
+          try { let acc = ''; const out = await AI.generate({ tool: 'quran', system: sys, messages: hist.slice(-10).map((x) => ({ role: x.role, text: x.text })), onDelta: (d) => { acc = d; box.innerHTML = `<div class="md">${MD.render(acc)}</div>`; chat.scrollTop = chat.scrollHeight; } }); const txt = out || acc; hist.push({ role: 'model', text: txt }); box.innerHTML = `<div class="md">${MD.render(txt)}</div>`; }
           catch (e) { hist.pop(); box.remove(); chat.lastElementChild?.remove(); if (e?.kind !== 'douro') UI.toast(e?.kind === 'nokey' ? tr('أضف مفتاح Gemini', 'Clé requise') : (e?.message || tr('الخدمة غير متاحة الآن — الحفظ يعمل دونها', 'Service indisponible')), 'error'); }
           btn.disabled = false; chat.scrollTop = chat.scrollHeight;
         };

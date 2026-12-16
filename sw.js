@@ -10,7 +10,7 @@
    مهم: غيّر VERSION عند كل نشر جديد حتى يحصل المستخدمون على التحديث.
    ===================================================================== */
 
-const APPV = '4.10.0';
+const APPV = '4.17.0';
 const VERSION = `pdz-v${APPV}`;
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;

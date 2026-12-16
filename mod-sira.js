@@ -283,7 +283,7 @@ Object.assign(SIRA, {
           inp.value = ''; btn.disabled = true;
           try {
             let acc = '';
-            const out = await AI.generate({ tool: 'sira', system: sys, messages: hist.slice(-10).map((x) => ({ role: x.role, text: x.text })), onDelta: (d) => { acc += d; box.innerHTML = `<div class="md">${MD.render(acc)}</div>`; chat.scrollTop = chat.scrollHeight; } });
+            const out = await AI.generate({ tool: 'sira', system: sys, messages: hist.slice(-10).map((x) => ({ role: x.role, text: x.text })), onDelta: (d) => { acc = d; box.innerHTML = `<div class="md">${MD.render(acc)}</div>`; chat.scrollTop = chat.scrollHeight; } });
             const txt = out || acc; hist.push({ role: 'model', text: txt }); box.innerHTML = `<div class="md">${MD.render(txt)}</div>`;
           } catch (e) { hist.pop(); box.remove(); chat.lastElementChild?.remove(); this.aiErr(e); }
           btn.disabled = false; chat.scrollTop = chat.scrollHeight;
