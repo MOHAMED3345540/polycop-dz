@@ -1,4 +1,4 @@
-/* ارتقِ v4.17.0 — وحدة خاصة: أكاديمية الأمن السيبراني (تُحمَّل فقط بعد التفعيل من الإعدادات) */
+/* ارتقِ v4.30.0 — وحدة خاصة: أكاديمية الأمن السيبراني (تُحمَّل فقط بعد التفعيل من الإعدادات) */
 (() => { const s = document.createElement('style'); s.dataset.mod = 'cyber'; s.textContent = ".sr-hero{display:flex;align-items:center;gap:16px;padding:18px;border-radius:22px;margin-bottom:12px;color:#F6F1E3;\n  background:radial-gradient(120% 140% at 100% 0%,#2E7D68 0%,#17483D 55%,#0F2F29 100%);box-shadow:0 14px 34px -18px rgba(15,47,41,.8);position:relative;overflow:hidden}.sr-hero::after{content:\"\";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;border:1px solid rgba(232,200,110,.25);box-shadow:0 0 0 18px rgba(232,200,110,.06),0 0 0 40px rgba(232,200,110,.04)}.sr-hi{display:flex;flex-direction:column;gap:4px;min-width:0;position:relative;z-index:1}.sr-hi b{font-size:19px}.sr-hi span{font-size:13px;opacity:.85}.sr-steps{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;font-size:11.5px}.sr-steps i{font-style:normal;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.1);opacity:.65}.sr-steps i.on{background:#E8C86E;color:#1B2B26;opacity:1;font-weight:700}.sr-steps em{font-style:normal;opacity:.5}.sr-next{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);margin-bottom:10px;color:var(--text);box-shadow:var(--shadow-sm,0 2px 8px rgba(0,0,0,.05))}.sr-next>span{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:18px;color:#fff;background:linear-gradient(160deg,#2E7D68,#17483D)}.sr-next div{flex:1;display:flex;flex-direction:column;min-width:0}.sr-next small{color:var(--brand);font-weight:700;font-size:12px}.sr-next b{font-size:16px}.sr-next em{font-style:normal;color:var(--muted);font-size:12.5px}.sr-next.done>span{background:linear-gradient(160deg,#E8C86E,#B8860B)}.sr-unit{padding:4px 10px 10px}.sr-les{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:12px;color:var(--text)}.sr-les:hover{background:var(--surface-2)}.sr-les.cur{background:color-mix(in srgb,var(--brand) 9%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 40%,transparent)}.sr-dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700;background:var(--surface-2);color:var(--muted)}.sr-les.l1 .sr-dot,.sr-les.l2 .sr-dot{background:#E8F5EF}.sr-les.l3 .sr-dot{background:#FDF3D7}.sr-les.l4 .sr-dot{background:#E8C86E}.sr-les div{flex:1;display:flex;flex-direction:column;min-width:0}.sr-les b{font-size:14px;font-weight:600}.sr-les small{color:var(--muted);font-size:11.5px}.sr-les em{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap}.sr-note{margin:14px 4px}.sr-bar{height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin:2px 0 8px}.sr-bar i{display:block;height:100%;background:linear-gradient(90deg,#2E7D68,#E8C86E);transition:width .35s}.sr-crumbs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;padding-bottom:2px}.sr-crumbs::-webkit-scrollbar{display:none}.sr-crumbs button{flex:none;padding:4px 10px;border-radius:99px;font-size:12px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}.sr-crumbs button.past{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 35%,transparent)}.sr-crumbs button.on{background:var(--brand);color:#fff;border-color:transparent}.sr-crumbs button[disabled]{opacity:.45}.sr-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px}.sr-card h2{font-size:18px;margin:0 0 10px}.sr-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.sr-meta span{padding:4px 10px;border-radius:99px;background:var(--surface-2);font-size:12.5px}.sr-meta .good{color:#15803D}.sr-lead{font-size:16.5px;line-height:1.9}.sr-plan{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--surface-2)}.sr-plan ul{margin:6px 0 0;padding-inline-start:20px;line-height:1.9}.sr-qq{font-size:16.5px;font-weight:700;line-height:1.8;margin:6px 0 12px}.sr-opts.tf{flex-direction:row}.sr-opts.tf .sr-opt{flex:1;text-align:center}[data-theme=\"dark\"] .sr-les.l1 .sr-dot,[data-theme=\"dark\"] .sr-les.l2 .sr-dot{background:#173A32}[data-theme=\"dark\"] .sr-les.l3 .sr-dot{background:#3A3017}.cy-rules{padding-inline-start:20px;line-height:1.9;margin:6px 0}\n.cy-en{display:block;font-size:11.5px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;text-align:start}\n.sr-les.cy-pend{opacity:.7;cursor:default}\n.cy-goal{cursor:default}\n.cy-terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}\n.cy-terms>div{display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;background:var(--surface-2)}\n.cy-terms b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--brand)}.cy-terms small{color:var(--muted);line-height:1.6}\n.cy-code{display:flex;flex-direction:column;gap:6px;margin:8px 0}\n.cy-code>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:var(--surface-2)}\n.cy-code code,.cy-steps code,.cy-q code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;direction:ltr;unicode-bidi:isolate;text-align:left}\n.cy-code span{font-size:13px;color:var(--muted)}\n.cy-ref{display:block;margin-top:6px;font-size:13px;color:var(--brand)}\n.cy-vbox{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0b1220;margin-bottom:8px;cursor:pointer}\n.cy-vbox img{width:100%;height:100%;object-fit:cover;opacity:.85}.cy-vbox iframe{width:100%;height:100%;border:0}\n.cy-play{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;padding:10px 18px;border-radius:99px;border:none;background:rgba(0,0,0,.6);color:#fff;font:inherit;font-weight:700;cursor:pointer}\n.cy-vt{display:block;line-height:1.6}\n.cy-inrow{display:flex;gap:6px}.cy-inrow .input{flex:1}\n.cy-mist{padding:8px 12px;border-radius:12px;background:var(--surface-2);margin-bottom:8px}.cy-mist p{margin:0 0 4px;line-height:1.8}\n.cy-mist .bad{color:var(--danger)}.cy-mist .good,.cy-gate .good{color:var(--ok)}\n.cy-sim{font-size:12.5px;line-height:1.7;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--warn,#d97706) 12%,var(--surface));margin-bottom:10px}\n.cy-steps{padding-inline-start:20px;margin:0 0 10px;line-height:1.8}\n.cy-steps li{opacity:.6}.cy-steps li.cur{opacity:1;font-weight:700}.cy-steps li.done{opacity:.85;color:var(--ok)}.cy-steps li.done span::before{content:\"✓ \"}\n.cy-steps details{font-weight:400;font-size:12.5px}\n.cy-term{background:#0b1220;color:#d7e3f4;border-radius:12px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;text-align:left}\n.cy-term pre{margin:0;max-height:260px;overflow:auto;white-space:pre;font:inherit;font-size:12px;line-height:1.5}\n.cy-line{display:flex;gap:6px;align-items:center;margin-top:6px}.cy-line span{color:#7ee787;white-space:nowrap}\n.cy-line input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:inherit;font:inherit;caret-color:#7ee787}\n.cy-gate{list-style:none;padding:0;margin:6px 0 12px;line-height:1.9}\n\n.cy-week{display:flex;gap:5px;margin-top:8px}.cy-week i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35)}.cy-week i.on{background:#E8C86E;border-color:#E8C86E}.cy-week i.today{outline:2px solid rgba(255,255,255,.55);outline-offset:1px}\n.cy-ev{background:var(--surface-2);border-radius:12px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre;text-align:left;margin:0 0 10px}\n.cy-card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);margin:8px 0}.cy-card small{color:var(--muted)}.cy-card em{font-style:normal;font-size:12px;color:var(--muted);text-align:left}\n.cy-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.cy-badges>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 8px;border-radius:14px;background:var(--surface-2);opacity:.6}.cy-badges>div.on{opacity:1;border:1px solid var(--line)}.cy-badges span{font-size:26px}.cy-badges small{color:var(--muted);font-size:12px;line-height:1.5}\n.cy-hintp{margin:6px 0;padding:8px 12px;border-radius:12px;background:var(--surface-2)}\n.cy-hint summary{cursor:pointer;color:var(--muted);font-size:13px}\n.cy-tools{display:flex;justify-content:flex-end;gap:6px;margin:6px 0}\n.cy-plan{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.cy-plan a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--surface-2);color:var(--text)}.cy-plan a>span{font-size:20px}.cy-plan b{display:block;font-size:14.5px}.cy-plan small{color:var(--muted);font-size:12.5px}\n.cy-menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}.cy-menu a{position:relative;display:flex;align-items:center;gap:8px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--text)}.cy-menu a span{font-size:20px}.cy-menu a b{font-size:14px}.cy-menu em{position:absolute;top:6px;inset-inline-end:8px;font-style:normal;font-size:11px;font-weight:800;background:var(--brand);color:#fff;border-radius:99px;padding:1px 7px}\n.cy-lbl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);margin-bottom:10px}.cy-warn{color:var(--danger);font-weight:700;font-size:13.5px}\n.cy-note{cursor:pointer}.cy-note .md{max-height:9.5em;overflow:hidden}\n.cy-bar{display:grid;grid-template-columns:minmax(110px,auto) 1fr 44px;align-items:center;gap:10px;margin:8px 0}.cy-bar span{font-size:13.5px}.cy-bar>div{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}.cy-bar i{display:block;height:100%;background:var(--brand);border-radius:99px}.cy-bar b{font-size:13px;text-align:end}\n.cy-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-bottom:8px}\n.cy-mrow{padding:10px 0;border-top:1px solid var(--line)}.cy-mh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cy-mh b{font-size:14px}.cy-mh small{color:var(--muted);font-size:12px;white-space:nowrap}\n.cy-cells{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.cy-cells>*{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:var(--surface-2);color:var(--muted)}.cy-cells .c3{background:color-mix(in srgb,var(--ok) 18%,var(--surface))}.cy-cells .c2{background:color-mix(in srgb,var(--brand) 14%,var(--surface))}\n.cy-xq .sr-opt.sel{border-color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}\n\n.cy-ed{width:100%;box-sizing:border-box;min-height:190px;margin:8px 0;background:#0b1220;color:#d7e3f4;border:1px solid var(--line,#2a3446);border-radius:12px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;text-align:left;tab-size:4;resize:vertical;white-space:pre;overflow:auto}\n.cy-ed:focus{outline:2px solid var(--brand);outline-offset:1px}\n.cy-ptask{padding:10px 12px;border-radius:12px;background:var(--surface-2);line-height:1.8}.cy-ptask p{margin:4px 0}.cy-ptask code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}\n.cy-pyres{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--surface-2);line-height:1.7;font-weight:600}.cy-pyres.good{color:var(--ok)}.cy-pyres.bad{color:var(--danger)}\n"; document.head.appendChild(s); })();
 /* ---------- 🖥 محاكي طرفية تعليمي (ليس Linux حقيقياً) ----------
    يحاكي سلوك bash وGNU coreutils لمجموعة صغيرة من الأوامر على نظام ملفات في الذاكرة،
@@ -8,7 +8,10 @@ const CyTerm = {
     const fs = {};
     (spec.fs || []).concat(spec.pre || []).forEach(([p, t, m, o, g, c]) => { fs[p] = { t, m, o, g, c: c || '', mt: 'Dec 15 10:00' }; });
     const procs = (spec.procs || []).map((x) => ({ ...x }));
-    return { fs, cwd: spec.start || '/home/student', user: 'student', groups: spec.groups || ['student'], hist: [], last: '', procs, sig: [], npid: 2100, net: spec.net || null, sys: spec.sys || null, vars: {}, rc: 0, steps: 0, svcs: (spec.svcs || []).map((x) => ({ ...x })), journal: spec.journal || [], pkgs: spec.pkgs || [], socks: (spec.socks || []).map((x) => ({ ...x })), neigh: (spec.net?.neigh || []).map((x) => x.slice()) };
+    const S = { fs, cwd: spec.start || '/home/student', user: 'student', groups: spec.groups || ['student'], hist: [], last: '', procs, sig: [], npid: 2100, net: spec.net || null, sys: spec.sys || null, vars: {}, rc: 0, steps: 0, svcs: (spec.svcs || []).map((x) => ({ ...x })), journal: spec.journal || [], pkgs: spec.pkgs || [], socks: (spec.socks || []).map((x) => ({ ...x })), neigh: (spec.net?.neigh || []).map((x) => x.slice()), gitOn: !!spec.git, gitcfg: spec.gitcfg ? { ...spec.gitcfg } : undefined };
+    /* أوامر تمهيد صامتة (مثل بناء تاريخ Git للتحدي) */
+    if (spec.boot) { spec.boot.forEach((l) => this.run(S, l)); S.hist = []; S.last = ''; S.pipe = []; if (spec.bootCwd) S.cwd = spec.bootCwd; if (spec.bootCfg === false) S.gitcfg = undefined; }
+    return S;
   },
   norm(S, p) {
     if (!p || p === '~') p = '/home/student'; else if (p.startsWith('~/')) p = '/home/student' + p.slice(1);
@@ -37,6 +40,15 @@ const CyTerm = {
     }
     return m;
   },
+  glob(S, pat) {
+    if (!/[*?]/.test(pat)) return [pat];
+    const i = pat.lastIndexOf('/'), dir = i >= 0 ? pat.slice(0, i) || '/' : '', bp = pat.slice(i + 1), dp = this.norm(S, dir || '.');
+    if (!S.fs[dp] || S.fs[dp].t !== 'd' || !this.can(S, S.fs[dp], 'r')) return [pat];
+    const re = new RegExp('^' + bp.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$');
+    const hits = this.kids(S, dp).filter((k) => re.test(k) && (bp.startsWith('.') || !k.startsWith('.'))).sort().map((k) => (dir ? (dir === '/' ? '/' : dir + '/') : '') + k);
+    return hits.length ? hits : [pat];
+  },
+  splitG(S, line) { const out = []; const re = /"([^"]*)"|'([^']*)'|(\S+)/g; let m; while ((m = re.exec(line))) { if (m[3] != null) out.push(...this.glob(S, m[3])); else out.push(m[1] ?? m[2]); } return out; },
   split(line) { const out = []; const re = /"([^"]*)"|'([^']*)'|(\S+)/g; let m; while ((m = re.exec(line))) out.push(m[1] ?? m[2] ?? m[3]); return out; },
   /* تقسيم الأنبوب | خارج علامات التنصيص */
   pipes(line) { const segs = []; let cur = '', q = null; for (const ch of line) { if (q) { if (ch === q) q = null; cur += ch; } else if (ch === '"' || ch === "'") { q = ch; cur += ch; } else if (ch === '|') { segs.push(cur); cur = ''; } else cur += ch; } segs.push(cur); return segs.map((x) => x.trim()); },
@@ -90,7 +102,7 @@ const CyTerm = {
       return;
     }
     if ((m = /^for\s+([A-Za-z_]\w*)\s+in\s+([\s\S]*?);?\s*do\s+([\s\S]*?);?\s*done$/.exec(c))) {
-      const items = this.expand(S, m[2]).trim().split(/\s+/).filter(Boolean);
+      const items = this.expand(S, m[2]).trim().split(/\s+/).filter(Boolean).flatMap((x) => this.glob(S, x));
       for (const it of items) { S.vars[m[1]] = it; this.seq(S, m[3], lvl + 1); }
       return;
     }
@@ -117,6 +129,11 @@ const CyTerm = {
       if (q === "'") { if (ch === "'") q = null; out += ch; continue; }
       if (ch === "'" && !q) { q = "'"; out += ch; continue; }
       if (ch === '"') { q = q === '"' ? null : '"'; out += ch; continue; }
+      if (ch === '$' && str[i + 1] === '(') {
+        let d = 0, j = i + 1; for (; j < str.length; j++) { if (str[j] === '(') d++; else if (str[j] === ')' && --d === 0) break; }
+        const inner = str.slice(i + 2, j), save = S.outs; S.outs = []; this.seq(S, inner, 1); const res = S.outs.filter((x) => x !== '').join('\n'); S.outs = save;
+        out += q === '"' ? res.replace(/\n+$/, '') : res.trim().replace(/\s*\n\s*/g, ' '); i = j; continue;
+      }
       if (ch === '$') {
         const r = /^\$(?:\{([A-Za-z_]\w*)\}|([A-Za-z_]\w*)|(\?)|(#))/.exec(str.slice(i));
         if (r) { const k = r[1] || r[2]; out += r[3] ? String(S.rc ?? 0) : r[4] ? '0' : k === 'USER' ? S.user : k === 'HOME' ? '/home/' + S.user : k === 'PWD' ? S.cwd : (S.vars[k] ?? ''); i += r[0].length - 1; continue; }
@@ -142,7 +159,7 @@ const CyTerm = {
   },
   exec(S, line, stdin) {
     let redir = null, app = false; const gt = line.match(/^(.*?)\s*(>>?)\s*(\S+)\s*$/); if (gt && /^(echo|printf)\b/.test(line)) { redir = gt[3]; app = gt[2] === '>>'; line = gt[1]; }
-    const a = this.split(line), cmd = a[0], args = a.slice(1), flags = args.filter((x) => /^-[a-zA-Z]+$/.test(x)).join('').replace(/-/g, ''), ops = args.filter((x) => !/^-[a-zA-Z]+$/.test(x));
+    const a = this.splitG(S, line), cmd = a[0], args = a.slice(1), flags = args.filter((x) => /^-[a-zA-Z]+$/.test(x)).join('').replace(/-/g, ''), ops = args.filter((x) => !/^-[a-zA-Z]+$/.test(x));
     S.lastCmd = { cmd, flags, args }; S.pipe.push(S.lastCmd);
     const fs = S.fs, out = [];
     const nf = (c, p) => `${c}: cannot access '${p}': No such file or directory`;
@@ -159,7 +176,7 @@ const CyTerm = {
       }
       case 'pwd': out.push(S.cwd); break;
       case 'clear': S.clear = true; break;
-      case 'help': out.push('الأوامر المدعومة في هذه المحاكاة:', 'whoami id pwd ls [-l -a] cd', 'mkdir touch cat echo [> ملف]', 'rm rmdir chmod history clear', 'grep [-i -n -v -c -r] find [-name -type]', 'head tail [-n] wc [-l]   والأنبوب |'); if (S.procs.length) out.push('ps [aux -ef] pgrep [-f] kill [-9 -15 -l]'); if (S.sys) out.push('uname [-r -a] hostname nproc', 'free [-h] df [-h]'); if (S.net) out.push('ip a   ip route   ip neigh   ping -c', 'nslookup   getent hosts   curl [-I -v -k]', 'ip link   ip route get   tracepath   tcpdump -nr'); if (S.socks.length) out.push('ss [-t -u -l -n -a -p]'); out.push('[ ] test   if/for   VAR=قيمة   && ||   bash ملف.sh', 'getent passwd|group   groups'); if (S.svcs.length) out.push('systemctl status|list-units|is-active   journalctl -u -n -p'); if (S.pkgs.length) out.push('apt list --installed|--upgradable   apt show   dpkg -l'); break;
+      case 'help': out.push('الأوامر المدعومة في هذه المحاكاة:', 'whoami id pwd ls [-l -a] cd', 'mkdir touch cat echo [> ملف]', 'rm rmdir chmod history clear', 'grep [-i -n -v -c -r] find [-name -type]', 'head tail [-n] wc [-l]   والأنبوب |', 'printf [> ملف]   $(أمر)   *.log'); if (S.gitOn) out.push('git init|config|status|add|rm|commit|log|show|diff|restore|branch|switch|merge'); if (S.procs.length) out.push('ps [aux -ef] pgrep [-f] kill [-9 -15 -l]'); if (S.sys) out.push('uname [-r -a] hostname nproc', 'free [-h] df [-h]'); if (S.net) out.push('ip a   ip route   ip neigh   ping -c', 'nslookup   getent hosts   curl [-I -v -k]', 'ip link   ip route get   tracepath   tcpdump -nr'); if (S.socks.length) out.push('ss [-t -u -l -n -a -p]'); out.push('[ ] test   if/for   VAR=قيمة   && ||   bash ملف.sh', 'getent passwd|group   groups'); if (S.svcs.length) out.push('systemctl status|list-units|is-active   journalctl -u -n -p'); if (S.pkgs.length) out.push('apt list --installed|--upgradable   apt show   dpkg -l'); break;
       case 'history': S.hist.forEach((h, i) => out.push(`${String(i + 1).padStart(5)}  ${h}`)); break;
       case 'cd': {
         const p = this.norm(S, ops[0] || '~'), n = fs[p], name = ops[0] || '~';
@@ -212,15 +229,16 @@ const CyTerm = {
         });
         break;
       }
-      case 'echo': {
-        const text = ops.join(' ');
-        if (!redir) { out.push(text); break; }
+      case 'echo': case 'printf': {
+        let text = ops.join(' '), nl = '\n';
+        if (cmd === 'printf') { if (!ops.length) { out.push('printf: usage: printf format [arguments]'); break; } let k = 1; text = ops[0].replace(/%s/g, () => ops[k++] ?? '').replace(/\\n/g, '\n').replace(/\\t/g, '\t'); nl = ''; }
+        if (!redir) { out.push(text.replace(/\n$/, '')); break; }
         const p = this.norm(S, redir), n = fs[p], dir = fs[this.parent(p)], r = this.reach(S, p);
         if (r !== true && r !== 'nodir') { out.push(`bash: ${redir}: Permission denied`); break; }
         if (!dir || r === 'nodir') { out.push(`bash: ${redir}: No such file or directory`); break; }
-        if (n) { if (n.t === 'd') { out.push(`bash: ${redir}: Is a directory`); break; } if (!this.can(S, n, 'w')) { out.push(`bash: ${redir}: Permission denied`); break; } n.c = (app ? n.c : '') + text + '\n'; n.mt = 'Dec 15 10:05'; break; }
+        if (n) { if (n.t === 'd') { out.push(`bash: ${redir}: Is a directory`); break; } if (!this.can(S, n, 'w')) { out.push(`bash: ${redir}: Permission denied`); break; } n.c = (app ? n.c : '') + text + nl; n.mt = 'Dec 15 10:05'; break; }
         if (!this.can(S, dir, 'w') || !this.can(S, dir, 'x')) { out.push(`bash: ${redir}: Permission denied`); break; }
-        fs[p] = { t: 'f', m: 0o644, o: S.user, g: S.user, c: text + '\n', mt: 'Dec 15 10:05' }; break;
+        fs[p] = { t: 'f', m: 0o644, o: S.user, g: S.user, c: text + nl, mt: 'Dec 15 10:05' }; break;
       }
       case 'rm': case 'rmdir': {
         if (!ops.length) { out.push(`${cmd}: missing operand`); break; }
@@ -269,6 +287,7 @@ const CyTerm = {
           }
           const r = this.readf(S, t, 'grep'); if (r.e) { out.push(r.e); return; } scan(r.c, many ? t : '');
         });
+        if (flags.includes('q')) { S.rcx = out.some((x) => !/^grep: /.test(x)) ? 0 : out.length ? 2 : 1; out.length = 0; }
         break;
       }
       case 'find': {
@@ -538,6 +557,7 @@ const CyTerm = {
         if (!args.includes('-c')) out.push('(المحاكاة توقفت بعد 4 حزم.', 'في Linux الحقيقي يستمر ping حتى Ctrl+C،', 'لذلك استعمل ‎-c)');
         break;
       }
+      case 'git': { const r = this.git(S, args); if (r) out.push(r); break; }
       case 'sudo': case 'su': out.push(`${cmd}: غير مدعوم في هذه المحاكاة.`, 'أنت مستخدم عادي بلا صلاحيات إدارة.'); break;
       default:
         if (/^\.?\.?\//.test(cmd)) { const p = this.norm(S, cmd), n = S.fs[p], r = this.reach(S, p); if (r !== true || !n) { out.push(`bash: ${cmd}: ${r === false ? 'Permission denied' : 'No such file or directory'}`); S.rcx = r === false ? 126 : 127; break; } if (n.t === 'd') { out.push(`bash: ${cmd}: Is a directory`); S.rcx = 126; break; } if (!this.can(S, n, 'x') || !this.can(S, n, 'r')) { out.push(`bash: ${cmd}: Permission denied`); S.rcx = 126; break; } return this.exec(S, 'bash ' + cmd, stdin); }
@@ -561,11 +581,233 @@ const CyTerm = {
       case 'all': return c.of.every((x) => this.check(S, x));
       case 'ranarg': return (S.pipe || []).some((x) => x.cmd === c.cmd && (c.any || [c.arg]).some((a) => x.args.includes(a)));
       case 'missing': return !S.fs[c.path];
+      case 'git': return this.gCheck(S, c);
       case 'outre': return new RegExp(c.re).test(S.last || '');
     }
     return false;
   }
 };
+/* ---------- 🌿 محاكي Git تعليمي داخل CyTerm (ليس Git حقيقياً) ----------
+   يحاكي: init، config، status، add، rm [--cached]، commit -m، log [--oneline -p]، show، diff [--staged]،
+   restore [--staged]، branch، switch [-c]، checkout [-b]، merge (تقديم سريع أو دمج ثلاثي مع تعارضات)، و.gitignore.
+   الهدف: فهم الحالات الثلاث (العمل/التجهيز/المستودع) وأن التاريخ لا يُنسى. */
+Object.assign(CyTerm, {
+  gHash(s) { let out = ''; for (let k = 0; k < 5; k++) { let h = 0x811c9dc5 ^ k; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } out += h.toString(16).padStart(8, '0'); } return out; },
+  gRepo(S) { const g = S.git || {}; let d = S.cwd; for (;;) { if (g[d]) return g[d]; if (d === '/') return null; d = this.parent(d); } },
+  gWork(S, R) { const pre = R.root === '/' ? '/' : R.root + '/', t = {}; Object.keys(S.fs).forEach((p) => { if (!p.startsWith(pre) || S.fs[p].t !== 'f') return; const rel = p.slice(pre.length); if (rel === '.git' || rel.startsWith('.git/')) return; t[rel] = S.fs[p].c; }); return t; },
+  gIgnored(S, R, rel) {
+    const gi = S.fs[(R.root === '/' ? '' : R.root) + '/.gitignore']; if (!gi) return false;
+    const name = rel.split('/').pop();
+    let ign = false;
+    gi.c.split('\n').map((x) => x.trim()).filter((x) => x && !x.startsWith('#')).forEach((raw) => {
+      const neg = raw.startsWith('!'), pat = neg ? raw.slice(1) : raw; let hit;
+      if (pat.endsWith('/')) { const d = pat.slice(0, -1).replace(/^\//, ''); hit = rel.split('/').slice(0, -1).includes(d) || rel.startsWith(d + '/'); }
+      else { const re = new RegExp('^' + pat.replace(/^\//, '').replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]') + '$'); hit = pat.includes('/') ? re.test(rel) : re.test(name) || rel.split('/').slice(0, -1).some((seg) => re.test(seg)); }
+      if (hit) ign = !neg;
+    });
+    return ign;
+  },
+  gHead(R) { return R.branches[R.head] || null; },
+  gTree(R, id) { return id ? R.commits[id].tree : {}; },
+  gAnc(R, a, b) { /* هل a سلف لـ b؟ */ const seen = new Set(), st = [b]; while (st.length) { const x = st.pop(); if (!x || seen.has(x)) continue; if (x === a) return true; seen.add(x); st.push(...R.commits[x].parents); } return false; },
+  gChain(R, id) { const out = [], seen = new Set(), st = [id]; while (st.length) { const x = st.shift(); if (!x || seen.has(x)) continue; seen.add(x); out.push(x); st.push(...R.commits[x].parents); } return out.sort((a, b) => R.commits[b].n - R.commits[a].n); },
+  gDiff(a, b, name) {
+    const A = a == null ? [] : a.replace(/\n$/, '').split('\n'), B = b == null ? [] : b.replace(/\n$/, '').split('\n'), out = [`diff --git a/${name} b/${name}`];
+    if (a == null) out.push('new file mode 100644'); if (b == null) out.push('deleted file mode 100644');
+    out.push(`--- ${a == null ? '/dev/null' : 'a/' + name}`, `+++ ${b == null ? '/dev/null' : 'b/' + name}`);
+    /* فرق بسيط بأطول تسلسل مشترك */
+    const n = A.length, m = B.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    let i = 0, j = 0; out.push(`@@ -1,${n} +1,${m} @@`);
+    while (i < n || j < m) { if (i < n && j < m && A[i] === B[j]) { out.push(' ' + A[i]); i++; j++; } else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { out.push('+' + B[j]); j++; } else { out.push('-' + A[i]); i++; } }
+    return out;
+  },
+  gTreeDiff(t1, t2) { return [...new Set([...Object.keys(t1), ...Object.keys(t2)])].sort().filter((k) => t1[k] !== t2[k]); },
+  gState(S, R) {
+    const head = this.gTree(R, this.gHead(R)), W = this.gWork(S, R), I = R.index;
+    const cf = R.conflicts || [], staged = this.gTreeDiff(head, I).filter((k) => !cf.includes(k)).map((k) => [k in head ? (k in I ? 'modified' : 'deleted') : 'new file', k]);
+    const unstaged = Object.keys(I).sort().filter((k) => W[k] !== I[k] && !cf.includes(k)).map((k) => [k in W ? 'modified' : 'deleted', k]);
+    const untracked = Object.keys(W).sort().filter((k) => !(k in I) && !this.gIgnored(S, R, k));
+    return { staged, unstaged, untracked, W };
+  },
+  gWrite(S, R, tree) { /* يكتب شجرة في مجلد العمل ويحذف الملفات المتتبعة غير الموجودة فيها */
+    const pre = R.root === '/' ? '' : R.root;
+    Object.keys(R.index).forEach((k) => { if (!(k in tree)) delete S.fs[pre + '/' + k]; });
+    Object.entries(tree).forEach(([k, c]) => { const parts = k.split('/'); let d = pre; parts.slice(0, -1).forEach((x) => { d += '/' + x; if (!S.fs[d]) S.fs[d] = { t: 'd', m: 0o755, o: S.user, g: S.user, c: '', mt: 'Dec 15 10:05' }; }); const p = pre + '/' + k; if (S.fs[p]) S.fs[p].c = c; else S.fs[p] = { t: 'f', m: 0o644, o: S.user, g: S.user, c, mt: 'Dec 15 10:05' }; });
+  },
+  gCommit(S, R, msg, parents, tree) {
+    R.seq = (R.seq || 0) + 1; const id = this.gHash(msg + '|' + parents.join(',') + '|' + R.seq + '|' + JSON.stringify(tree));
+    const cfg = S.gitcfg || {}; R.commits[id] = { id, msg, parents, tree: { ...tree }, n: R.seq, author: `${cfg['user.name']} <${cfg['user.email']}>`, date: `Tue Dec 15 10:${String(4 + R.seq).padStart(2, '0')}:00 2026 +0100` };
+    R.branches[R.head] = id; return id;
+  },
+  gLogEntry(R, id, oneline, deco) {
+    const c = R.commits[id], d = deco ? Object.entries(R.branches).filter(([, v]) => v === id).map(([b]) => (b === R.head ? 'HEAD -> ' + b : b)) : [];
+    const ds = d.length ? ` (${d.join(', ')})` : '';
+    if (oneline) return [`${id.slice(0, 7)}${ds} ${c.msg}`];
+    return [`commit ${id}${ds}`, ...(c.parents.length > 1 ? [`Merge: ${c.parents.map((x) => x.slice(0, 7)).join(' ')}`] : []), `Author: ${c.author}`, `Date:   ${c.date}`, '', `    ${c.msg}`, ''];
+  },
+  gFind(R, ref) { if (!ref || ref === 'HEAD') return this.gHead(R); if (R.branches[ref]) return R.branches[ref]; const m = /^HEAD~(\d+)$/.exec(ref); if (m) { let x = this.gHead(R); for (let k = 0; k < +m[1] && x; k++) x = R.commits[x].parents[0]; return x; } const ids = Object.keys(R.commits).filter((x) => x.startsWith(ref.toLowerCase())); return ref.length >= 4 && ids.length === 1 ? ids[0] : null; },
+  git(S, args) {
+    const sub = args[0], rest = args.slice(1), out = [], R = this.gRepo(S);
+    const need = () => { if (!R) { out.push('fatal: not a git repository (or any of the parent directories): .git'); S.rcx = 128; return false; } return true; };
+    const relOf = (t) => { const p = this.norm(S, t), pre = R.root === '/' ? '/' : R.root + '/'; return p === R.root ? '' : p.startsWith(pre) ? p.slice(pre.length) : null; };
+    switch (sub) {
+      case undefined: case 'help': case '--help': out.push('usage: git <command> [<args>]', '', 'المدعوم في المحاكاة: init config status add rm commit log show diff restore branch switch checkout merge'); break;
+      case 'init': {
+        S.git = S.git || {}; const root = S.cwd;
+        if (S.git[root]) { out.push(`Reinitialized existing Git repository in ${root}/.git/`); break; }
+        S.git[root] = { root, index: {}, commits: {}, branches: {}, head: 'main' };
+        S.fs[(root === '/' ? '' : root) + '/.git'] = { t: 'd', m: 0o755, o: S.user, g: S.user, c: '', mt: 'Dec 15 10:05' };
+        out.push(`Initialized empty Git repository in ${root}/.git/`); break;
+      }
+      case 'config': {
+        S.gitcfg = S.gitcfg || {}; const a = rest.filter((x) => x !== '--global');
+        if (a[0] === '--list' || a[0] === '-l') { Object.entries(S.gitcfg).forEach(([k, v]) => out.push(`${k}=${v}`)); break; }
+        if (!a[0]) { out.push('usage: git config [<options>]'); S.rcx = 129; break; }
+        if (a.length === 1) { if (S.gitcfg[a[0]] != null) out.push(S.gitcfg[a[0]]); else S.rcx = 1; break; }
+        S.gitcfg[a[0]] = a.slice(1).join(' '); break;
+      }
+      case 'status': {
+        if (!need()) break; const st = this.gState(S, R);
+        out.push(`On branch ${R.head}`); if (R.merging) out.push(...((R.conflicts || []).length ? ['You have unmerged paths.', '  (fix conflicts and run "git commit")'] : ['All conflicts fixed but you are still merging.', '  (use "git commit" to conclude merge)']));
+        if (!this.gHead(R)) out.push('', 'No commits yet');
+        const cf = R.conflicts || [];
+        if (st.staged.length) out.push('', 'Changes to be committed:', '  (use "git restore --staged <file>..." to unstage)', ...st.staged.map(([k, f]) => `\t${(k + ':').padEnd(12)}${f}`));
+        if (cf.length) out.push('', 'Unmerged paths:', '  (use "git add <file>..." to mark resolution)', ...cf.map((f) => `\tboth modified:   ${f}`));
+        if (st.unstaged.length) out.push('', 'Changes not staged for commit:', '  (use "git add <file>..." to update what will be committed)', '  (use "git restore <file>..." to discard changes in working directory)', ...st.unstaged.map(([k, f]) => `\t${(k + ':').padEnd(12)}${f}`));
+        if (st.untracked.length) out.push('', 'Untracked files:', '  (use "git add <file>..." to include in what will be committed)', ...st.untracked.map((f) => '\t' + f));
+        if (!st.staged.length && !st.unstaged.length && !cf.length) out.push('', st.untracked.length ? 'nothing added to commit but untracked files present (use "git add" to track)' : this.gHead(R) ? 'nothing to commit, working tree clean' : 'nothing to commit (create/copy files and use "git add" to track)');
+        break;
+      }
+      case 'add': {
+        if (!need()) break; const force = rest.includes('-f') || rest.includes('--force'), paths = rest.filter((x) => !x.startsWith('-'));
+        if (!paths.length) { out.push('Nothing specified, nothing added.', "hint: Maybe you wanted to say 'git add .'?"); break; }
+        const W = this.gWork(S, R), ign = [];
+        for (const t of paths) {
+          const rel = relOf(t); if (rel === null) { out.push(`fatal: ${t}: '${t}' is outside repository at '${R.root}'`); S.rcx = 128; return out.join('\n'); }
+          const inDir = (k) => rel === '' || k === rel || k.startsWith(rel + '/');
+          const hits = Object.keys(W).filter(inDir), dels = Object.keys(R.index).filter((k) => inDir(k) && !(k in W));
+          if (!hits.length && !dels.length) { out.push(`fatal: pathspec '${t}' did not match any files`); S.rcx = 128; return out.join('\n'); }
+          hits.forEach((k) => { if (!(k in R.index) && this.gIgnored(S, R, k) && !force) { if (k === rel) ign.push(t); return; } R.index[k] = W[k]; if (R.conflicts) R.conflicts = R.conflicts.filter((x) => x !== k); });
+          dels.forEach((k) => delete R.index[k]);
+        }
+        if (ign.length) { out.push('The following paths are ignored by one of your .gitignore files:', ...ign, 'hint: Use -f if you really want to add them.'); S.rcx = 1; }
+        break;
+      }
+      case 'rm': {
+        if (!need()) break; const cached = rest.includes('--cached'), paths = rest.filter((x) => !x.startsWith('-'));
+        for (const t of paths) {
+          const rel = relOf(t); if (rel == null || !(rel in R.index)) { out.push(`fatal: pathspec '${t}' did not match any files`); S.rcx = 128; return out.join('\n'); }
+          delete R.index[rel]; if (!cached) delete S.fs[this.norm(S, t)]; out.push(`rm '${rel}'`);
+        }
+        break;
+      }
+      case 'commit': {
+        if (!need()) break; const mi = rest.findIndex((x) => x === '-m' || x === '-am'), msg = mi >= 0 ? rest[mi + 1] : null;
+        if (rest.includes('-am') || rest.includes('-a')) { const W = this.gWork(S, R); Object.keys(R.index).forEach((k) => { if (k in W) R.index[k] = W[k]; else delete R.index[k]; }); }
+        if (!msg) { out.push('(المحاكاة: لا يوجد محرر نصوص — استعمل git commit -m "رسالة")'); S.rcx = 1; break; }
+        const cfg = S.gitcfg || {};
+        if (!cfg['user.name'] || !cfg['user.email']) { out.push('Author identity unknown', '', '*** Please tell me who you are.', '', 'Run', '', '  git config --global user.email "you@example.com"', '  git config --global user.name "Your Name"', '', 'to set your account\'s default identity.', "fatal: unable to auto-detect email address"); S.rcx = 128; break; }
+        if ((R.conflicts || []).length) { out.push('error: Committing is not possible because you have unmerged files.', 'hint: Fix them up in the work tree, and then use \'git add <file>\'', 'fatal: Exiting because of an unresolved conflict.'); S.rcx = 128; break; }
+        const head = this.gHead(R), ht = this.gTree(R, head), ch = this.gTreeDiff(ht, R.index);
+        if (!ch.length && !R.merging) { const st = this.gState(S, R); out.push(`On branch ${R.head}`, st.untracked.length ? 'nothing added to commit but untracked files present (use "git add" to track)' : 'nothing to commit, working tree clean'); S.rcx = 1; break; }
+        const parents = head ? [head] : []; if (R.merging) { parents.push(R.merging); R.merging = null; }
+        const id = this.gCommit(S, R, msg, parents, R.index);
+        out.push(`[${R.head}${head ? '' : ' (root-commit)'} ${id.slice(0, 7)}] ${msg}`, ` ${ch.length} file${ch.length === 1 ? '' : 's'} changed`);
+        ch.forEach((k) => { if (!(k in ht)) out.push(` create mode 100644 ${k}`); else if (!(k in R.index)) out.push(` delete mode 100644 ${k}`); });
+        break;
+      }
+      case 'log': {
+        if (!need()) break; const head = this.gHead(R);
+        if (!head) { out.push(`fatal: your current branch '${R.head}' does not have any commits yet`); S.rcx = 128; break; }
+        const one = rest.includes('--oneline'), patch = rest.includes('-p'), all = rest.includes('--all');
+        const nI = rest.findIndex((x) => /^-\d+$/.test(x) || x === '-n'); let lim = Infinity; if (nI >= 0) lim = rest[nI] === '-n' ? +rest[nI + 1] : +rest[nI].slice(1);
+        let ids = all ? [...new Set(Object.values(R.branches).flatMap((b) => this.gChain(R, b)))].sort((a, b) => R.commits[b].n - R.commits[a].n) : this.gChain(R, head);
+        ids.slice(0, lim).forEach((id) => { out.push(...this.gLogEntry(R, id, one, true)); if (patch) { const c = R.commits[id], pt = this.gTree(R, c.parents[0]); this.gTreeDiff(pt, c.tree).forEach((k) => out.push(...this.gDiff(pt[k], c.tree[k], k))); out.push(''); } });
+        break;
+      }
+      case 'show': {
+        if (!need()) break; const ref = rest.find((x) => !x.startsWith('-')) || 'HEAD';
+        const m = /^([^:]+):(.+)$/.exec(ref);
+        if (m) { const id = this.gFind(R, m[1]); if (!id) { out.push(`fatal: invalid object name '${m[1]}'.`); S.rcx = 128; break; } const c = R.commits[id].tree[m[2]]; if (c == null) { out.push(`fatal: path '${m[2]}' does not exist in '${m[1]}'`); S.rcx = 128; break; } out.push(c.replace(/\n$/, '')); break; }
+        const id = this.gFind(R, ref); if (!id) { out.push(`fatal: ambiguous argument '${ref}': unknown revision or path not in the working tree.`); S.rcx = 128; break; }
+        const c = R.commits[id], pt = this.gTree(R, c.parents[0]);
+        out.push(...this.gLogEntry(R, id, false, true)); this.gTreeDiff(pt, c.tree).forEach((k) => out.push(...this.gDiff(pt[k], c.tree[k], k)));
+        break;
+      }
+      case 'diff': {
+        if (!need()) break; const staged = rest.includes('--staged') || rest.includes('--cached');
+        if (staged) { const ht = this.gTree(R, this.gHead(R)); this.gTreeDiff(ht, R.index).forEach((k) => out.push(...this.gDiff(ht[k], R.index[k], k))); }
+        else { const W = this.gWork(S, R); Object.keys(R.index).sort().filter((k) => W[k] !== R.index[k]).forEach((k) => out.push(...this.gDiff(R.index[k], W[k], k))); }
+        break;
+      }
+      case 'restore': {
+        if (!need()) break; const st = rest.includes('--staged'), paths = rest.filter((x) => !x.startsWith('-')), ht = this.gTree(R, this.gHead(R));
+        for (const t of paths) {
+          const rel = relOf(t); if (rel == null) continue;
+          if (st) { if (rel in ht) R.index[rel] = ht[rel]; else delete R.index[rel]; }
+          else { if (!(rel in R.index)) { out.push(`error: pathspec '${t}' did not match any file(s) known to git`); S.rcx = 1; continue; } const p = this.norm(S, t); if (S.fs[p]) S.fs[p].c = R.index[rel]; else S.fs[p] = { t: 'f', m: 0o644, o: S.user, g: S.user, c: R.index[rel], mt: 'Dec 15 10:05' }; }
+        }
+        break;
+      }
+      case 'branch': {
+        if (!need()) break; const a = rest.filter((x) => !x.startsWith('-'));
+        if (rest.includes('-d') || rest.includes('-D')) { const b = a[0]; if (!R.branches[b]) { out.push(`error: branch '${b}' not found`); S.rcx = 1; break; } if (b === R.head) { out.push(`error: cannot delete branch '${b}' used by worktree at '${R.root}'`); S.rcx = 1; break; } if (rest.includes('-d') && !this.gAnc(R, R.branches[b], this.gHead(R))) { out.push(`error: the branch '${b}' is not fully merged.`, `hint: If you are sure you want to delete it, run 'git branch -D ${b}'`); S.rcx = 1; break; } out.push(`Deleted branch ${b} (was ${R.branches[b].slice(0, 7)}).`); delete R.branches[b]; break; }
+        if (!a.length) { const names = [...new Set([R.head, ...Object.keys(R.branches)])].sort(); names.forEach((b) => { if (R.branches[b] || b === R.head) out.push((b === R.head ? '* ' : '  ') + b); }); break; }
+        const head = this.gHead(R); if (!head) { out.push(`fatal: not a valid object name: '${R.head}'`); S.rcx = 128; break; }
+        if (R.branches[a[0]]) { out.push(`fatal: a branch named '${a[0]}' already exists`); S.rcx = 128; break; }
+        R.branches[a[0]] = head; break;
+      }
+      case 'switch': case 'checkout': {
+        if (!need()) break; const create = rest.includes('-c') || rest.includes('-b'), b = rest.filter((x) => !x.startsWith('-'))[0];
+        if (!b) { out.push(sub === 'switch' ? 'fatal: missing branch or commit argument' : '(المحاكاة: git checkout اسم_الفرع)'); S.rcx = 128; break; }
+        if (create) { if (R.branches[b]) { out.push(`fatal: a branch named '${b}' already exists`); S.rcx = 128; break; } const head = this.gHead(R); if (head) R.branches[b] = head; R.head = b; out.push(`Switched to a new branch '${b}'`); break; }
+        if (!R.branches[b]) { out.push(sub === 'switch' ? `fatal: invalid reference: ${b}` : `error: pathspec '${b}' did not match any file(s) known to git`); S.rcx = 1; break; }
+        if (b === R.head) { out.push(`Already on '${b}'`); break; }
+        const st = this.gState(S, R); if (st.staged.length || st.unstaged.length) { out.push('error: Your local changes to the following files would be overwritten by checkout:', ...[...st.staged, ...st.unstaged].map(([, f]) => '\t' + f), 'Please commit your changes or stash them before you switch branches.', 'Aborting'); S.rcx = 1; break; }
+        const t = this.gTree(R, R.branches[b]); this.gWrite(S, R, t); R.index = { ...t }; R.head = b; out.push(`Switched to branch '${b}'`); break;
+      }
+      case 'merge': {
+        if (!need()) break; const b = rest.filter((x) => !x.startsWith('-'))[0], ours = this.gHead(R), theirs = R.branches[b];
+        if (!theirs) { out.push(`merge: ${b} - not something we can merge`); S.rcx = 1; break; }
+        if (this.gAnc(R, theirs, ours)) { out.push('Already up to date.'); break; }
+        const st = this.gState(S, R); if (st.staged.length || st.unstaged.length) { out.push('error: Your local changes to the following files would be overwritten by merge:', ...[...st.staged, ...st.unstaged].map(([, f]) => '\t' + f), 'Please commit your changes or stash them before you merge.', 'Aborting'); S.rcx = 1; break; }
+        if (this.gAnc(R, ours, theirs)) { const t = this.gTree(R, theirs), ch = this.gTreeDiff(this.gTree(R, ours), t); this.gWrite(S, R, t); R.index = { ...t }; R.branches[R.head] = theirs; out.push(`Updating ${ours.slice(0, 7)}..${theirs.slice(0, 7)}`, 'Fast-forward', ...ch.map((k) => ' ' + k), ` ${ch.length} file${ch.length === 1 ? '' : 's'} changed`); break; }
+        /* أقرب سلف مشترك */
+        const oa = new Set(this.gChain(R, ours)), base = this.gChain(R, theirs).find((x) => oa.has(x)), BT = this.gTree(R, base), OT = this.gTree(R, ours), TT = this.gTree(R, theirs), res = {}, conf = [];
+        new Set([...Object.keys(BT), ...Object.keys(OT), ...Object.keys(TT)]).forEach((k) => {
+          const bb = BT[k], o = OT[k], t = TT[k]; let v;
+          if (o === t) v = o; else if (o === bb) v = t; else if (t === bb) v = o; else { conf.push(k); v = `<<<<<<< HEAD\n${o || ''}=======\n${t || ''}>>>>>>> ${b}\n`; }
+          if (v != null) res[k] = v;
+        });
+        this.gWrite(S, R, res);
+        if (conf.length) { R.index = { ...res }; conf.forEach((k) => { R.index[k] = OT[k]; }); R.conflicts = conf; R.merging = theirs; conf.forEach((k) => out.push(`Auto-merging ${k}`, `CONFLICT (content): Merge conflict in ${k}`)); out.push('Automatic merge failed; fix conflicts and then commit the result.'); S.rcx = 1; break; }
+        R.index = { ...res }; R.merging = theirs; const cfg = S.gitcfg || {}; if (!cfg['user.name']) { out.push('Author identity unknown'); S.rcx = 128; break; }
+        R.merging = null; this.gCommit(S, R, `Merge branch '${b}'`, [ours, theirs], res); out.push("Merge made by the 'ort' strategy.", ...this.gTreeDiff(OT, res).map((k) => ' ' + k));
+        break;
+      }
+      default: out.push(`git: '${sub}' is not a git command. See 'git --help'.`); S.rcx = 1;
+    }
+    return out.join('\n');
+  },
+  gCheck(S, c) {
+    const R = S.git && Object.values(S.git)[0]; if (!R) return false;
+    switch (c.what) {
+      case 'init': return true;
+      case 'commits': { const h = this.gHead(R); return !!h && this.gChain(R, h).length >= c.n; }
+      case 'tracked': { const t = this.gTree(R, this.gHead(R)); return c.yes ? c.path in t : !(c.path in t); }
+      case 'staged': return c.yes ? c.path in R.index : !(c.path in R.index);
+      case 'branch': return !!R.branches[c.name];
+      case 'on': return R.head === c.name;
+      case 'clean': { const st = this.gState(S, R); return !st.staged.length && !st.unstaged.length && !R.merging && !(R.conflicts || []).length; }
+      case 'msg': return Object.values(R.commits).some((x) => new RegExp(c.re, 'i').test(x.msg));
+      case 'merged': { const h = this.gHead(R), t = R.branches[c.name]; return !!h && !!t && this.gAnc(R, t, h); }
+      case 'ignored': return this.gIgnored(S, R, c.path);
+      case 'cfg': return !!(S.gitcfg && S.gitcfg['user.name'] && S.gitcfg['user.email']);
+      default: return false;
+    }
+  },
+});
 /* ================= 🪟 CyPS: محاكي تعليمي لـ PowerShell (جلسة مسؤول على جهاز وهمي) =================
    ليس PowerShell حقيقياً: مجموعة صغيرة من الأوامر بنفس الأسماء والصيغ، تعمل على بيانات وهمية للمختبر. */
 const CyPS = {
@@ -789,6 +1031,7 @@ Object.assign(CYBER, {
     if (k === 'l' && this.topic(p)) return this.player(root, p);
     if (k === 's' && this.data.stages[+p]) return this.stage(root, +p);
     if (k === 'tracks') return this.tracks(root);
+    if (k === 't' && this.data.tracks.find((x) => x.id === p && x.topics)) return this.trackPage(root, p);
     if (/^q[mwyfb]?$/.test(k)) return this.quest(root, k, p);
     if (['nb', 'pf', 'map', 'rev', 'exam', 'cert'].includes(k)) return this.tools(root, k, p);
     return this.home(root);
@@ -807,7 +1050,7 @@ Object.assign(CYBER, {
       <section class="sr-card rise"><h2>⚖️ ${tr('قواعد الأكاديمية', 'Règles')}</h2><ul class="cy-rules">${D.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></section>
       ${(() => { const nx = this.next(), S2 = this.load(), last = S2.last && this.topic(S2.last.id);
         return `${last && this.lv(last.id) < 3 ? `<a class="sr-next rise" href="${this.R}/l.${last.id}"><span>▶</span><div><small>${tr('تابع من حيث توقفت', 'Reprendre')}</small><b>${esc(last.t)}</b><em>${esc(S2.last.step || '')}</em></div></a>` : ''}
-        ${nx ? `<a class="sr-next rise cy-goal" href="${this.R}/l.${nx.id}"><span>🎯</span><div><small>${tr('هدفك الحالي', 'Objectif actuel')}</small><b>${esc(nx.t)}</b><em>${tr('المرحلة', 'Étape')} ${this.nm(nx.stage)} — ${tr('الإجراء التالي: ', 'Action suivante : ')}${esc(this.nextAction(nx.id))}</em></div></a>` : `<div class="sr-next rise cy-goal"><span>🎯</span><div><small>${tr('هدفك الحالي', 'Objectif actuel')}</small><b>${tr('أتممت كل الدروس الجاهزة حالياً', 'Toutes les leçons prêtes sont faites')}</b><em>${tr('دروس جديدة تُضاف بعد التحقق من مراجعها.', 'De nouvelles leçons arrivent.')}</em></div></div>`}`; })()}
+        ${nx ? `<a class="sr-next rise cy-goal" href="${this.R}/l.${nx.id}"><span>🎯</span><div><small>${tr('هدفك الحالي', 'Objectif actuel')}</small><b>${esc(nx.t)}</b><em>${this.where(nx)} — ${tr('الإجراء التالي: ', 'Action suivante : ')}${esc(this.nextAction(nx.id))}</em></div></a>` : `<div class="sr-next rise cy-goal"><span>🎯</span><div><small>${tr('هدفك الحالي', 'Objectif actuel')}</small><b>${tr('أتممت كل الدروس الجاهزة حالياً', 'Toutes les leçons prêtes sont faites')}</b><em>${tr('دروس جديدة تُضاف بعد التحقق من مراجعها.', 'De nouvelles leçons arrivent.')}</em></div></div>`}`; })()}
       <h3 class="sr-h3">${tr('المنهج', 'Le programme')}</h3>
       ${D.stages.map((s) => `<a class="sr-les rise" href="${this.R}/s.${s.n}"><span class="sr-dot num">${this.nm(s.n)}</span><div><b>${esc(s.t)}</b><small dir="ltr" class="cy-en">${esc(s.en)}</small><small>${tr(`${this.nm(s.topics.length)} موضوعاً`, `${s.topics.length} sujets`)}${s.pre.length ? ' · ' + tr('يتطلب: ', 'Prérequis : ') + s.pre.map((x) => tr('المرحلة ', 'étape ') + this.nm(x)).join('، ') : ''}</small></div></a>`).join('')}
       <a class="sr-les rise" href="${this.R}/tracks"><span class="sr-dot">🧭</span><div><b>${tr('المرحلة ٨: مسارات التخصص المتقدمة', 'Étape 8 : spécialisations')}</b><small>${tr(`${this.nm(D.tracks.length)} مسارات، لكل منها متطلبات وأهداف مختلفة`, `${D.tracks.length} parcours`)}</small></div></a>
@@ -820,22 +1063,36 @@ Object.assign(CYBER, {
       <section class="sr-card rise"><h2>🎯 ${tr('ما ستقدر عليه في نهاية المرحلة', 'Ce que vous saurez faire')}</h2><ul class="cy-rules">${s.out.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
         ${s.pre.length ? `<p class="hint">${tr('المتطلبات: ', 'Prérequis : ')}${s.pre.map((x) => `${tr('المرحلة', 'étape')} ${this.nm(x)} (${esc(this.data.stages[x].t)})`).join('، ')}</p>` : `<p class="hint">${tr('لا تتطلب أي معرفة سابقة.', 'Aucun prérequis.')}</p>`}</section>
       <h3 class="sr-h3">${tr('الموضوعات', 'Sujets')}</h3>
-      <div class="sr-unit">${s.topics.map((t, i) => { const lk = t.st === 'ready' ? this.locked(t.id) : [];
-        const inner = `<span class="sr-dot ${t.st === 'ready' ? '' : 'num'}">${t.st !== 'ready' ? this.nm(i + 1) : lk.length ? '🔒' : ['○', '📖', '🛠', '🏅'][this.lv(t.id)]}</span><div><b>${esc(t.t)}</b><small dir="ltr" class="cy-en">${esc(t.en)}</small><small>${t.st !== 'ready' ? tr('قيد الإعداد', 'En préparation') : lk.length ? tr('يُفتح بعد إثبات مهارة: ', 'Débloqué après : ') + lk.map((x) => esc(this.topic(x).t)).join('، ') : tr(...this.LVN[this.lv(t.id)])}</small></div>`;
-        return t.st === 'ready' && !lk.length ? `<a class="sr-les l${this.lv(t.id)}" href="${this.R}/l.${t.id}">${inner}</a>` : `<div class="sr-les cy-pend">${inner}</div>`; }).join('')}</div>
+      ${this.unitHtml(s.topics)}
       ${s.proj ? `<section class="sr-card rise"><h2>🛠 ${tr('مشاريع هذه المرحلة', 'Projets de l’étape')}</h2><ul class="cy-rules">${s.proj.map((o) => `<li>${esc(o)}</li>`).join('')}</ul></section>` : ''}`;
+  },
+  unitHtml(topics) {
+    return `<div class="sr-unit">${topics.map((t, i) => { const lk = t.st === 'ready' ? this.locked(t.id) : [];
+        const inner = `<span class="sr-dot ${t.st === 'ready' ? '' : 'num'}">${t.st !== 'ready' ? this.nm(i + 1) : lk.length ? '🔒' : ['○', '📖', '🛠', '🏅'][this.lv(t.id)]}</span><div><b>${esc(t.t)}</b><small dir="ltr" class="cy-en">${esc(t.en)}</small><small>${t.st !== 'ready' ? tr('قيد الإعداد', 'En préparation') : lk.length ? tr('يُفتح بعد إثبات مهارة: ', 'Débloqué après : ') + lk.map((x) => esc(this.topic(x).t)).join('، ') : tr(...this.LVN[this.lv(t.id)])}</small></div>`;
+        return t.st === 'ready' && !lk.length ? `<a class="sr-les l${this.lv(t.id)}" href="${this.R}/l.${t.id}">${inner}</a>` : `<div class="sr-les cy-pend">${inner}</div>`; }).join('')}</div>`;
   },
   tracks(root) {
     const D = this.data;
     root.innerHTML = `${pageHead('🧭 ' + tr('مسارات التخصص', 'Spécialisations'), tr('ليست متساوية في الصعوبة ولا قابلة للتبادل: لكل مسار متطلباته وهدفه المهني', 'Ni également difficiles, ni interchangeables'), this.R)}
       ${D.tracks.map((t) => `<section class="sr-card rise"><h2>${esc(t.t)}</h2><p class="cy-en" dir="ltr">${esc(t.en)}</p><p>${esc(t.goal)}</p>
-        <div class="sr-meta"><span>📈 ${esc(t.lvl)}</span><span>🔑 ${tr('يتطلب: ', 'Prérequis : ')}${t.pre.map((x) => `${tr('المرحلة', 'étape')} ${this.nm(x)}`).join('، ')}</span></div></section>`).join('')}`;
+        <div class="sr-meta"><span>📈 ${esc(t.lvl)}</span><span>🔑 ${tr('يتطلب: ', 'Prérequis : ')}${t.pre.map((x) => `${tr('المرحلة', 'étape')} ${this.nm(x)}`).join('، ')}</span></div>
+        ${t.topics ? `<a class="btn btn-primary" href="${this.R}/t.${t.id}">${tr(`ادخل المسار — ${this.nm(t.topics.length)} دروس`, `Ouvrir le parcours — ${t.topics.length} leçons`)}</a>` : `<p class="hint">${tr('دروس هذا المسار قيد الإعداد.', 'Leçons en préparation.')}</p>`}</section>`).join('')}`;
+  },
+  trackPage(root, id) {
+    const t = this.data.tracks.find((x) => x.id === id);
+    root.innerHTML = `${pageHead('🧭 ' + esc(t.t), t.en, `${this.R}/tracks`)}
+      <section class="sr-card rise"><h2>🎯 ${tr('ما ستقدر عليه في نهاية المسار', 'Ce que vous saurez faire')}</h2><p>${esc(t.goal)}</p>${t.out ? `<ul class="cy-rules">${t.out.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
+        <p class="hint">${tr('المتطلبات: ', 'Prérequis : ')}${t.pre.map((x) => `${tr('المرحلة', 'étape')} ${this.nm(x)} (${esc(this.data.stages[x].t)})`).join('، ')}</p></section>
+      <h3 class="sr-h3">${tr('الدروس', 'Leçons')}</h3>
+      ${this.unitHtml(t.topics)}`;
   },
 /* ================= الدروس: البيانات والمستويات ================= */
   _les: {}, _lp: {},
   LVN: [['لم يبدأ', 'Non commencé'], ['اطّلع', 'Découvert'], ['طبّق في المختبر', 'Pratiqué'], ['أثبت المهارة', 'Compétence prouvée']],
-  topic(id) { for (const s of this.data.stages) { const t = s.topics.find((x) => x.id === id); if (t) return { ...t, stage: s.n }; } return null; },
-  ready() { return this.data.stages.flatMap((s) => s.topics.filter((t) => t.st === 'ready').map((t) => ({ ...t, stage: s.n }))); },
+  topic(id) { for (const s of this.data.stages) { const t = s.topics.find((x) => x.id === id); if (t) return { ...t, stage: s.n }; } for (const k of this.data.tracks || []) { const t = (k.topics || []).find((x) => x.id === id); if (t) return { ...t, stage: 8, track: k.id, trackT: k.t }; } return null; },
+  home8(t) { return t.track ? `${this.R}/t.${t.track}` : `${this.R}/s.${t.stage}`; },
+  where(t) { return t.track ? esc(t.trackT) : `${tr('المرحلة', 'Étape')} ${this.nm(t.stage)}`; },
+  ready() { return [...this.data.stages.flatMap((s) => s.topics.filter((t) => t.st === 'ready').map((t) => ({ ...t, stage: s.n }))), ...(this.data.tracks || []).flatMap((k) => (k.topics || []).filter((t) => t.st === 'ready').map((t) => ({ ...t, stage: 8, track: k.id, trackT: k.t })))]; },
   P(id) { const S2 = this.load(); return S2.prog[id] = S2.prog[id] || { seen: 0, vc: {}, lab: [], ind: {}, quiz: [], proj: null }; },
   best(id) { return (this.P(id).quiz || []).reduce((m, x) => Math.max(m, x.p), 0); },
   lv(id) {
@@ -858,7 +1115,7 @@ Object.assign(CYBER, {
   /* ================= مشغّل الدرس (الطبقات الثماني) ================= */
   async player(root, id) {
     const t = this.topic(id), lk = t.st === 'ready' ? this.locked(id) : ['x'];
-    if (lk.length) { location.hash = `${this.R}/s.${t.stage}`; return; }
+    if (lk.length) { location.hash = this.home8(t); return; }
     root.innerHTML = '<div class="en-loading"><span class="spin"></span></div>';
     let L; try { L = await this.lesson(id); } catch (e) { root.innerHTML = `${pageHead(esc(t.t), '', this.R)}${emptyState('wifiOff', 'ai', tr('تعذّر تحميل الدرس', 'Leçon indisponible'), tr('تحقق من الاتصال.', 'Vérifiez la connexion.'), '')}`; return; }
     if (!$('#cyRoot')) return;
@@ -868,7 +1125,7 @@ Object.assign(CYBER, {
     const LBL = { intro: tr('مقدمة', 'Intro'), concept: tr('الفهم', 'Concepts'), tech: tr('تقنياً', 'Technique'), video: tr('فيديو', 'Vidéo'), guided: tr('مختبر موجَّه', 'Labo guidé'), indep: tr('تطبيق مستقل', 'Autonome'), adv: tr('أعمق', 'Avancé'), proj: tr('مشروع', 'Projet'), assess: tr('تقييم', 'Évaluation') };
     let step = S2.last && S2.last.id === id ? Math.max(0, steps.indexOf(S2.last.k)) : 0;
     const ref = (k) => { const r = D.refs[k]; return r ? `<a class="cy-ref" href="${r.url}" target="_blank" rel="noopener">📘 ${esc(r.t)}</a>` : ''; };
-    const nav = (dis) => `<div class="sr-nav"><button type="button" class="btn btn-ghost" data-prev ${step ? '' : 'disabled'}>${tr('→ السابق', '← Préc.')}</button>${step < steps.length - 1 ? `<button type="button" class="btn btn-primary" data-next ${dis ? 'disabled' : ''}>${tr('التالي ←', 'Suivant →')}</button>` : `<a class="btn btn-gold" href="${this.R}/s.${t.stage}">${tr('إلى المرحلة', 'Retour')}</a>`}</div>`;
+    const nav = (dis) => `<div class="sr-nav"><button type="button" class="btn btn-ghost" data-prev ${step ? '' : 'disabled'}>${tr('→ السابق', '← Préc.')}</button>${step < steps.length - 1 ? `<button type="button" class="btn btn-primary" data-next ${dis ? 'disabled' : ''}>${tr('التالي ←', 'Suivant →')}</button>` : `<a class="btn btn-gold" href="${this.home8(t)}">${tr('إلى المرحلة', 'Retour')}</a>`}</div>`;
     const mcqs = (items, key) => items.map((it, j) => `<div class="sr-q cy-q" data-key="${key}" data-j="${j}"><p class="sr-qq">${esc(it.q)}</p>${it.k === 'input' ? `<div class="cy-inrow"><input class="input" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="btn btn-primary btn-sm" data-inp>${tr('تحقق', 'Vérifier')}</button></div>` : `<div class="sr-opts">${this.shuf(it.o.map((_, x) => x)).map((x) => `<button type="button" class="sr-opt" data-o="${x}">${esc(it.o[x])}</button>`).join('')}</div>`}<div class="sr-fb" hidden></div></div>`).join('');
     const draw = () => {
       const k = steps[step]; S2.last = { id, k, step: LBL[k], at: Date.now() }; if (step >= 1) P.seen = P.seen || Date.now(); this.save();
@@ -879,7 +1136,7 @@ Object.assign(CYBER, {
       else if (k === 'concept') h = `<section class="sr-card rise"><h2>💡 ${tr('الفهم', 'Comprendre')}</h2>${L.concept.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
           <section class="sr-card rise"><h2>📖 ${tr('المصطلحات', 'Vocabulaire')}</h2><div class="cy-terms">${L.terms.map(([en, ar, d]) => `<div><b dir="ltr">${esc(en)}</b><span>${esc(ar)}</span><small>${esc(d)}</small></div>`).join('')}</div></section>`;
       else if (k === 'tech') h = L.tech.map((b) => `<section class="sr-card rise">${b.p ? `<p>${esc(b.p)}</p>` : ''}${b.code ? `<div class="cy-code">${b.code.map(([c, d]) => `<div><code dir="ltr">${esc(c)}</code><span>${esc(d)}</span></div>`).join('')}</div>` : ''}${b.ref ? ref(b.ref) : ''}</section>`).join('');
-      else if (k === 'video') h = `${L.video.map((v) => { const V = D.videos[v.v]; const emb = V.kind === 'playlist' ? `https://www.youtube-nocookie.com/embed/videoseries?list=${V.id}` : `https://www.youtube-nocookie.com/embed/${V.id}`, ext = V.kind === 'playlist' ? `https://www.youtube.com/playlist?list=${V.id}` : `https://www.youtube.com/watch?v=${V.id}`;
+      else if (k === 'video') h = `${L.video.length ? '' : `<section class="sr-card rise"><p>${tr('لم نجد بعد فيديو موثوقاً لهذا الدرس؛ لا نضع روابط غير متحقق منها. اعتمد على المراجع الرسمية في الطبقات السابقة واللاحقة.', 'Pas encore de vidéo vérifiée pour cette leçon.')}</p></section>`}${L.video.map((v) => { const V = D.videos[v.v]; const emb = V.kind === 'playlist' ? `https://www.youtube-nocookie.com/embed/videoseries?list=${V.id}` : `https://www.youtube-nocookie.com/embed/${V.id}`, ext = V.kind === 'playlist' ? `https://www.youtube.com/playlist?list=${V.id}` : `https://www.youtube.com/watch?v=${V.id}`;
           return `<section class="sr-card rise cy-vid"><div class="cy-vbox" data-emb="${emb}">${V.kind === 'video' ? `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${V.id}/hqdefault.jpg">` : ''}<button type="button" class="cy-play" aria-label="${tr('تشغيل', 'Lire')}">▶ ${V.kind === 'playlist' ? tr('قائمة تشغيل', 'Playlist') : ''}</button></div>
             <b class="cy-vt">${esc(V.title)}</b><small class="muted">${esc(V.author)} · ${V.lang === 'ar' ? tr('بالعربية', 'en arabe') : tr('بالإنجليزية', 'en anglais')}</small><p>${esc(v.why)}</p><a class="chip sm" href="${ext}" target="_blank" rel="noopener">↗ YouTube</a></section>`; }).join('')}
           <section class="sr-card rise"><h2>✋ ${tr('تأكد من فهمك', 'Vérifiez')}</h2>${mcqs(L.vcheck, 'vc')}</section>
@@ -894,7 +1151,7 @@ Object.assign(CYBER, {
           <textarea class="input" id="cyProj" dir="auto" rows="4" placeholder="${tr('لخّص ما فعلت ونتائجه (بدون كلمات مرور أو بيانات حساسة)', 'Résumé (sans données sensibles)')}">${esc(P.proj?.note || '')}</textarea>
           <button type="button" class="btn btn-ghost btn-sm" data-proj>${P.proj?.done ? '✓ ' + tr('سُجّل — حدّث', 'Mis à jour') : tr('سجّل أنني أنجزته', 'Marquer comme fait')}</button></section>`;
       else if (k === 'assess') h = this.assessHtml(L, id);
-      root.innerHTML = `${pageHead(esc(L.t), `${tr('المرحلة', 'Étape')} ${this.nm(t.stage)} — ${esc(L.en)}`, `${this.R}/s.${t.stage}`)}
+      root.innerHTML = `${pageHead(esc(L.t), `${this.where(t)} — ${esc(L.en)}`, this.home8(t))}
         <div class="sr-bar"><i style="width:${Math.round(100 * (step + 1) / steps.length)}%"></i></div>
         <div class="sr-crumbs">${steps.map((x, i) => `<button type="button" class="${i === step ? 'on' : i < step ? 'past' : ''}" data-go="${i}">${LBL[x]}</button>`).join('')}</div>
         <div class="cy-tools"><button type="button" class="chip sm" data-note>📝 ${tr('دوّن ملاحظة', 'Noter')}</button><button type="button" class="chip sm" data-mentor>🤖 ${tr('اسأل المرشد', 'Demander au mentor')}</button></div>
@@ -932,7 +1189,7 @@ Object.assign(CYBER, {
 
   /* ---------- المختبر الموجَّه: المحاكي ---------- */
   labHtml(L) {
-    return `<section class="sr-card rise cy-lab"><div class="cy-sim">🧪 ${L.lab.shell === 'ps' ? tr('محاكاة تعليمية لـ PowerShell على Windows — ليست نظاماً حقيقياً. بيانات وهمية وأوامر محدودة (اكتب Get-Help).', 'PowerShell simulé — pas un vrai système (Get-Help).') : tr('محاكاة تعليمية لطرفية Linux — ليست نظاماً حقيقياً. تدعم أوامر محدودة (اكتب help)، وتطبّق قواعد الصلاحيات الحقيقية على نظام ملفات وهمي.', 'Simulation pédagogique d’un terminal Linux — pas un vrai système.')}</div>
+    return `<section class="sr-card rise cy-lab"><div class="cy-sim">🧪 ${L.lab.shell === 'ps' ? tr('محاكاة تعليمية لـ PowerShell على Windows — ليست نظاماً حقيقياً. بيانات وهمية وأوامر محدودة (اكتب Get-Help).', 'PowerShell simulé — pas un vrai système (Get-Help).') : tr('محاكاة تعليمية لطرفية Linux — ليست نظاماً حقيقياً. تدعم أوامر محدودة (اكتب help)، وتطبّق قواعد الصلاحيات الحقيقية على نظام ملفات وهمي.', 'Simulation pédagogique d’un terminal Linux — pas un vrai système.')}${L.lab.git ? ' ' + tr('ومعها محاكي Git تعليمي يدعم الأوامر الأساسية فقط؛ جرّب Git الحقيقي على جهازك.', 'Git simulé (commandes de base).') : ''}</div>
       <ol class="cy-steps">${L.lab.steps.map((s, i) => `<li data-i="${i}"><span>${esc(s.t)}</span>${s.hint ? `<details><summary>${tr('تلميح', 'Indice')}</summary><code dir="ltr">${esc(s.hint)}</code></details>` : ''}</li>`).join('')}</ol>
       <div class="cy-term" dir="ltr"><pre id="cyOut"></pre><div class="cy-line"><span id="cyPr"></span><input id="cyIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="terminal"></div></div>
       <div class="row-btns"><button type="button" class="btn btn-ghost btn-sm" data-labreset>↺ ${tr('ابدأ المختبر من جديد', 'Recommencer')}</button></div></section>`;
@@ -1021,7 +1278,7 @@ Object.assign(CYBER, {
     return `<section class="sr-card rise"><h2>🏅 ${tr('تقييم المهارة', 'Évaluation')}</h2><ul class="cy-gate">${gate.map(([ok, l]) => `<li class="${ok ? 'good' : ''}">${ok ? '✓' : '○'} ${l}</li>`).join('')}</ul>
       ${L.quiz.map((q, i) => `<div class="sr-q cy-aq" data-i="${i}"><p class="sr-qq">${esc(q.q)}</p><div class="sr-opts">${this.shuf(q.o.map((_, x) => x)).map((x) => `<button type="button" class="sr-opt" data-o="${x}">${esc(q.o[x])}</button>`).join('')}</div><div class="sr-fb" hidden></div></div>`).join('')}
       <div id="cyAres"></div></section>
-      <div class="sr-nav"><button type="button" class="btn btn-ghost" data-prev>${tr('→ السابق', '← Préc.')}</button><a class="btn btn-gold" href="${this.R}/s.${this.topic(id).stage}">${tr('إلى المرحلة', 'Retour')}</a></div>`;
+      <div class="sr-nav"><button type="button" class="btn btn-ghost" data-prev>${tr('→ السابق', '← Préc.')}</button><a class="btn btn-gold" href="${this.home8(this.topic(id))}">${tr('إلى المرحلة', 'Retour')}</a></div>`;
   },
   assessBind(root, L, id, redraw) {
     const ans = {};
